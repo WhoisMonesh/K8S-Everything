@@ -29,11 +29,19 @@ graph TD
 
 ## kube-proxy Modes
 
-| Mode | Technology | Performance | Default |
-|------|-----------|-------------|---------|
-| **iptables** (legacy) | iptables NAT rules | Moderate | Yes (older) |
-| **IPVS** (recommended) | IP Virtual Server | High | 1.11+ |
-| **userspace** | Legacy userspace (deprecated) | Low | No |
+| Mode | Technology | Performance | Status |
+|------|-----------|-------------|--------|
+| **nftables** (modern default path) | Linux kernel `nftables` subsystem | High — O(1) map lookups, atomic rule updates | GA in v1.33+ |
+| **iptables** | `iptables` NAT rules | Moderate — O(N) rule traversal at scale | Legacy default |
+| **IPVS** | IP Virtual Server | High — O(1) hash lookups | Deprecated in v1.35 |
+| **userspace** | Legacy userspace proxy | Low | Removed / Obsolete |
+
+### nftables Mode (Modern Replacement)
+
+- Introduced as beta in v1.31 and **GA in v1.33** to solve `iptables` scaling bottlenecks and `ipvs` maintenance overhead
+- Uses native kernel `nftables` verdicts, sets, and maps for **atomic rule updates** without rewriting the entire ruleset
+- Avoids partial-update race conditions and works cleanly on modern Linux distributions where `iptables` is only an `nft` shim
+- Inspect active rules on a node with `nft list table ip kube-proxy`
 
 ### iptables Mode
 
@@ -62,7 +70,7 @@ data:
   config.conf: |
     apiServerURL: https://10.97.100.10:443
     kubeletLocalhostAddress: "127.0.0.1"
-    mode: ipvs          # iptables | ipvs
+    mode: nftables       # nftables (GA v1.33+) | iptables | ipvs (deprecated v1.35)
     ipvs:
       scheduler: rr    # rr | lc | wlc | sh | mh | dh
     iptables:
@@ -188,13 +196,13 @@ kubectl get svc <name> -o wide
 ```bash
 # kube-proxy should match kubelet version (for iptables/ipvs compatibility)
 kubectl get nodes -o jsonpath='{.items[*].status.nodeInfo.kubeletVersion}'
-kubectl get ds -n kube-system kube-proxy -o jsonpath='{.spec.template.spec.containers[*].image}'
+kubectl get ds -n kube-system kube-proxy -o jsonjson='{.spec.template.spec.containers[*].image}'
 # Ensure versions match!
 ```
 
 ## Best Practices
 
-1. **Use IPVS mode in production** — for better performance and scaling
+1. **Prefer `nftables` mode (v1.33+) or CNI eBPF kube-proxy replacement (Cilium)** — IPVS is deprecated as of v1.35 and `iptables` degrades at high Service counts
 2. **Monitor kube-proxy** — ensure it's healthy and running on all nodes
 3. **Keep kube-proxy version aligned** — with kubelet and kube-apiserver (within skew policy)
 4. **Check iptables/IPVS rules** — when debugging Service routing

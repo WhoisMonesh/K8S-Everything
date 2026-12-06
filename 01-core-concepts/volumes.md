@@ -35,13 +35,12 @@ graph TD
 |-------------|-------------|---------|---------------|----------|
 | `emptyDir` | No | Yes (within pod) | Node local disk | Temporary data, cache |
 | `hostPath` | Yes (on host) | Limited | Node filesystem | Node-local data |
-| `persistentVolumeClaim` | Yes | Yes (cluster-wide) | PV | Persistent storage |
+| `persistentVolumeClaim` | Yes | Yes (cluster-wide) | PV (CSI driver) | Persistent storage |
+| `image` (v1.36 GA) | No (read-only) | Yes (within pod) | OCI container image | Model weights, configs, binaries |
 | `configMap` | No | Yes | ConfigMap data | Injecting config |
 | `secret` | No | Yes | Secret data | Injecting secrets |
 | `nfs` | Yes | Yes | Network FS | Cross-pod sharing |
-| `awsElasticBlockStore` | Yes | No | AWS EBS | AWS block storage |
-| `azureDisk` | Yes | No | Azure Disk | Azure block storage |
-| `gcePersistentDisk` | Yes | Yes (read-only) | GCP PD | GCP block storage |
+| `awsElasticBlockStore` / `azureDisk` / `gcePersistentDisk` | Yes | Limited | Legacy in-tree cloud disk | ⚠️ Deprecated — use CSI StorageClass + PVC instead |
 
 ## Volume Lifecycle
 
@@ -230,6 +229,7 @@ volumeMounts:
 
 - [PersistentVolume](persistent-volumes.md)
 - [StorageClass](../05-storage/storage-classes.md)
+- [OCI Image Volumes](../05-storage/oci-image-volumes.md)
 - [ConfigMap](configmaps.md)
 - [Secret](secrets.md)
 - [kubectl Cheatsheet](../cheat-sheets/kubectl.md)

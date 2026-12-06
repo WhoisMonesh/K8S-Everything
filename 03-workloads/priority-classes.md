@@ -56,8 +56,8 @@ Kubernetes ships with two default PriorityClasses:
 
 | Name | Value | Description | Evictable? |
 |------|-------|-------------|------------|
-| `system-node-critical` | 2,000,000,000 | Node-critical pods (e.g., kube-proxy, CoreDNS) | ❌ Non-preemptable |
-| `system-cluster-critical` | 2,000,001,000 | Cluster-critical pods (e.g., kube-scheduler, etcd) | ❌ Non-preemptable |
+| `system-cluster-critical` | 2,000,000,000 | Cluster-critical pods (e.g., kube-scheduler, CoreDNS) | ❌ Non-preemptable |
+| `system-node-critical` | 2,000,001,000 | Node-critical pods (e.g., kubelet static pods, kube-proxy, CNI) | ❌ Non-preemptable |
 
 ## Preemption (Eviction)
 
@@ -77,7 +77,7 @@ metadata:
   name: non-preemptable-critical
 value: 999999
 globalDefault: false
-preemptionPolicy: Never    # Never (default) | PreemptLowerPriority
+preemptionPolicy: Never    # Never | PreemptLowerPriority (default)
 description: "Critical, non-evictable"
 ```
 
@@ -174,14 +174,14 @@ A: When a high-priority Pod can't schedule and needs space, Kubernetes evicts th
 A: No — pods with `preemptionPolicy: Never` will never be preempted. They will stay pending if no node has space.
 
 **Q: What are the default PriorityClasses?**
-A: `system-node-critical` (2B) and `system-cluster-critical` (2B+1M), both non-preemptable. Used by core K8s components.
+A: `system-cluster-critical` (`2,000,000,000`) and `system-node-critical` (`2,000,001,000`, highest so node-critical system Pods outrank cluster-critical ones). Used by core Kubernetes components.
 
 **Q: Is a priority of 1B (billion) high?**
 A: Yes — very high. The default system critical classes are 2B. A high-priority custom class typically uses values like 100000 or 1M.
 
 ## Related Resources
 
-- [Priority Classes (Workloads)](priority-classes.md)
+- [Priority Classes (Scheduling Reference)](../07-scheduling-autoscaling/priority-classes.md)
 - [Taints & Tolerations](../07-scheduling-autoscaling/taints-tolerations.md)
 - [Affinity](../07-scheduling-autoscaling/)
 - [Pod Disruption Budget](../01-core-concepts/pod-disruption-budgets.md)
