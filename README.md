@@ -9,27 +9,30 @@
 
 | # | Category | Topics | Files |
 |---|----------|--------|-------|
-| 1 | [Kubernetes Overview](#kubernetes-overview) | What is Kubernetes, History, CNCF Landscape | 1 |
-| 2 | [Core Concepts](01-core-concepts/README.md) | Pods, ReplicaSets, Deployments, Namespaces, Services, Labels, Annotations, Taints/Tolerations, Affinity, Quotas | 18 |
-| 3 | [Architecture](02-architecture/README.md) | Control Plane, Worker Nodes, kube-apiserver, etcd, Scheduler, Controller Manager, kubelet, kube-proxy, Runtimes | 10 |
-| 4 | [Workloads](03-workloads/README.md) | Pods, ReplicaSets, Deployments, StatefulSets, DaemonSets, Jobs, CronJobs, HPA, VPA, KEDA, Cluster Autoscaler | 14 |
-| 5 | [Networking](04-networking/README.md) | CNI, Services, DNS/CoreDNS, Ingress, Ingress Controllers, Network Policies | 12 |
-| 6 | [Storage](05-storage/README.md) | Volumes, PV, PVC, StorageClasses, CSI Drivers, ConfigMaps, Secrets | 12 |
-| 7 | [Security](06-security/README.md) | RBAC, Service Accounts, PSP/PSA, Admission Controllers, Secrets, Certificates, OPA/Gatekeeper, Kyverno | 14 |
-| 8 | [Scheduling & Autoscaling](07-scheduling-autoscaling/README.md) | Scheduling, Taints, Affinity, Quotas, HPA, VPA, KEDA, Cluster Autoscaler, Priority | 12 |
-| 8 | [Cluster Operations](08-cluster-operations/README.md) | kubelet, Debugging, Backup/Restore, Upgrades | 5 |
-| 9 | [Observability](13-observability/README.md) | Monitoring Fundamentals, Prometheus, Grafana, Logging | 4 |
-| 10 | [Troubleshooting](14-troubleshooting/README.md) | Debugging Pods, Common Failure Patterns, kubectl, Real Company Incidents (49 case studies) | 6 |
-| 11 | [Package Management](10-package-management/README.md) | Helm, Kustomize | 4 |
-| 12 | [CI/CD & GitOps](11-ci-cd-gitops/README.md) | CI/CD, Argo CD, Flux, Tekton | 5 |
-| 13 | [Supply Chain Security](11-supply-chain/) | Cosign, SBOM, Image Scanning | 3 |
-| 14 | [Service Mesh](12-service-mesh/README.md) | Service Mesh, Istio, Linkerd | 3 |
-| 15 | [Interview Prep](16-interview-prep/README.md) | CKA, CKAD, CKS, Questions, Cheatsheets | 5 |
-| 16 | [Reference & Cheatsheets](#reference-documentation) | API groups, versions, companies, certs, cheatsheets, glossary | 6+ |
+| 1 | [Kubernetes Overview](#kubernetes-overview) | What is Kubernetes, Why It Exists, Control Plane | 1 |
+| 2 | [Core Concepts](01-core-concepts/README.md) | Pods, ReplicaSets, Deployments, Namespaces, Services, Labels, Annotations, Quotas | 17 |
+| 3 | [Architecture](02-architecture/README.md) | Control Plane, Worker Nodes, kube-apiserver, etcd, Scheduler, APF, Runtimes | 13 |
+| 4 | [Workloads](03-workloads/README.md) | Pods, Native Sidecars, Deployments, StatefulSets, DaemonSets, Jobs, CronJobs, HPA/VPA/KEDA | 16 |
+| 5 | [Networking](04-networking/README.md) | CNI (Calico, Cilium, Flannel), Services, CoreDNS, Ingress, Gateway API, Network Policies | 19 |
+| 6 | [Storage](05-storage/README.md) | Volumes, PV, PVC, StorageClasses, Snapshots, Velero Backup | 8 |
+| 7 | [Security](06-security/README.md) | RBAC, ServiceAccounts, PSA, Validating/MutatingAdmissionPolicy, OPA, Kyverno, Kubewarden, Falco | 20 |
+| 8 | [Scheduling & Autoscaling](07-scheduling-autoscaling/README.md) | Scheduling, Taints, Affinity, DRA, In-Place Pod Resize, Karpenter, Topology Spread | 15 |
+| 9 | [Cluster Operations](08-cluster-operations/README.md) | kubeadm, Upgrades, Backup/DR, FinOps, Cluster API, Migrations, Production Readiness | 16 |
+| 10 | [Cloud Integrations](09-cloud-integrations/README.md) | EKS, GKE, AKS, k3s/k0s/kind/minikube | 8 |
+| 11 | [Package Management](10-package-management/README.md) | Helm, Kustomize, Carvel (kapp/ytt), OCI Artifacts | 8 |
+| 12 | [CI/CD & GitOps](11-ci-cd-gitops/README.md) | CI/CD, Argo CD, Flux, Tekton | 6 |
+| 13 | [Supply Chain Security](11-supply-chain/README.md) | Cosign, SBOM, Image Scanning | 4 |
+| 14 | [Service Mesh](12-service-mesh/README.md) | Service Mesh, Istio, Linkerd, Multi-Cluster Federation | 6 |
+| 15 | [Observability](13-observability/README.md) | Monitoring, Prometheus, Grafana, Logging, Tracing, OpenTelemetry, Alerting | 10 |
+| 16 | [Troubleshooting](14-troubleshooting/README.md) | Debugging Pods, Patterns, Encyclopedia, Disaster Cases, 49 Incident Case Studies | 55 |
+| 17 | [Advanced Patterns](15-advanced-patterns/README.md) | CRDs, Operators, Crossplane, Kueue, Knative, Chaos Engineering, WASM, Sandboxes | 20 |
+| 18 | [Interview Prep](16-interview-prep/README.md) | CKA/CKAD/CKS Mock Exams & Study Plans, Interview Q&A, System Design | 18 |
+| 19 | [Company Case Studies](17-company-cases/README.md) | Production Kubernetes journeys at 31 organizations | 33 |
+| 20 | [Learning Path, Cheatsheets & Examples](docs/README.md) | Learning path, hardening/tuning guides, [cheat-sheets](cheat-sheets/README.md), [examples](examples/README.md) | 59 |
 
-**Total: ~301 Kubernetes concepts, components, tools, and patterns across 20 topic categories + reference docs.**
+**Total: 20+ topic categories, 325 Markdown guides & references, and 42 hands-on YAML manifests/tutorials.**
 
-> 💡 *This repository covers 17 categories with 280+ documents including cloud integrations (EKS/GKE/AKS), advanced patterns (CRDs, operators, WASM), 50 real-world incident case studies, and company-specific Kubernetes deployments.*
+> 💡 *Covers core concepts through Kubernetes v1.36 (Native Sidecars, DRA, In-Place Pod Resize, MutatingAdmissionPolicy), cloud integrations (EKS/GKE/AKS), platform tooling (Crossplane, Karpenter, Kueue, OpenTelemetry), 49 real-world incident case studies, and 31 company deployments.*
 
 ---
 
@@ -241,6 +244,6 @@ Educational reference for Kubernetes practitioners, administrators, and develope
 
 Use `git clone https://github.com/WhoisMonesh/K8S-Everything` to clone this repository.
 
-[![GitHub stars](https://img.shields.io/github/stars/WhoisMonesh/K8S?style=social)](https://github.com/WhoisMonesh/K8S-Everything)
-[![GitHub forks](https://img.shields.io/github/forks/WhoisMonesh/K8S?style=social)](https://github.com/WhoisMonesh/K8S-Everything)
+[![GitHub stars](https://img.shields.io/github/stars/WhoisMonesh/K8S-Everything?style=social)](https://github.com/WhoisMonesh/K8S-Everything)
+[![GitHub forks](https://img.shields.io/github/forks/WhoisMonesh/K8S-Everything?style=social)](https://github.com/WhoisMonesh/K8S-Everything)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)

@@ -11,6 +11,7 @@ Workload resources manage the Pods that run your applications. This section cove
 | Concept | File |
 |---------|------|
 | [Pods](pods.md) | Core workload unit |
+| [Native Sidecar Containers](native-sidecars.md) | Init containers with `restartPolicy: Always` (GA v1.33) |
 | [ReplicaSet](replicasets.md) | Ensuring pod replicas |
 | [Deployment](deployments.md) | Declarative updates |
 | [Deployment Strategies](deployment-strategies.md) | Rolling, Blue/Green, Canary |

@@ -16,26 +16,27 @@
 |---|----------|-----------|-----------|
 | 1 | Core Concepts | [01-core-concepts](01-core-concepts) | [README](01-core-concepts/README.md) + 16 docs |
 | 2 | Architecture | [02-architecture](02-architecture) | [README](02-architecture/README.md) + 12 docs |
-| 3 | Workloads | [03-workloads](03-workloads) | [README](03-workloads/README.md) + 14 docs |
-| 4 | Networking | [04-networking](04-networking) | [README](04-networking/README.md) + 16 docs |
-| 5 | Storage | [05-storage](05-storage) | [README](05-storage/README.md) + 6 docs |
-| 6 | Security | [06-security](06-security) | [README](06-security/README.md) + 18 docs |
-| 7 | Scheduling & Autoscaling | [07-scheduling-autoscaling](07-scheduling-autoscaling) | [README](07-scheduling-autoscaling/README.md) + 11 docs |
-| 8 | Cluster Operations | [08-cluster-operations](08-cluster-operations) | [README](08-cluster-operations/README.md) + 14 docs |
+| 3 | Workloads | [03-workloads](03-workloads) | [README](03-workloads/README.md) + 15 docs |
+| 4 | Networking | [04-networking](04-networking) | [README](04-networking/README.md) + 18 docs |
+| 5 | Storage | [05-storage](05-storage) | [README](05-storage/README.md) + 7 docs |
+| 6 | Security | [06-security](06-security) | [README](06-security/README.md) + 19 docs |
+| 7 | Scheduling & Autoscaling | [07-scheduling-autoscaling](07-scheduling-autoscaling) | [README](07-scheduling-autoscaling/README.md) + 14 docs |
+| 8 | Cluster Operations | [08-cluster-operations](08-cluster-operations) | [README](08-cluster-operations/README.md) + 15 docs |
 | 9 | Cloud Integrations | [09-cloud-integrations](09-cloud-integrations) | [README](09-cloud-integrations/README.md) + 7 docs |
 | 10 | Package Management | [10-package-management](10-package-management) | [README](10-package-management/README.md) + 7 docs |
 | 11 | CI/CD & GitOps | [11-ci-cd-gitops](11-ci-cd-gitops) | [README](11-ci-cd-gitops/README.md) + 5 docs |
+| 11b | Supply Chain Security | [11-supply-chain](11-supply-chain) | [README](11-supply-chain/README.md) + 3 docs |
 | 12 | Service Mesh | [12-service-mesh](12-service-mesh) | [README](12-service-mesh/README.md) + 5 docs |
-| 13 | Observability | [13-observability](13-observability) | [README](13-observability/README.md) + 7 docs |
+| 13 | Observability | [13-observability](13-observability) | [README](13-observability/README.md) + 9 docs |
 | 14 | Troubleshooting | [14-troubleshooting](14-troubleshooting) | [README](14-troubleshooting/README.md) + 4 docs + [incidents/](14-troubleshooting/incidents) (49 case studies + README) |
-| 15 | Advanced Patterns | [15-advanced-patterns](15-advanced-patterns) | [README](15-advanced-patterns/README.md) + 11 docs |
-| 16 | Interview Prep | [16-interview-prep](16-interview-prep) | [README](16-interview-prep/README.md) + 13 docs |
-| 17 | Company Cases | [17-company-cases](17-company-cases) | [README](17-company-cases/README.md) + 31 docs |
-| 18 | Learning & Reference | [docs](docs) | [README](docs/README.md) + 5 docs |
-| 19 | Cheat Sheets | [cheat-sheets](cheat-sheets) | [README](cheat-sheets/README.md) + 6 docs |
-| 20 | Examples | [examples](examples) | [README](examples/README.md) + 28 YAML manifests across common-patterns, scheduling, security, storage, monitoring, ci-cd, advanced |
+| 15 | Advanced Patterns | [15-advanced-patterns](15-advanced-patterns) | [README](15-advanced-patterns/README.md) + 14 docs + chaos-lab |
+| 16 | Interview Prep | [16-interview-prep](16-interview-prep) | [README](16-interview-prep/README.md) + 17 docs |
+| 17 | Company Cases | [17-company-cases](17-company-cases) | [README](17-company-cases/README.md) + 32 docs |
+| 18 | Learning & Reference | [docs](docs) | [README](docs/README.md) + 8 docs |
+| 19 | Cheat Sheets | [cheat-sheets](cheat-sheets) | [README](cheat-sheets/README.md) + 7 docs |
+| 20 | Examples | [examples](examples) | [README](examples/README.md) + 42 manifests & tutorials |
 
-**Total: 20 categories, 341 documents, ~300000 words.**
+**Total: 21 sections, 325 Markdown documents + 28 YAML/script examples.**
 
 ---
 
@@ -95,6 +96,7 @@
 | 12 | Cluster Autoscaler | [cluster-autoscaler.md](03-workloads/cluster-autoscaler.md) |
 | 13 | Priority Classes | [priority-classes.md](03-workloads/priority-classes.md) |
 | 14 | Pod Disruption Budget | [pdb.md](03-workloads/pdb.md) |
+| 15 | Native Sidecar Containers | [native-sidecars.md](03-workloads/native-sidecars.md) |
 
 ## 4. Networking (04-networking)
 
@@ -116,6 +118,8 @@
 | 14 | EndpointSlices | [endpoint-slices.md](04-networking/endpoint-slices.md) |
 | 15 | Calico vs Cilium vs Flannel | [comparison-calico-cilium-flannel.md](04-networking/comparison-calico-cilium-flannel.md) |
 | 16 | NGINX vs Traefik vs HAProxy | [comparison-ingress-controllers.md](04-networking/comparison-ingress-controllers.md) |
+| 17 | Calico | [calico.md](04-networking/calico.md) |
+| 18 | Flannel | [flannel.md](04-networking/flannel.md) |
 
 ## 5. Storage (05-storage)
 
@@ -127,6 +131,7 @@
 | 4 | Inline Volumes | [inline-volumes.md](05-storage/inline-volumes.md) |
 | 5 | Volume Snapshots | [volume-snapshots.md](05-storage/volume-snapshots.md) |
 | 6 | Velero vs Kasten vs Stash | [comparison-backup-solutions.md](05-storage/comparison-backup-solutions.md) |
+| 7 | Velero Backup & Restore | [velero.md](05-storage/velero.md) |
 
 ## 6. Security (06-security)
 
@@ -149,6 +154,8 @@
 | 15 | Sealed Secrets | [sealed-secrets.md](06-security/sealed-secrets.md) |
 | 16 | OPA vs Kyverno vs Kubewarden | [comparison-opa-kyverno-kubewarden.md](06-security/comparison-opa-kyverno-kubewarden.md) |
 | 17 | Migration: PSP to PSA | [migration-psp-to-psa.md](06-security/migration-psp-to-psa.md) |
+| 18 | Kubewarden | [kubewarden.md](06-security/kubewarden.md) |
+| 19 | MutatingAdmissionPolicy (CEL) | [mutating-admission-policy.md](06-security/mutating-admission-policy.md) |
 
 ## 7. Scheduling & Autoscaling (07-scheduling-autoscaling)
 
@@ -165,6 +172,9 @@
 | 9 | Topology Spread | [topology-spread.md](07-scheduling-autoscaling/topology-spread.md) |
 | 10 | HPA/VPA/KEDA | [hpa-vpa.md](07-scheduling-autoscaling/hpa-vpa.md) |
 | 11 | Resource Management | [resource-management.md](07-scheduling-autoscaling/resource-management.md) |
+| 12 | Dynamic Resource Allocation (DRA) | [dynamic-resource-allocation.md](07-scheduling-autoscaling/dynamic-resource-allocation.md) |
+| 13 | In-Place Pod Resource Resizing | [in-place-pod-resize.md](07-scheduling-autoscaling/in-place-pod-resize.md) |
+| 14 | Karpenter | [karpenter.md](07-scheduling-autoscaling/karpenter.md) |
 
 ## 8. Cluster Operations (08-cluster-operations)
 
@@ -186,6 +196,18 @@
 | 14 | Cluster Upgrade Playbook | [cluster-upgrade-playbook.md](08-cluster-operations/cluster-upgrade-playbook.md) |
 | 15 | Disaster Recovery Runbook | [disaster-recovery-runbook.md](08-cluster-operations/disaster-recovery-runbook.md) |
 | 16 | Production Readiness Checklist | [production-readiness-checklist.md](08-cluster-operations/production-readiness-checklist.md) |
+
+## 8b. Cloud Integrations (09-cloud-integrations)
+
+| # | Platform | File |
+|---|----------|------|
+| 1 | Amazon EKS | [eks.md](09-cloud-integrations/eks.md) |
+| 2 | Amazon EKS Deep Dive | [eks-deep-dive.md](09-cloud-integrations/eks-deep-dive.md) |
+| 3 | Google GKE | [gke.md](09-cloud-integrations/gke.md) |
+| 4 | Google GKE Deep Dive | [gke-deep-dive.md](09-cloud-integrations/gke-deep-dive.md) |
+| 5 | Microsoft AKS | [aks.md](09-cloud-integrations/aks.md) |
+| 6 | Microsoft AKS Deep Dive | [aks-deep-dive.md](09-cloud-integrations/aks-deep-dive.md) |
+| 7 | Lightweight K8s (k3s/k0s/kind/minikube) | [k3s.md](09-cloud-integrations/k3s.md) |
 
 ## 9. Package Management (10-package-management)
 
@@ -238,6 +260,8 @@
 | 5 | Observability Overview | [observability.md](13-observability/observability.md) |
 | 6 | Distributed Tracing | [tracing.md](13-observability/tracing.md) |
 | 7 | Prometheus vs Datadog vs New Relic | [comparison-prometheus-datadog.md](13-observability/comparison-prometheus-datadog.md) |
+| 8 | OpenTelemetry Collector | [opentelemetry.md](13-observability/opentelemetry.md) |
+| 9 | Alerting (PrometheusRule & Alertmanager) | [alerting.md](13-observability/alerting.md) |
 
 ## 13. Troubleshooting (14-troubleshooting)
 
@@ -322,7 +346,46 @@
 | 11 | System Design Questions | [system-design-questions.md](16-interview-prep/system-design-questions.md) |
 | 12 | Troubleshooting Scenarios | [troubleshooting-scenarios.md](16-interview-prep/troubleshooting-scenarios.md) |
 | 13 | Salary Negotiation Tips | [salary-negotiation-tips.md](16-interview-prep/salary-negotiation-tips.md) |
-| 14 | Conceptual Interview Questions | (inline Q&A in each certification doc) |
+| 14 | Advanced Questions | [advanced-questions.md](16-interview-prep/advanced-questions.md) |
+| 15 | CKA Mock Exam | [cka-mock-exam.md](16-interview-prep/cka-mock-exam.md) |
+| 16 | CKAD Mock Exam | [ckad-mock-exam.md](16-interview-prep/ckad-mock-exam.md) |
+| 17 | CKS Mock Exam | [cks-mock-exam.md](16-interview-prep/cks-mock-exam.md) |
+
+## 14b. Advanced Patterns (15-advanced-patterns)
+
+| # | Pattern | File |
+|---|---------|------|
+| 1 | CRDs & Operators Overview | [crds-operators.md](15-advanced-patterns/crds-operators.md) |
+| 2 | Custom Resource Definitions (CRDs) | [crds.md](15-advanced-patterns/crds.md) |
+| 3 | Kubernetes Operators | [operators.md](15-advanced-patterns/operators.md) |
+| 4 | Blue-Green & Canary Deployments | [blue-green-canary.md](15-advanced-patterns/blue-green-canary.md) |
+| 5 | GitOps Patterns | [gitops.md](15-advanced-patterns/gitops.md) |
+| 6 | Helm Hooks | [helm-hooks.md](15-advanced-patterns/helm-hooks.md) |
+| 7 | Pod Patterns | [pod-patterns.md](15-advanced-patterns/pod-patterns.md) |
+| 8 | Resilience Patterns | [resilience-patterns.md](15-advanced-patterns/resilience-patterns.md) |
+| 9 | Knative (Serverless) | [knative.md](15-advanced-patterns/knative.md) |
+| 10 | Sandboxed Runtimes (gVisor/Kata) | [sandbox-runtimes.md](15-advanced-patterns/sandbox-runtimes.md) |
+| 11 | Chaos Engineering | [chaos-engineering.md](15-advanced-patterns/chaos-engineering.md) |
+| 12 | Chaos Lab | [chaos-lab/README.md](15-advanced-patterns/chaos-lab/README.md) |
+| 13 | WebAssembly (Wasm) Workloads | [wasm.md](15-advanced-patterns/wasm.md) |
+| 14 | Crossplane (Control Planes) | [crossplane.md](15-advanced-patterns/crossplane.md) |
+| 15 | Kueue (Batch & AI/ML Queueing) | [kueue.md](15-advanced-patterns/kueue.md) |
+
+## 14c. Company Case Studies (17-company-cases)
+
+| Company | File | Company | File | Company | File |
+|---------|------|---------|------|---------|------|
+| Adidas | [adidas.md](17-company-cases/adidas.md) | GitLab | [gitlab.md](17-company-cases/gitlab.md) | Roche | [roche.md](17-company-cases/roche.md) |
+| Airbnb | [airbnb.md](17-company-cases/airbnb.md) | Goldman Sachs | [goldman-sachs.md](17-company-cases/goldman-sachs.md) | Shopify | [shopify.md](17-company-cases/shopify.md) |
+| Bloomberg | [bloomberg.md](17-company-cases/bloomberg.md) | HashiCorp | [hashicorp.md](17-company-cases/hashicorp.md) | Siemens | [siemens.md](17-company-cases/siemens.md) |
+| BMW | [bmw.md](17-company-cases/bmw.md) | HBO Max | [hbo-max.md](17-company-cases/hbo-max.md) | Spotify | [spotify.md](17-company-cases/spotify.md) |
+| Boeing | [boeing.md](17-company-cases/boeing.md) | Johnson & Johnson | [jj.md](17-company-cases/jj.md) | Uber | [uber.md](17-company-cases/uber.md) |
+| Booking.com | [booking-com.md](17-company-cases/booking-com.md) | JPMorgan | [jpmorgan.md](17-company-cases/jpmorgan.md) | Visa | [visa.md](17-company-cases/visa.md) |
+| Capital One | [capital-one.md](17-company-cases/capital-one.md) | Netflix | [netflix.md](17-company-cases/netflix.md) | Walmart | [walmart.md](17-company-cases/walmart.md) |
+| CVS Health | [cvs-health.md](17-company-cases/cvs-health.md) | PayPal | [paypal.md](17-company-cases/paypal.md) | Washington Post | [washington-post.md](17-company-cases/washington-post.md) |
+| Disney | [disney.md](17-company-cases/disney.md) | Pinterest | [pinterest.md](17-company-cases/pinterest.md) | Wayfair | [wayfair.md](17-company-cases/wayfair.md) |
+| DoD | [dod.md](17-company-cases/dod.md) | Reddit | [reddit.md](17-company-cases/reddit.md) | Zalando | [zalando.md](17-company-cases/zalando.md) |
+| Elastic | [elastic.md](17-company-cases/elastic.md) | GitHub | [github.md](17-company-cases/github.md) | | |
 
 ## 15. Reference (top-level)
 
@@ -343,13 +406,14 @@
 | CKA/CKAD/CKS exam | [cert-cheatsheet.md](cheat-sheets/cert-cheatsheet.md) |
 | Troubleshooting (90-second commands) | [troubleshooting.md](cheat-sheets/troubleshooting.md) |
 | Glossary (terms, acronyms, concepts) | [glossary.md](cheat-sheets/glossary.md) |
+| YAML Shortcuts & Aliases | [yaml-shortcuts-aliases.md](cheat-sheets/yaml-shortcuts-aliases.md) |
 
 ## 16. Examples (examples)
 
 | Topic | Path |
 |-------|------|
 | README + structure | [examples/README.md](examples/README.md) |
-| Common patterns (Deployment, Service, Ingress, ConfigMap/Secret) | [examples/common-patterns/](examples/common-patterns) |
+| Common patterns (Deployment, Service, Ingress, ConfigMap/Secret) | [examples/common-patterns/](examples/common-patterns) ([common-patterns.md](examples/common-patterns/common-patterns.md)) |
 | Scheduling (HPA, VPA, Quota, PDB, affinity) | [examples/scheduling/](examples/scheduling) |
 | Advanced (operators, CRDs, hooks) | [examples/advanced/](examples/advanced) |
 | CI/CD | [examples/ci-cd/](examples/ci-cd) |

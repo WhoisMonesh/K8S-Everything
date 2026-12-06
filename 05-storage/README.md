@@ -12,6 +12,8 @@ Kubernetes storage provides ways for Pods to **persist data** beyond their lifec
 | [persistent-volumes.md](persistent-volumes.md) | PV, PVC, access modes, reclaim policies |
 | [storage-classes.md](storage-classes.md) | Dynamic provisioning of volumes |
 | [volume-snapshots.md](volume-snapshots.md) | Snapshot/backup of PVCs |
+| [velero.md](velero.md) | Velero cluster backup, restore, and migration |
+| [comparison-backup-solutions.md](comparison-backup-solutions.md) | Velero vs Kasten vs Stash |
 | [inline-volumes.md](inline-volumes.md) | Volumes declared in the Pod spec (hostPath, emptyDir, configMap) |
 
 ## Storage Layers

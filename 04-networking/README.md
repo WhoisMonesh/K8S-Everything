@@ -33,7 +33,12 @@ Kubernetes networking connects pods to each other, services, and the outside wor
 | File | Topic |
 |------|-------|
 | [cni-plugins.md](cni-plugins.md) | Calico, Cilium, Flannel, Kube-OVN, etc. |
+| [calico.md](calico.md) | Calico (L3 BGP/overlay networking & eBPF/iptables policies) |
+| [flannel.md](flannel.md) | Flannel (lightweight VXLAN/host-gw overlay CNI) |
 | [cilium.md](cilium.md) | Cilium + eBPF (identity-aware security, Hubble, kube-proxy replacement) |
+| [endpoint-slices.md](endpoint-slices.md) | Scalable service endpoint tracking |
+| [comparison-calico-cilium-flannel.md](comparison-calico-cilium-flannel.md) | CNI comparison matrix |
+| [comparison-ingress-controllers.md](comparison-ingress-controllers.md) | Ingress controller comparison |
 
 ## Learning Path
 

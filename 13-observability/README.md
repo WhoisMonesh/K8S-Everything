@@ -13,6 +13,9 @@ Observability = understanding what your cluster and apps are doing through **met
 | [grafana.md](grafana.md) | Dashboards for K8s + app metrics |
 | [logging.md](logging.md) | Logging architecture (stdout vs sidecars) |
 | [tracing.md](tracing.md) | Distributed tracing (OpenTelemetry, Jaeger, Tempo, sampling) |
+| [opentelemetry.md](opentelemetry.md) | OpenTelemetry Collector & Kubernetes instrumentation |
+| [alerting.md](alerting.md) | PrometheusRule & Alertmanager routing/inhibition |
+| [comparison-prometheus-datadog.md](comparison-prometheus-datadog.md) | Prometheus vs Datadog vs New Relic |
 
 ## Architecture
 

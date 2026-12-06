@@ -14,6 +14,9 @@ Beyond plain Deployments live the patterns that let you **run your own controlle
 | [pod-patterns.md](pod-patterns.md) | Sidecar, Ambassador, Adapter, Init-container patterns |
 | [knative.md](knative.md) | Knative Serving + Eventing (serverless, scale-to-zero) |
 | [sandbox-runtimes.md](sandbox-runtimes.md) | gVisor / Kata Containers via RuntimeClass |
+| [crossplane.md](crossplane.md) | Cloud infrastructure control planes via CRDs |
+| [kueue.md](kueue.md) | Kubernetes-native batch & AI/ML job queueing |
+| [wasm.md](wasm.md) | WebAssembly workloads on Kubernetes |
 
 ## Architecture
 

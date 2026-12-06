@@ -20,6 +20,10 @@ This category covers Kubernetes' built-in security primitives: **authentication,
 |------|-------|
 | [opa-gatekeeper.md](opa-gatekeeper.md) | OPA / Gatekeeper (rego policy-as-code) |
 | [kyverno.md](kyverno.md) | Kyverno (Kubernetes-native policy engine) |
+| [kubewarden.md](kubewarden.md) | Kubewarden (WebAssembly/OCI policy engine) |
+| [validating-admission-policy.md](validating-admission-policy.md) | In-process CEL validation (GA v1.30+) |
+| [mutating-admission-policy.md](mutating-admission-policy.md) | In-process CEL mutation (GA v1.36) |
+| [comparison-opa-kyverno-kubewarden.md](comparison-opa-kyverno-kubewarden.md) | Policy engine comparison |
 
 ## Security Architecture
 
@@ -35,7 +39,7 @@ graph TD
 ## The Four Layers of Kubernetes Security
 
 | Layer | Control | Component |
-|-------|-------|-----------|
+|-------|---------|-----------|
 | **1. Identity** | Who is the user? | Certificate, token (Authenticate) |
 | **2. Access** | What can they do? | RBAC (Role, RoleBinding, ServiceAccount) |
 | **3. Admission** | Is this allowed to run? | Admission Controllers (PodSecurity, OPA) |
