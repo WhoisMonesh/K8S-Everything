@@ -5,7 +5,7 @@ import os
 import re
 from pathlib import Path
 
-REPO_ROOT = Path("/Users/whoism/verc/K8S")
+REPO_ROOT = Path(__file__).resolve().parent
 
 def remove_shell_artifacts(filepath):
     """Remove EOF and echo lines from a markdown file."""

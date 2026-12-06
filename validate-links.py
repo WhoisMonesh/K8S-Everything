@@ -5,7 +5,7 @@ import os
 import re
 from pathlib import Path
 
-REPO_ROOT = Path("/Users/whoism/verc/K8S")
+REPO_ROOT = Path(__file__).resolve().parent
 TOTAL_LINKS = 0
 BROKEN_LINKS = []
 
@@ -116,6 +116,7 @@ def main():
         print("All internal links are valid!")
     
     print("Validation complete.")
+    return 1 if BROKEN_LINKS else 0
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
