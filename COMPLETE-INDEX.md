@@ -17,26 +17,26 @@
 | 1 | Core Concepts | [01-core-concepts](01-core-concepts) | [README](01-core-concepts/README.md) + 16 docs |
 | 2 | Architecture | [02-architecture](02-architecture) | [README](02-architecture/README.md) + 12 docs |
 | 3 | Workloads | [03-workloads](03-workloads) | [README](03-workloads/README.md) + 16 docs |
-| 4 | Networking | [04-networking](04-networking) | [README](04-networking/README.md) + 20 docs |
-| 5 | Storage | [05-storage](05-storage) | [README](05-storage/README.md) + 8 docs |
-| 6 | Security | [06-security](06-security) | [README](06-security/README.md) + 20 docs |
+| 4 | Networking | [04-networking](04-networking) | [README](04-networking/README.md) + 21 docs |
+| 5 | Storage | [05-storage](05-storage) | [README](05-storage/README.md) + 9 docs |
+| 6 | Security | [06-security](06-security) | [README](06-security/README.md) + 22 docs |
 | 7 | Scheduling & Autoscaling | [07-scheduling-autoscaling](07-scheduling-autoscaling) | [README](07-scheduling-autoscaling/README.md) + 14 docs |
 | 8 | Cluster Operations | [08-cluster-operations](08-cluster-operations) | [README](08-cluster-operations/README.md) + 15 docs |
 | 9 | Cloud Integrations | [09-cloud-integrations](09-cloud-integrations) | [README](09-cloud-integrations/README.md) + 8 docs |
 | 10 | Package Management | [10-package-management](10-package-management) | [README](10-package-management/README.md) + 7 docs |
-| 11 | CI/CD & GitOps | [11-ci-cd-gitops](11-ci-cd-gitops) | [README](11-ci-cd-gitops/README.md) + 6 docs |
+| 11 | CI/CD & GitOps | [11-ci-cd-gitops](11-ci-cd-gitops) | [README](11-ci-cd-gitops/README.md) + 7 docs |
 | 11b | Supply Chain Security | [11-supply-chain](11-supply-chain) | [README](11-supply-chain/README.md) + 3 docs |
 | 12 | Service Mesh | [12-service-mesh](12-service-mesh) | [README](12-service-mesh/README.md) + 5 docs |
-| 13 | Observability | [13-observability](13-observability) | [README](13-observability/README.md) + 9 docs |
+| 13 | Observability | [13-observability](13-observability) | [README](13-observability/README.md) + 10 docs |
 | 14 | Troubleshooting | [14-troubleshooting](14-troubleshooting) | [README](14-troubleshooting/README.md) + 4 docs + [incidents/](14-troubleshooting/incidents) (49 case studies + README) |
-| 15 | Advanced Patterns | [15-advanced-patterns](15-advanced-patterns) | [README](15-advanced-patterns/README.md) + 16 docs + chaos-lab |
+| 15 | Advanced Patterns | [15-advanced-patterns](15-advanced-patterns) | [README](15-advanced-patterns/README.md) + 17 docs + chaos-lab |
 | 16 | Interview Prep | [16-interview-prep](16-interview-prep) | [README](16-interview-prep/README.md) + 17 docs |
 | 17 | Company Cases | [17-company-cases](17-company-cases) | [README](17-company-cases/README.md) + 32 docs |
-| 18 | Learning & Reference | [docs](docs) | [README](docs/README.md) + 8 docs |
+| 18 | Learning & Reference | [docs](docs) | [README](docs/README.md) + 9 docs |
 | 19 | Cheat Sheets | [cheat-sheets](cheat-sheets) | [README](cheat-sheets/README.md) + 7 docs |
-| 20 | Examples | [examples](examples) | [README](examples/README.md) + 42 manifests & tutorials |
+| 20 | Examples | [examples](examples) | [README](examples/README.md) + 48 manifests & tutorials |
 
-**Total: 21 sections, 335 Markdown documents + 28 YAML/script examples.**
+**Total: 21 sections, 344 Markdown documents + 37 YAML/script examples.**
 
 ---
 
@@ -123,6 +123,7 @@
 | 18 | Flannel | [flannel.md](04-networking/flannel.md) |
 | 19 | ExternalDNS | [external-dns.md](04-networking/external-dns.md) |
 | 20 | MetalLB & kube-vip | [metallb-kube-vip.md](04-networking/metallb-kube-vip.md) |
+| 21 | Gateway API Inference Extension (LLM Routing) | [gateway-api-inference.md](04-networking/gateway-api-inference.md) |
 
 ## 5. Storage (05-storage)
 
@@ -136,6 +137,7 @@
 | 6 | Velero vs Kasten vs Stash | [comparison-backup-solutions.md](05-storage/comparison-backup-solutions.md) |
 | 7 | Velero Backup & Restore | [velero.md](05-storage/velero.md) |
 | 8 | Distributed CSI Engines (Rook-Ceph, Longhorn, OpenEBS) | [csi-storage-engines.md](05-storage/csi-storage-engines.md) |
+| 9 | OCI Image Volumes | [oci-image-volumes.md](05-storage/oci-image-volumes.md) |
 
 ## 6. Security (06-security)
 
@@ -161,6 +163,8 @@
 | 18 | Kubewarden | [kubewarden.md](06-security/kubewarden.md) |
 | 19 | MutatingAdmissionPolicy (CEL) | [mutating-admission-policy.md](06-security/mutating-admission-policy.md) |
 | 20 | SPIFFE & SPIRE Workload Identity | [spiffe-spire.md](06-security/spiffe-spire.md) |
+| 21 | Structured AuthN/AuthZ & Pod User Namespaces | [structured-auth-user-namespaces.md](06-security/structured-auth-user-namespaces.md) |
+| 22 | eBPF Runtime Security (Tetragon & Hubble) | [tetragon-ebpf-security.md](06-security/tetragon-ebpf-security.md) |
 
 ## 7. Scheduling & Autoscaling (07-scheduling-autoscaling)
 
@@ -237,6 +241,7 @@
 | 4 | Tekton | [tekton.md](11-ci-cd-gitops/tekton.md) |
 | 5 | ArgoCD vs Flux vs JayeX | [comparison-argocd-flux-jenkinsx.md](11-ci-cd-gitops/comparison-argocd-flux-jenkinsx.md) |
 | 6 | Local Dev & IDP (Tilt, Skaffold, Backstage) | [local-dev-idp.md](11-ci-cd-gitops/local-dev-idp.md) |
+| 7 | Progressive Delivery (Argo Rollouts & Flagger) | [progressive-delivery.md](11-ci-cd-gitops/progressive-delivery.md) |
 
 ## 10b. Supply Chain Security (11-supply-chain)
 
@@ -269,6 +274,7 @@
 | 7 | Prometheus vs Datadog vs New Relic | [comparison-prometheus-datadog.md](13-observability/comparison-prometheus-datadog.md) |
 | 8 | OpenTelemetry Collector | [opentelemetry.md](13-observability/opentelemetry.md) |
 | 9 | Alerting (PrometheusRule & Alertmanager) | [alerting.md](13-observability/alerting.md) |
+| 10 | Telemetry Pipelines & Continuous Profiling (Vector, Alloy, VictoriaMetrics) | [telemetry-pipelines-profiling.md](13-observability/telemetry-pipelines-profiling.md) |
 
 ## 13. Troubleshooting (14-troubleshooting)
 
@@ -379,6 +385,7 @@
 | 15 | Kueue (Batch & AI/ML Queueing) | [kueue.md](15-advanced-patterns/kueue.md) |
 | 16 | AI/ML & GPU Workloads (GPU Operator, KubeRay, Kubeflow) | [ai-ml-workloads.md](15-advanced-patterns/ai-ml-workloads.md) |
 | 17 | Multi-Tenancy & Virtual Clusters (vCluster, HNC, Capsule) | [multi-tenancy-vcluster.md](15-advanced-patterns/multi-tenancy-vcluster.md) |
+| 18 | Stateful Operators & Databases (CloudNativePG, Strimzi) | [stateful-operators-databases.md](15-advanced-patterns/stateful-operators-databases.md) |
 
 ## 14c. Company Case Studies (17-company-cases)
 
@@ -423,7 +430,8 @@
 |-------|------|
 | README + structure | [examples/README.md](examples/README.md) |
 | Common patterns (Deployment, Service, Ingress, ConfigMap/Secret) | [examples/common-patterns/](examples/common-patterns) ([common-patterns.md](examples/common-patterns/common-patterns.md)) |
-| Scheduling (HPA, VPA, Quota, PDB, affinity) | [examples/scheduling/](examples/scheduling) |
+| Networking (GatewayClass, Gateway, weighted HTTPRoute) | [examples/networking/](examples/networking) |
+| Scheduling (HPA, KEDA, VPA, Quota, PDB, affinity) | [examples/scheduling/](examples/scheduling) |
 | Advanced (operators, CRDs, hooks) | [examples/advanced/](examples/advanced) |
 | CI/CD | [examples/ci-cd/](examples/ci-cd) |
 | Monitoring | [examples/monitoring/](examples/monitoring) |
@@ -453,6 +461,7 @@
 
 | Tool | File |
 |------|------|
+| Headlamp (extensible cluster UI) & `kubectl krew` plugins | [tools/headlamp-krew.md](docs/tools/headlamp-krew.md) |
 | k9s (terminal UI) | [tools/k9s.md](docs/tools/k9s.md) |
 | stern (multi-pod log tailer) | [tools/stern.md](docs/tools/stern.md) |
 
