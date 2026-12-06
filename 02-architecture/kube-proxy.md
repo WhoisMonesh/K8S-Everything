@@ -196,7 +196,7 @@ kubectl get svc <name> -o wide
 ```bash
 # kube-proxy should match kubelet version (for iptables/ipvs compatibility)
 kubectl get nodes -o jsonpath='{.items[*].status.nodeInfo.kubeletVersion}'
-kubectl get ds -n kube-system kube-proxy -o jsonjson='{.spec.template.spec.containers[*].image}'
+kubectl get ds -n kube-system kube-proxy -o jsonpath='{.spec.template.spec.containers[*].image}'
 # Ensure versions match!
 ```
 

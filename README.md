@@ -13,26 +13,26 @@
 | 2 | [Core Concepts](01-core-concepts/README.md) | Pods, ReplicaSets, Deployments, Namespaces, Services, Labels, Annotations, Quotas | 17 |
 | 3 | [Architecture](02-architecture/README.md) | Control Plane, Worker Nodes, kube-apiserver, etcd, Scheduler, APF, Runtimes | 13 |
 | 4 | [Workloads](03-workloads/README.md) | Pods, Native Sidecars, KubeVirt VMs, Deployments, StatefulSets, DaemonSets, Jobs, CronJobs, HPA/VPA/KEDA | 17 |
-| 5 | [Networking](04-networking/README.md) | CNI (Calico, Cilium, Flannel), Services, CoreDNS, ExternalDNS, MetalLB/kube-vip, Ingress, Gateway API, Network Policies | 21 |
-| 6 | [Storage](05-storage/README.md) | Volumes, PV, PVC, StorageClasses, CSI Engines (Rook-Ceph, Longhorn, OpenEBS), Snapshots, Velero Backup | 9 |
-| 7 | [Security](06-security/README.md) | RBAC, ServiceAccounts, SPIFFE/SPIRE, PSA, Validating/MutatingAdmissionPolicy, OPA, Kyverno, Kubewarden, Falco | 21 |
+| 5 | [Networking](04-networking/README.md) | CNI (Calico, Cilium, Flannel), Services, CoreDNS, ExternalDNS, MetalLB/kube-vip, Ingress, Gateway API (+ Inference), Network Policies | 22 |
+| 6 | [Storage](05-storage/README.md) | Volumes, PV, PVC, StorageClasses, CSI Engines (Rook-Ceph, Longhorn, OpenEBS), OCI Image Volumes, Snapshots, Velero Backup | 10 |
+| 7 | [Security](06-security/README.md) | RBAC, ServiceAccounts, SPIFFE/SPIRE, Structured Auth & User Namespaces, PSA, Validating/MutatingAdmissionPolicy, OPA, Kyverno, Kubewarden, Falco, Tetragon | 23 |
 | 8 | [Scheduling & Autoscaling](07-scheduling-autoscaling/README.md) | Scheduling, Taints, Affinity, DRA, In-Place Pod Resize, Karpenter, Topology Spread | 15 |
 | 9 | [Cluster Operations](08-cluster-operations/README.md) | kubeadm, Upgrades, Backup/DR, FinOps, Cluster API, Migrations, Production Readiness | 16 |
 | 10 | [Cloud Integrations](09-cloud-integrations/README.md) | EKS, GKE, AKS, k3s/k0s/kind/minikube, Talos Linux | 9 |
 | 11 | [Package Management](10-package-management/README.md) | Helm, Kustomize, Carvel (kapp/ytt), OCI Artifacts | 8 |
-| 12 | [CI/CD & GitOps](11-ci-cd-gitops/README.md) | CI/CD, Argo CD, Flux, Tekton, Local Dev (Tilt/Skaffold/Backstage) | 7 |
+| 12 | [CI/CD & GitOps](11-ci-cd-gitops/README.md) | CI/CD, Argo CD, Flux, Tekton, Progressive Delivery (Rollouts/Flagger), Local Dev (Tilt/Skaffold/Backstage) | 8 |
 | 13 | [Supply Chain Security](11-supply-chain/README.md) | Cosign, SBOM, Image Scanning | 4 |
 | 14 | [Service Mesh](12-service-mesh/README.md) | Service Mesh, Istio, Linkerd, Multi-Cluster Federation | 6 |
-| 15 | [Observability](13-observability/README.md) | Monitoring, Prometheus, Grafana, Logging, Tracing, OpenTelemetry, Alerting | 10 |
+| 15 | [Observability](13-observability/README.md) | Monitoring, Prometheus, Grafana, Logging, Tracing, OpenTelemetry, Vector/Alloy/VictoriaMetrics/Profiling, Alerting | 11 |
 | 16 | [Troubleshooting](14-troubleshooting/README.md) | Debugging Pods, Patterns, Encyclopedia, Disaster Cases, 49 Incident Case Studies | 55 |
-| 17 | [Advanced Patterns](15-advanced-patterns/README.md) | CRDs, Operators, Crossplane, Kueue, AI/ML & GPU, Multi-Tenancy/vCluster, Knative, Chaos, WASM, Sandboxes | 22 |
+| 17 | [Advanced Patterns](15-advanced-patterns/README.md) | CRDs, Operators, Stateful Databases (CNPG/Strimzi), Crossplane, Kueue, AI/ML & GPU, Multi-Tenancy/vCluster, Knative, Chaos, WASM, Sandboxes | 20 |
 | 18 | [Interview Prep](16-interview-prep/README.md) | CKA/CKAD/CKS Mock Exams & Study Plans, Interview Q&A, System Design | 18 |
 | 19 | [Company Case Studies](17-company-cases/README.md) | Production Kubernetes journeys at 31 organizations | 33 |
-| 20 | [Learning Path, Cheatsheets & Examples](docs/README.md) | Learning path, hardening/tuning guides, [cheat-sheets](cheat-sheets/README.md), [examples](examples/README.md) | 59 |
+| 20 | [Learning Path, Cheatsheets & Examples](docs/README.md) | Learning path, hardening/tuning guides, Headlamp/`krew`, [cheat-sheets](cheat-sheets/README.md), [examples](examples/README.md) | 66 |
 
-**Total: 20+ topic categories, 335 Markdown guides & references, and 42 hands-on YAML manifests/tutorials.**
+**Total: 20+ topic categories, 344 Markdown guides & references, and 48 hands-on YAML manifests/tutorials.**
 
-> 💡 *Covers core concepts through Kubernetes v1.36 (Native Sidecars, DRA, In-Place Pod Resize, MutatingAdmissionPolicy), cloud & bare-metal (EKS/GKE/AKS, Talos, MetalLB/kube-vip), platform tooling (Crossplane, Karpenter, Kueue, AI/ML, vCluster, SPIFFE/SPIRE, OpenTelemetry), 49 real-world incident case studies, and 31 company deployments.*
+> 💡 *Covers core concepts through Kubernetes v1.36 (Native Sidecars, DRA, In-Place Pod Resize, MutatingAdmissionPolicy, OCI Image Volumes, Pod User Namespaces), cloud & bare-metal (EKS/GKE/AKS, Talos, MetalLB/kube-vip), platform & AI tooling (Crossplane, Karpenter, Kueue, Gateway Inference Extension, CloudNativePG, Strimzi, Argo Rollouts/Flagger, Tetragon/Hubble, SPIFFE/SPIRE, OpenTelemetry/Vector/Pyroscope), 49 real-world incident case studies, and 31 company deployments.*
 
 ---
 
@@ -188,7 +188,6 @@ graph TD
 | [Boeing](companies-using-kubernetes.md) | Aerospace, HPC workloads |
 | [Adidas](companies-using-kubernetes.md) | E-commerce platform |
 | [Booking.com](companies-using-kubernetes.md) | Travel booking, microservices |
-| [Zalando](companies-using-kubernetes.md) | Fashion e-commerce, event-driven |
 
 > See [Companies Using Kubernetes](companies-using-kubernetes.md) for the full list.
 
@@ -234,7 +233,7 @@ Each concept document follows this structure:
 
 ## Kubernetes Certification Guides
 
-See [kubernetes-certifications.md](kubernetes-certifications.md) for detailed CKA, CKAD, and CKS exam blueprints, study plans, and practice questions.
+See [kubernetes-certifications.md](kubernetes-certifications.md) for detailed KCNA, KCSA, CKA, CKAD, and CKS exam blueprints, study plans, and practice questions.
 
 ---
 
