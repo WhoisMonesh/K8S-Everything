@@ -18,6 +18,13 @@ With a PDB:
 - You **guarantee** a minimum number (or percentage) of pods stay running
 - You control **availability vs. operability** trade-off
 
+```mermaid
+graph LR
+    Drain["kubectl drain / Node Upgrade"] -->|"Eviction API"| Check{"Healthy Pods > minAvailable?"}
+    Check -->|"Yes"| Evict["Allow Eviction"]
+    Check -->|"No"| Block["Block Eviction (429 Too Many Requests)"]
+```
+
 ## Spec
 
 ```yaml

@@ -11,6 +11,12 @@ When you need **Kubernetes on a laptop, on the edge, in CI, or air-gapped**, the
 | **kind** | Docker container (node = container) | containerd-in-container | Runs a normal kubeadm control plane inside one container per node | Local dev, e2e/CI for testing Operators |
 | **minikube** | VM / container / none driver | containerd | Boots a single-node VM; `--driver=none` runs on the host | Local learning, single-node dev |
 
+```mermaid
+graph LR
+    Bin["k3s Single Binary (~60 MB)"] --> CP["Embedded API + Scheduler + Controller + SQLite/etcd"]
+    Bin --> Agent["Embedded containerd + kubelet + Flannel + CoreDNS + Traefik"]
+```
+
 ## k3s — the headline: single-binary Kubernetes
 
 k3s ships the **entire control plane in one ~60 MB binary** and defaults to **SQLite** (with `--cluster` + embedded etcd for HA). It also bundles Coredns, Coreutils-level Flannel CNI, local-storage, Metrics Server, and a Traefik ingress — so `kubectl apply -f` "just works" out of the box.

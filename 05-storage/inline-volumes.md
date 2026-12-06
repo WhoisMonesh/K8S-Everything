@@ -15,6 +15,14 @@ Pod storage is ephemeral by default, but some workloads need:
 
 Inline volumes provide these **without** the PV/PVC indirection — they're declared right in the Pod spec.
 
+```mermaid
+graph TD
+    Pod["Pod (.spec.volumes)"] --> ED["emptyDir (Shared Container Scratch)"]
+    Pod --> CM["configMap / secret (Config Files)"]
+    Pod --> HP["hostPath (Node Filesystem)"]
+    Pod -->|"Pod Deleted"| Gone["Ephemeral Data Removed (except hostPath)"]
+```
+
 ## Inline Volume Types
 
 | Volume | Description | Persistent? | Ephemeral? |

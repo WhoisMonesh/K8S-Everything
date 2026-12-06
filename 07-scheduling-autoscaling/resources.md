@@ -22,6 +22,14 @@ resources:
 - **Limits** cap a container's usage — a "noisy neighbor" can't starve others.
 - They define **Quality of Service (QoS)** classes (Guaranteed, Burstable, BestEffort) and **eviction priority**.
 
+```mermaid
+graph TD
+    Spec["Container requests &amp; limits"] --> Sched["kube-scheduler (uses requests)"]
+    Spec --> Kubelet["kubelet cgroups (enforces limits)"]
+    Kubelet -->|"CPU > limit"| Throttle["CFS CPU Throttled"]
+    Kubelet -->|"Memory > limit"| OOM["OOMKilled (Exit 137)"]
+```
+
 ## How the Scheduler Uses Requests
 
 When scheduling a Pod, the scheduler checks each Node's **allocatable capacity minus already-committed requests**:

@@ -22,6 +22,15 @@ Pods and other K8s objects are dynamic — they come and go. You need a way to:
 
 Labels and selectors provide a **declarative addressing mechanism** for grouping and selecting objects.
 
+## How Selectors Match Pods
+
+```mermaid
+graph LR
+    Svc["Service (selector: app=web, env=prod)"] -->|"matches"| P1["Pod 1 (app=web, env=prod)"]
+    Svc -->|"matches"| P2["Pod 2 (app=web, env=prod)"]
+    Svc -.-|"ignores"| P3["Pod 3 (app=web, env=dev)"]
+```
+
 ## Label Syntax
 
 A **label** is a key-value pair:

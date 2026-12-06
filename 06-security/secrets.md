@@ -15,6 +15,13 @@ Secrets are **namespace-scoped** and consumed by Pods via **env vars** or **moun
 - Grant access per-namespace via RBAC
 - Keep secrets out of logs (when not printed)
 
+```mermaid
+graph LR
+    KMS["External KMS / EncryptionConfiguration"] -->|"encrypts at rest"| Etcd["etcd"]
+    API["kube-apiserver"] <--> Etcd
+    API -->|"projects via RBAC"| Pod["Pod (Volume Mount or Env Var)"]
+```
+
 ## Secret API
 
 ```yaml

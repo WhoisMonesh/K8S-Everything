@@ -22,6 +22,15 @@ Kubernetes and tooling rely on annotations for:
 - Resource monitoring
 - External system integration
 
+```mermaid
+graph TD
+    Obj["Kubernetes Object"] --> Labels["Labels (Indexed, Selectors, Low Cardinality)"]
+    Obj --> Ann["Annotations (Non-Indexed Metadata, Large/Arbitrary)"]
+    Ann --> Ing["Ingress / Cert-Manager Config"]
+    Ann --> Prom["Prometheus Scrape Annotations"]
+    Ann --> GitOps["Argo CD / Deployment Revision Tracking"]
+```
+
 ## Syntax
 
 Same as labels — `key: value`, stored as strings.

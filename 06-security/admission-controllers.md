@@ -9,6 +9,16 @@ An **Admission Controller** is a Kubernetes interceptor that runs **before a res
 Admission controllers run during the API request lifecycle:
 **Authenticate** -> **Authorize (RBAC)** -> **Admit & Mutate** -> **Persist to etcd**
 
+```mermaid
+graph LR
+    Req["API Request"] --> AuthN["Authentication"]
+    AuthN --> AuthZ["Authorization (RBAC)"]
+    AuthZ --> Mut["Mutating Admission"]
+    Mut --> Schema["Object Schema Validation"]
+    Schema --> Val["Validating Admission"]
+    Val --> Etcd["etcd Persistence"]
+```
+
 ## Why It Exists
 
 - **Enforce policies** (no privileged pods, enforce image registry, require resources)

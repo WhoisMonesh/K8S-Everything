@@ -2,9 +2,16 @@
 
 > **Category:** Security / Pod Hardening
 
-The **`securityContext`** (pod-level + container-level) is the knob that controls **which user a container runs as, what Linux capabilities it has, whether it can escalate privileges, which SELinux/AppArmor/seccomp profile it uses, and whether its root filesystem is read-only**. Pod Security Admission (`15-advanced-patterns/pod-patterns`... no, `pod-security-admission.md`) is the *namespace-wide policy* layer on top; `securityContext` is the per-Pod opt-in.
+The **`securityContext`** (pod-level + container-level) is the knob that controls **which user a container runs as, what Linux capabilities it has, whether it can escalate privileges, which SELinux/AppArmor/seccomp profile it uses, and whether its root filesystem is read-only**. [Pod Security Admission](pod-security-admission.md) is the *namespace-wide policy* layer on top; `securityContext` is the per-Pod opt-in.
 
 > `PodSecurityAdmission` says "no privileged Pods in `prod`". `securityContext` is how a Pod *opts out of defaults* (e.g. drops `ALL` capabilities) or *opts in safely* (runs as non-root).
+
+```mermaid
+graph TD
+    PodSC["Pod spec.securityContext (runAsUser, fsGroup, seccompProfile)"] --> C1["Container 1"]
+    PodSC --> C2["Container 2"]
+    ContSC["Container securityContext (overrides: readOnlyRootFilesystem, capabilities)"] --> C1
+```
 
 ## Pod-level vs Container-level
 
@@ -79,7 +86,7 @@ kubectl get pod app -o jsonpath='{.spec.containers[0].securityContext}'
 
 Two classes:
 - **Namespaced** (safe): `net.ipv4.ip_local_port_range`, `fs.inotify.max_user_watches`, `kernel.shm_rmid_forced`, `net.core.somaxconn` — set via `pod.spec.sysctfs`.
-- **Node-wide** (unsafe): `kernel.modules`, `net.ipv4.ip_forward` — requires opt-in on the API server (`--allowed-unsafe-sysctfs`) + kubelet.
+- **Node-wide** (unsafe): `kernel.modules`, `net.ipv4.ip_forward` — requires opt-in on the API server (`--allowed-unsafe-sysctls`) + kubelet.
 
 ```yaml
 sysctfs:

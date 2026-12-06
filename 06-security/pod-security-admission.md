@@ -14,6 +14,14 @@ PSPs were complex, easily bypassed, and created an **RBAC nightmare** (required 
 
 PSA enforces baseline security **default-deny** without custom resource definitions.
 
+```mermaid
+graph TD
+    NS["Namespace Labels (enforce / audit / warn)"] --> PSA["Pod Security Admission"]
+    PSA -->|"enforce=restricted"| Check{"Matches Pod Security Standard?"}
+    Check -->|"Pass"| Allow["Pod Admitted"]
+    Check -->|"Fail"| Reject["Pod Rejected (or Warn/Audit logged)"]
+```
+
 ## Three Pod Security Standards (Levels)
 
 | Level | Enforce | What changes |
