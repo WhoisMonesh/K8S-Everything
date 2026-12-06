@@ -16,6 +16,7 @@ Kubernetes storage provides ways for Pods to **persist data** beyond their lifec
 | [velero.md](velero.md) | Velero cluster backup, restore, and migration |
 | [comparison-backup-solutions.md](comparison-backup-solutions.md) | Velero vs Kasten vs Stash |
 | [inline-volumes.md](inline-volumes.md) | Volumes declared in the Pod spec (hostPath, emptyDir, configMap) |
+| [oci-image-volumes.md](oci-image-volumes.md) | OCI Image Volumes (`volumes[].image`, GA v1.36) for read-only artifacts |
 
 ## Storage Layers
 

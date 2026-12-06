@@ -9,6 +9,8 @@
 - `rbac-rolebinding.yaml` — least-privilege Role + RoleBinding.  OK
 - `restrict-egress.yaml` — deny all egress, allow one namespace/service.  OK
 - `cks-hardening.yaml` — restricted namespace + hardened Deployment + Kyverno signed-image policy + least-privilege RBAC.  OK
+- `external-secret.yaml` — External Secrets Operator `SecretStore` + `ExternalSecret` syncing credentials from AWS Secrets Manager.
+- `validating-admission-policy.yaml` — Native CEL `ValidatingAdmissionPolicy` + binding enforcing owner labels on Deployments.
 
 ## Usage
 

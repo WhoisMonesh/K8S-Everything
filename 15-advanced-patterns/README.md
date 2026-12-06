@@ -9,6 +9,7 @@ Beyond plain Deployments live the patterns that let you **run your own controlle
 | File | Topic |
 |------|-------|
 | [crds-operators.md](crds-operators.md) | CustomResourceDefinitions + the Operator pattern (controller-runtime / OLM) |
+| [stateful-operators-databases.md](stateful-operators-databases.md) | Production Stateful Operators: CloudNativePG (PostgreSQL) & Strimzi (Kafka) |
 | [helm-hooks.md](helm-hooks.md) | Helm hooks (lifecycle: pre/post install/upgrade/delete/test) |
 | [blue-green-canary.md](blue-green-canary.md) | Blue/Green + Canary strategies, feature flags, traffic shifting |
 | [pod-patterns.md](pod-patterns.md) | Sidecar, Ambassador, Adapter, Init-container patterns |

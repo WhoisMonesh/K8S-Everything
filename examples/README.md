@@ -11,8 +11,9 @@ This directory contains ready-to-use Kubernetes YAML manifests and configuration
 | Directory | Description |
 |-----------|-------------|
 | [common-patterns/](common-patterns/) | Reusable YAML templates (deployment, service, ingress) |
-| [advanced/](advanced/) | Advanced patterns (sidecar, init containers, multi-container) |
-| [security/](security/) | RBAC, network policies, PSA, egress examples |
+| [networking/](networking/) | Gateway API (`GatewayClass`, `Gateway`, weighted `HTTPRoute`) |
+| [advanced/](advanced/) | Advanced patterns (native sidecars, init containers, multi-container) |
+| [security/](security/) | RBAC, network policies, PSA, ValidatingAdmissionPolicy, ExternalSecrets |
 | [storage/](storage/) | PV/PVC, StorageClass, volume snapshot examples |
 | [scheduling/](scheduling/) | HPA, VPA, ResourceQuota, LimitRange, PDB, affinity |
 | [monitoring/](monitoring/) | Prometheus, Grafana, alerting examples |

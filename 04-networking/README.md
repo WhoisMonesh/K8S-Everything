@@ -23,6 +23,7 @@ Kubernetes networking connects pods to each other, services, and the outside wor
 | [nginx-ingress.md](nginx-ingress.md) | NGINX Ingress Controller |
 | [traefik-ingress.md](traefik-ingress.md) | Traefik Ingress Controller |
 | [gateway-api.md](gateway-api.md) | Gateway API (GatewayClass/Gateway/HTTPRoute) - Ingress successor |
+| [gateway-api-inference.md](gateway-api-inference.md) | Gateway API Inference Extension (`InferencePool` & LLM KV-cache routing) |
 
 ## Network Policies (East-West Security)
 

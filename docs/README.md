@@ -11,6 +11,9 @@
 | 3 | Security Hardening Guide | [security-hardening-guide.md](security-hardening-guide.md) |
 | 4 | Performance Tuning Guide | [performance-tuning-guide.md](performance-tuning-guide.md) |
 | 5 | Advanced YAML Examples | [advanced-yaml-examples.md](advanced-yaml-examples.md) |
+| 6 | Headlamp UI & `kubectl krew` Plugins | [tools/headlamp-krew.md](tools/headlamp-krew.md) |
+| 7 | k9s Terminal UI | [tools/k9s.md](tools/k9s.md) |
+| 8 | stern Multi-Pod Log Tailing | [tools/stern.md](tools/stern.md) |
 
 ## Related
 

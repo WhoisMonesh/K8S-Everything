@@ -14,6 +14,7 @@ Observability = understanding what your cluster and apps are doing through **met
 | [logging.md](logging.md) | Logging architecture (stdout vs sidecars) |
 | [tracing.md](tracing.md) | Distributed tracing (OpenTelemetry, Jaeger, Tempo, sampling) |
 | [opentelemetry.md](opentelemetry.md) | OpenTelemetry Collector & Kubernetes instrumentation |
+| [telemetry-pipelines-profiling.md](telemetry-pipelines-profiling.md) | Vector, Grafana Alloy, VictoriaMetrics & eBPF Continuous Profiling |
 | [alerting.md](alerting.md) | PrometheusRule & Alertmanager routing/inhibition |
 | [comparison-prometheus-datadog.md](comparison-prometheus-datadog.md) | Prometheus vs Datadog vs New Relic |
 
