@@ -1,0 +1,19 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: orders-worker-scaler
+  namespace: default
+spec:
+  scaleTargetRef:
+    name: orders-worker
+  pollingInterval: 15
+  cooldownPeriod: 120
+  minReplicaCount: 0
+  maxReplicaCount: 25
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: events-kafka-kafka-bootstrap.streaming.svc:9092
+        consumerGroup: orders-processors
+        topic: orders.created
+        lagThreshold: "50"

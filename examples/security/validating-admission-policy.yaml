@@ -1,0 +1,28 @@
+# Native in-process CEL ValidatingAdmissionPolicy (GA in Kubernetes v1.30+)
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: require-owner-label-on-deployments
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["deployments"]
+  validations:
+    - expression: "has(object.metadata.labels) && 'owner' in object.metadata.labels && size(object.metadata.labels['owner']) > 0"
+      message: "Deployments must define a non-empty metadata.labels['owner'] label."
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: bind-require-owner-label-prod
+spec:
+  policyName: require-owner-label-on-deployments
+  validationActions: ["Deny"]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        environment: production

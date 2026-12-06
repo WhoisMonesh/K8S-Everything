@@ -1,0 +1,51 @@
+# Native Sidecar pattern (GA in Kubernetes v1.33+)
+# initContainers with restartPolicy: Always start before app containers,
+# stay running alongside them, and terminate last on Pod shutdown.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-with-native-sidecar
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: api-with-native-sidecar
+  template:
+    metadata:
+      labels:
+        app: api-with-native-sidecar
+    spec:
+      initContainers:
+        - name: log-shipper
+          image: fluent/fluent-bit:3.2
+          restartPolicy: Always
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "100m"
+              memory: "128Mi"
+          volumeMounts:
+            - name: app-logs
+              mountPath: /var/log/app
+              readOnly: true
+      containers:
+        - name: api
+          image: nginx:1.27-alpine
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+          volumeMounts:
+            - name: app-logs
+              mountPath: /var/log/nginx
+      volumes:
+        - name: app-logs
+          emptyDir: {}
