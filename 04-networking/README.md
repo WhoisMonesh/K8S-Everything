@@ -11,6 +11,8 @@ Kubernetes networking connects pods to each other, services, and the outside wor
 | [networking.md](networking.md) | Pod model, CNI, container networking |
 | [services.md](services.md) | Service types: ClusterIP, NodePort, LoadBalancer, Headless |
 | [coredns.md](coredns.md) | Cluster DNS for service discovery |
+| [external-dns.md](external-dns.md) | Automated DNS records from Ingress, Gateway, and Services |
+| [metallb-kube-vip.md](metallb-kube-vip.md) | Bare-metal `LoadBalancer` Services and control-plane VIPs |
 
 ## Ingress & Traffic Ingestion
 
@@ -65,4 +67,4 @@ graph LR
 - [03 - Workloads](../03-workloads/README.md) — Deployments, DaemonSets
 - [07 - Scheduling & Autoscaling](../07-scheduling-autoscaling/README.md) — Affinity, taints
 - [08 - Cluster Operations](../08-cluster-operations/README.md) — Troubleshooting, upgrades
-- [11 - Service Mesh](../12-service-mesh/README.md) — Advanced traffic management
+- [12 - Service Mesh](../12-service-mesh/README.md) — Advanced traffic management

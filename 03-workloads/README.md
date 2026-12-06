@@ -25,6 +25,7 @@ Workload resources manage the Pods that run your applications. This section cove
 | [Cluster Autoscaler](cluster-autoscaler.md) | Node-level scaling |
 | [Priority Classes](priority-classes.md) | Pod scheduling priority |
 | [Pod Disruption Budget](pdb.md) | Graceful disruption control |
+| [KubeVirt](kubevirt.md) | Virtual machines alongside containers (`VirtualMachine` CRD) |
 
 ## Quick Reference
 

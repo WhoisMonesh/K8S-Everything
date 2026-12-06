@@ -12,6 +12,7 @@ Running Kubernetes on **managed cloud** providers (EKS, GKE, AKS) gives you the 
 | [gke.md](gke.md) | GKE — node pools, Autopilot, node auto-provisioning, GKE ingress |
 | [aks.md](aks.md) | AKS — VMSS, managed identity (MSI), AAD integration |
 | [k3s.md](k3s.md) | k3s/k0s/kind/minikube — lightweight + single-binary clustering |
+| [talos-linux.md](talos-linux.md) | Talos Linux — immutable, API-driven Kubernetes OS |
 
 ## Architecture
 

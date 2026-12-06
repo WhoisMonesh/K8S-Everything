@@ -10,6 +10,7 @@ This category covers Kubernetes' built-in security primitives: **authentication,
 |------|-------|
 | [rbac.md](rbac.md) | RBAC: roles, bindings, service accounts |
 | [service-accounts.md](service-accounts.md) | ServiceAccounts, tokens, IAM integration |
+| [spiffe-spire.md](spiffe-spire.md) | SPIFFE & SPIRE cryptographic workload identity (SVIDs) |
 | [secrets.md](secrets.md) | Secret management (etcd encryption, external secrets) |
 | [pod-security-admission.md](pod-security-admission.md) | PSA (replaced PodSecurityPolicy) |
 | [admission-controllers.md](admission-controllers.md) | Admission controllers (PodSecurity, NamespaceLifecycle, etc.) |
@@ -57,4 +58,4 @@ graph TD
 
 - [Networking](../04-networking/README.md)
 - [Cluster Operations](../08-cluster-operations/README.md)
-- [Observability](../08-cluster-operations/README.md)
+- [Observability](../13-observability/README.md)

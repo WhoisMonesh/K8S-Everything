@@ -16,27 +16,27 @@
 |---|----------|-----------|-----------|
 | 1 | Core Concepts | [01-core-concepts](01-core-concepts) | [README](01-core-concepts/README.md) + 16 docs |
 | 2 | Architecture | [02-architecture](02-architecture) | [README](02-architecture/README.md) + 12 docs |
-| 3 | Workloads | [03-workloads](03-workloads) | [README](03-workloads/README.md) + 15 docs |
-| 4 | Networking | [04-networking](04-networking) | [README](04-networking/README.md) + 18 docs |
-| 5 | Storage | [05-storage](05-storage) | [README](05-storage/README.md) + 7 docs |
-| 6 | Security | [06-security](06-security) | [README](06-security/README.md) + 19 docs |
+| 3 | Workloads | [03-workloads](03-workloads) | [README](03-workloads/README.md) + 16 docs |
+| 4 | Networking | [04-networking](04-networking) | [README](04-networking/README.md) + 20 docs |
+| 5 | Storage | [05-storage](05-storage) | [README](05-storage/README.md) + 8 docs |
+| 6 | Security | [06-security](06-security) | [README](06-security/README.md) + 20 docs |
 | 7 | Scheduling & Autoscaling | [07-scheduling-autoscaling](07-scheduling-autoscaling) | [README](07-scheduling-autoscaling/README.md) + 14 docs |
 | 8 | Cluster Operations | [08-cluster-operations](08-cluster-operations) | [README](08-cluster-operations/README.md) + 15 docs |
-| 9 | Cloud Integrations | [09-cloud-integrations](09-cloud-integrations) | [README](09-cloud-integrations/README.md) + 7 docs |
+| 9 | Cloud Integrations | [09-cloud-integrations](09-cloud-integrations) | [README](09-cloud-integrations/README.md) + 8 docs |
 | 10 | Package Management | [10-package-management](10-package-management) | [README](10-package-management/README.md) + 7 docs |
-| 11 | CI/CD & GitOps | [11-ci-cd-gitops](11-ci-cd-gitops) | [README](11-ci-cd-gitops/README.md) + 5 docs |
+| 11 | CI/CD & GitOps | [11-ci-cd-gitops](11-ci-cd-gitops) | [README](11-ci-cd-gitops/README.md) + 6 docs |
 | 11b | Supply Chain Security | [11-supply-chain](11-supply-chain) | [README](11-supply-chain/README.md) + 3 docs |
 | 12 | Service Mesh | [12-service-mesh](12-service-mesh) | [README](12-service-mesh/README.md) + 5 docs |
 | 13 | Observability | [13-observability](13-observability) | [README](13-observability/README.md) + 9 docs |
 | 14 | Troubleshooting | [14-troubleshooting](14-troubleshooting) | [README](14-troubleshooting/README.md) + 4 docs + [incidents/](14-troubleshooting/incidents) (49 case studies + README) |
-| 15 | Advanced Patterns | [15-advanced-patterns](15-advanced-patterns) | [README](15-advanced-patterns/README.md) + 14 docs + chaos-lab |
+| 15 | Advanced Patterns | [15-advanced-patterns](15-advanced-patterns) | [README](15-advanced-patterns/README.md) + 16 docs + chaos-lab |
 | 16 | Interview Prep | [16-interview-prep](16-interview-prep) | [README](16-interview-prep/README.md) + 17 docs |
 | 17 | Company Cases | [17-company-cases](17-company-cases) | [README](17-company-cases/README.md) + 32 docs |
 | 18 | Learning & Reference | [docs](docs) | [README](docs/README.md) + 8 docs |
 | 19 | Cheat Sheets | [cheat-sheets](cheat-sheets) | [README](cheat-sheets/README.md) + 7 docs |
 | 20 | Examples | [examples](examples) | [README](examples/README.md) + 42 manifests & tutorials |
 
-**Total: 21 sections, 325 Markdown documents + 28 YAML/script examples.**
+**Total: 21 sections, 335 Markdown documents + 28 YAML/script examples.**
 
 ---
 
@@ -97,6 +97,7 @@
 | 13 | Priority Classes | [priority-classes.md](03-workloads/priority-classes.md) |
 | 14 | Pod Disruption Budget | [pdb.md](03-workloads/pdb.md) |
 | 15 | Native Sidecar Containers | [native-sidecars.md](03-workloads/native-sidecars.md) |
+| 16 | KubeVirt (Virtual Machines) | [kubevirt.md](03-workloads/kubevirt.md) |
 
 ## 4. Networking (04-networking)
 
@@ -120,6 +121,8 @@
 | 16 | NGINX vs Traefik vs HAProxy | [comparison-ingress-controllers.md](04-networking/comparison-ingress-controllers.md) |
 | 17 | Calico | [calico.md](04-networking/calico.md) |
 | 18 | Flannel | [flannel.md](04-networking/flannel.md) |
+| 19 | ExternalDNS | [external-dns.md](04-networking/external-dns.md) |
+| 20 | MetalLB & kube-vip | [metallb-kube-vip.md](04-networking/metallb-kube-vip.md) |
 
 ## 5. Storage (05-storage)
 
@@ -132,6 +135,7 @@
 | 5 | Volume Snapshots | [volume-snapshots.md](05-storage/volume-snapshots.md) |
 | 6 | Velero vs Kasten vs Stash | [comparison-backup-solutions.md](05-storage/comparison-backup-solutions.md) |
 | 7 | Velero Backup & Restore | [velero.md](05-storage/velero.md) |
+| 8 | Distributed CSI Engines (Rook-Ceph, Longhorn, OpenEBS) | [csi-storage-engines.md](05-storage/csi-storage-engines.md) |
 
 ## 6. Security (06-security)
 
@@ -156,6 +160,7 @@
 | 17 | Migration: PSP to PSA | [migration-psp-to-psa.md](06-security/migration-psp-to-psa.md) |
 | 18 | Kubewarden | [kubewarden.md](06-security/kubewarden.md) |
 | 19 | MutatingAdmissionPolicy (CEL) | [mutating-admission-policy.md](06-security/mutating-admission-policy.md) |
+| 20 | SPIFFE & SPIRE Workload Identity | [spiffe-spire.md](06-security/spiffe-spire.md) |
 
 ## 7. Scheduling & Autoscaling (07-scheduling-autoscaling)
 
@@ -208,6 +213,7 @@
 | 5 | Microsoft AKS | [aks.md](09-cloud-integrations/aks.md) |
 | 6 | Microsoft AKS Deep Dive | [aks-deep-dive.md](09-cloud-integrations/aks-deep-dive.md) |
 | 7 | Lightweight K8s (k3s/k0s/kind/minikube) | [k3s.md](09-cloud-integrations/k3s.md) |
+| 8 | Talos Linux (Immutable K8s OS) | [talos-linux.md](09-cloud-integrations/talos-linux.md) |
 
 ## 9. Package Management (10-package-management)
 
@@ -230,6 +236,7 @@
 | 3 | Flux | [flux.md](11-ci-cd-gitops/flux.md) |
 | 4 | Tekton | [tekton.md](11-ci-cd-gitops/tekton.md) |
 | 5 | ArgoCD vs Flux vs JayeX | [comparison-argocd-flux-jenkinsx.md](11-ci-cd-gitops/comparison-argocd-flux-jenkinsx.md) |
+| 6 | Local Dev & IDP (Tilt, Skaffold, Backstage) | [local-dev-idp.md](11-ci-cd-gitops/local-dev-idp.md) |
 
 ## 10b. Supply Chain Security (11-supply-chain)
 
@@ -370,6 +377,8 @@
 | 13 | WebAssembly (Wasm) Workloads | [wasm.md](15-advanced-patterns/wasm.md) |
 | 14 | Crossplane (Control Planes) | [crossplane.md](15-advanced-patterns/crossplane.md) |
 | 15 | Kueue (Batch & AI/ML Queueing) | [kueue.md](15-advanced-patterns/kueue.md) |
+| 16 | AI/ML & GPU Workloads (GPU Operator, KubeRay, Kubeflow) | [ai-ml-workloads.md](15-advanced-patterns/ai-ml-workloads.md) |
+| 17 | Multi-Tenancy & Virtual Clusters (vCluster, HNC, Capsule) | [multi-tenancy-vcluster.md](15-advanced-patterns/multi-tenancy-vcluster.md) |
 
 ## 14c. Company Case Studies (17-company-cases)
 
