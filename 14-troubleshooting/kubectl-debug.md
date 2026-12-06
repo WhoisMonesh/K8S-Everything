@@ -4,6 +4,14 @@
 
 This doc covers the `kubectl` toolkit for debugging: `describe`, events, logs, port-forward, and the **ephemeral container** escape hatch for "I can't get a shell".
 
+```mermaid
+graph TD
+    Sym["Pod Failing / CrashLooping"] --> Desc["kubectl describe pod (Check Events)"]
+    Sym --> Logs["kubectl logs -p (Previous Container)"]
+    Sym -->|"Distroless / No Shell"| Debug["kubectl debug -it (Ephemeral Container)"]
+    Sym -->|"Node Issue"| NodeDbg["kubectl debug node/name"]
+```
+
 ## The Usual Commands
 
 ```bash

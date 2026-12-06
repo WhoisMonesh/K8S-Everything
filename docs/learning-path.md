@@ -27,7 +27,7 @@
 | 4 | Pod Lifecycle | [01-core-concepts/pod-lifecycle.md](../01-core-concepts/pod-lifecycle.md) | 30 min |
 | 5 | ReplicaSets | [01-core-concepts/replicasets.md](../01-core-concepts/replicasets.md) | 20 min |
 | 6 | Deployments | [01-core-concepts/deployments.md](../01-core-concepts/deployments.md) | 45 min |
-| 7 | **Lab:** Deploy nginx, scale it, rollout undo | [Lab 1](#lab-1) | 45 min |
+| 7 | **Lab:** Deploy nginx, scale it, rollout undo | [Lab 1](#lab-1-deploy-and-scale-nginx) | 45 min |
 
 ### Week 2: Networking + Config
 
@@ -39,7 +39,7 @@
 | 11 | ConfigMaps | [01-core-concepts/configmaps.md](../01-core-concepts/configmaps.md) | 30 min |
 | 12 | Secrets | [01-core-concepts/secrets.md](../01-core-concepts/secrets.md) | 30 min |
 | 13 | Volumes + PVCs | [01-core-concepts/volumes.md](../01-core-concepts/volumes.md) | 45 min |
-| 14 | **Lab:** Expose nginx with Service + Ingress | [Lab 2](#lab-2) | 45 min |
+| 14 | **Lab:** Expose nginx with Service + Ingress | [Lab 2](#lab-2-expose-with-service--ingress) | 45 min |
 
 ### Phase 1 Checkpoint
 
@@ -68,7 +68,7 @@ curl http://<external-ip>
 | 18 | Service Accounts | [06-security/service-accounts.md](../06-security/service-accounts.md) | 30 min |
 | 19 | Pod Security Standards | [06-security/pod-security-context.md](../06-security/pod-security-context.md) | 45 min |
 | 20 | Network Policies | [04-networking/network-policies.md](../04-networking/network-policies.md) | 45 min |
-| 21 | **Lab:** Lock down nginx with RBAC + NetPol | [Lab 3](#lab-3) | 45 min |
+| 21 | **Lab:** Lock down nginx with RBAC + NetPol | [Lab 3](#lab-3-security-lockdown) | 45 min |
 
 ### Week 4: Scaling + Operations
 
@@ -79,8 +79,8 @@ curl http://<external-ip>
 | 24 | VPA | [03-workloads/vpa.md](../03-workloads/vpa.md) | 30 min |
 | 25 | PDB | [03-workloads/pdb.md](../03-workloads/pdb.md) | 30 min |
 | 26 | Deployment Strategies | [03-workloads/deployment-strategies.md](../03-workloads/deployment-strategies.md) | 45 min |
-| 27 | Health Probes | [03-workloads/pods.md](../03-workloads/pods.md#health-checks) | 30 min |
-| 28 | **Lab:** Add HPA + PDB + resource limits | [Lab 4](#lab-4) | 45 min |
+| 27 | Health Probes | [03-workloads/pods.md](../03-workloads/pods.md#pod-spec-essentials) | 30 min |
+| 28 | **Lab:** Add HPA + PDB + resource limits | [Lab 4](#lab-4-hpa--pdb--resources) | 45 min |
 
 ### Phase 2 Checkpoint
 
@@ -117,7 +117,7 @@ kubectl describe pod <pod> | grep -A5 "Limits"
 | 37 | Troubleshooting Encyclopedia | [14-troubleshooting/troubleshooting-encyclopedia.md](../14-troubleshooting/troubleshooting-encyclopedia.md) | 60 min |
 | 38 | Disaster Cases | [14-troubleshooting/disaster-cases.md](../14-troubleshooting/disaster-cases.md) | 45 min |
 | 39 | Incident Case Studies (39 real outages) | [14-troubleshooting/incidents/README.md](../14-troubleshooting/incidents/README.md) | 60 min |
-| 40 | **Lab:** Troubleshoot broken deployments | [Lab 5](#lab-5) | 60 min |
+| 40 | **Lab:** Troubleshoot broken deployments | [Lab 5](#lab-5-troubleshooting) | 60 min |
 
 ### Phase 3 Checkpoint
 

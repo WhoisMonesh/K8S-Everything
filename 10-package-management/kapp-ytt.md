@@ -17,6 +17,13 @@
 | App CRD | No | Yes (logical app unit) |
 | Dependencies | Subcharts | kapp dependency |
 
+```mermaid
+graph LR
+    Base["YAML Templates"] -->|"overlays &amp; data values"| YTT["ytt (Structured YAML Templating)"]
+    YTT -->|"manifests"| Kapp["kapp (Diff, Order, Track App)"]
+    Kapp -->|"applies &amp; waits"| Cluster["Kubernetes Cluster"]
+```
+
 ---
 
 ## kapp — Kubernetes Application Manager

@@ -6,6 +6,13 @@
 
 A **Helm Chart** is a package that describes a Kubernetes application: its manifests (templates), default config (values), dependencies, and metadata. Authoring charts lets you make your app **installable and configurable** via `helm install`.
 
+```mermaid
+graph LR
+    Chart["Chart Templates (templates/)"] -->|"rendered with"| Vals["values.yaml + --set"]
+    Vals -->|"produces"| Manifests["Kubernetes YAML Manifests"]
+    Manifests -->|"applied &amp; tracked as release"| Cluster["Kubernetes Cluster"]
+```
+
 ## Chart Structure
 
 ```

@@ -15,6 +15,14 @@ Chaos Engineering is the discipline of experimenting on a system to build confid
 4. **Verify the hypothesis** — Did the system behave as expected?
 5. **Automate** — Continuously test to prevent regression
 
+```mermaid
+graph LR
+    Hyp["1. Steady State Hypothesis"] --> Exp["2. Inject Fault (Chaos Mesh / Litmus)"]
+    Exp --> Obs["3. Observe SLOs &amp; Alerts"]
+    Obs -->|"Degraded"| Fix["4. Fix Resilience Gap (PDB, Retries)"]
+    Obs -->|"Resilient"| Auto["5. Automate in Staging/Prod"]
+```
+
 ## Chaos Tools for Kubernetes
 
 | Tool | Type | Scope | Source |

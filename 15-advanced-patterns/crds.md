@@ -7,6 +7,13 @@
 
 A CRD defines a **new resource type** that Kubernetes can manage alongside built-in resources (Pods, Services, etc.). Once you create a CRD, you can use `kubectl get`, `kubectl apply`, and controllers to manage your custom resources.
 
+```mermaid
+graph LR
+    CRD["CustomResourceDefinition (Schema + Group/Version)"] -->|"registers endpoint"| API["kube-apiserver"]
+    CR["Custom Resource YAML (kind: MyApp)"] -->|"validated &amp; stored"| API
+    Ctrl["Custom Controller / Operator"] -->|"watches &amp; reconciles"| API
+```
+
 ## Why CRDs?
 
 | Problem | Before CRD | With CRD |

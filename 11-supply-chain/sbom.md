@@ -10,6 +10,13 @@ An SBOM lists every package, library, and dependency in a software artifact — 
 - **License compliance**: identify GPL/MIT/Apache dependencies
 - **Supply chain security**: verify provenance and integrity of components
 
+```mermaid
+graph LR
+    Img["Container Image"] -->|"Syft"| SBOM["SBOM (SPDX / CycloneDX)"]
+    SBOM -->|"Grype / Trivy"| CVEs["Vulnerability Report"]
+    SBOM -->|"Cosign attest"| Reg["OCI Registry Attestation"]
+```
+
 ## SBOM Formats
 
 | Format | Standard | Tool |

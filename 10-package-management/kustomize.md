@@ -14,6 +14,14 @@ One repo of vanilla manifests, customized per environment (dev/staging/prod) by 
 - **Git-first** — overlays live in Git; `kubectl apply -k` is built into `kubectl`
 - Works natively with GitOps tools (Argo CD, Flux)
 
+```mermaid
+graph LR
+    Base["base/ (Deployment, Service)"] -->|"patched by"| Dev["overlays/dev"]
+    Base -->|"patched by"| Prod["overlays/prod"]
+    Dev -->|"kubectl apply -k"| DevNS["Dev Namespace"]
+    Prod -->|"kubectl apply -k"| ProdNS["Prod Namespace"]
+```
+
 ## Directory Layout
 
 ```
@@ -193,7 +201,7 @@ resources:
 ```
 
 ### "no matches for kind" in a patch
-```yaml
+```bash
 # The patch target Kind doesn't exist, or the base file is missing it.
 # Check: does the base have that Kind? Is the apiVersion correct?
 kubectl kustomize build overlays/prod | grep <kind>

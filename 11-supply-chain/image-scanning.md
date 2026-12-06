@@ -10,6 +10,14 @@
 - **Misconfigurations** (running as root, exposed ports, secrets in layers)
 - **License violations** (GPL in proprietary images)
 
+```mermaid
+graph LR
+    Build["CI Image Build"] --> Scan["Trivy / Grype Vulnerability Scan"]
+    Scan -->|"Critical/High CVEs"| Fail["Fail Pipeline"]
+    Scan -->|"Pass"| Reg["Push to Registry"]
+    Reg --> Adm["Admission Policy (Kyverno / ValidatingAdmissionPolicy)"]
+```
+
 ## Scanning Tools
 
 | Tool | Type | Free | Integration |

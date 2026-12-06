@@ -4,6 +4,14 @@
 
 A **Helm hook** is a manifest annotated with `helm.sh/hook: <phase>` that runs **at a specific point** in a release's lifecycle — instead of being a normal, steady-state object. Hooks are how you do **migrations, jobs, and cleanup** around a `helm install`/`upgrade`.
 
+```mermaid
+graph LR
+    Render["Render Templates"] --> Pre["pre-install / pre-upgrade Hook Job"]
+    Pre -->|"Job Completes"| Apply["Apply Release Manifests"]
+    Apply --> Post["post-install / post-upgrade Hook Job"]
+    Post --> Cleanup["Apply hook-delete-policy"]
+```
+
 ## Hook Lifecycle
 
 | Hook | Fires when | Typical use |
