@@ -1,0 +1,29 @@
+site_name: K8S-Everything
+site_description: Complete Kubernetes Encyclopedia — core concepts, architecture, operations, troubleshooting, interview prep, and real-world incidents.
+repo_url: https://github.com/WhoisMonesh/K8S-Everything
+repo_name: WhoisMonesh/K8S-Everything
+docs_dir: .
+
+theme:
+  name: material
+  features:
+    - navigation.indexes
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - tables
+  - admonition
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+exclude_docs: |
+  scripts/
+  .github/
+  LICENSE
+  CONTRIBUTING.md

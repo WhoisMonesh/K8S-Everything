@@ -18,8 +18,21 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate internal Markdown links
-        run: python3 validate-links.py
+      - name: Install YAML parser
+        run: pip install pyyaml
+
+      - name: Validate internal Markdown links and anchors
+        run: python3 scripts/validate-links.py
 
       - name: Validate Mermaid diagrams
-        run: python3 check-mermaid.py
+        run: python3 scripts/check-mermaid.py
+
+      - name: Validate YAML files
+        run: |
+          python3 -c '
+          import glob, yaml
+          files = sorted(glob.glob("examples/**/*.yaml", recursive=True) + glob.glob("15-advanced-patterns/**/*.yaml", recursive=True) + [".github/workflows/ci.yml", "mkdocs.yml"])
+          for f in files:
+              list(yaml.safe_load_all(open(f, encoding="utf-8")))
+          print(f"Validated {len(files)} YAML files successfully.")
+          '

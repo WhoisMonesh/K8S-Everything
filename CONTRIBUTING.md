@@ -20,8 +20,8 @@ Concept guides follow this structure:
 Before opening a pull request, verify all internal links and Mermaid diagrams locally:
 
 ```bash
-python3 validate-links.py
-python3 check-mermaid.py
+python3 scripts/validate-links.py
+python3 scripts/check-mermaid.py
 ```
 
 - Always wrap Mermaid node labels containing parentheses, slashes, or colons in double quotes (e.g. `A["Pod (Running)"]`).
