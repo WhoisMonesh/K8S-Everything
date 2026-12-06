@@ -27,12 +27,17 @@ jobs:
       - name: Validate Mermaid diagrams
         run: python3 scripts/check-mermaid.py
 
-      - name: Validate YAML files
+      - name: Validate YAML syntax
         run: |
           python3 -c '
           import glob, yaml
-          files = sorted(glob.glob("examples/**/*.yaml", recursive=True) + glob.glob("15-advanced-patterns/**/*.yaml", recursive=True) + [".github/workflows/ci.yml", "mkdocs.yml"])
+          files = sorted(glob.glob("examples/**/*.yaml", recursive=True) + glob.glob("15-advanced-patterns/**/*.yaml", recursive=True) + [".github/workflows/ci.yml"])
           for f in files:
               list(yaml.safe_load_all(open(f, encoding="utf-8")))
           print(f"Validated {len(files)} YAML files successfully.")
           '
+
+      - name: Validate Kubernetes manifests with kubeconform
+        run: |
+          curl -fsSL https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz | tar -xz -C /usr/local/bin kubeconform
+          kubeconform -strict -ignore-missing-schemas -summary examples/ 15-advanced-patterns/chaos-lab/

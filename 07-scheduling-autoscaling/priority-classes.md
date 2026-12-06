@@ -24,7 +24,7 @@ preemptionPolicy: PreemptLowerPriority   # or Never
 |-------|--------|
 | `value` | Higher = scheduled first + can preempt |
 | `preemptionPolicy` | `PreemptLowerPriority` (default) \| `Never` |
-| Built-in | `system-cluster-critical` (2000000000), `system-node-critical` (2000000000+1) — non-preemptable |
+| Built-in | `system-cluster-critical` (`2000000000`), `system-node-critical` (`2000001000`) |
 | Preemption | High-priority Pod evicts the lowest-priority Pod on the best-fit Node |
 | Used by | HPA / VPA / Cluster Autoscaler to ensure critical workloads get capacity |
 
