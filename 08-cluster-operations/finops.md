@@ -20,7 +20,7 @@ graph TD
 
 | Bucket | What to measure | Tooling |
 |--------|-----------------|---------|
-| **Compute** (biggest, ~60-70%) | node CPU/mem **request** vs **usage**; `container_cpu_usage_seconds_total` + `requests` | `kube-state-metrics`, KubeCost, CloudWatch/CUR |
+| **Compute** (biggest, ~60-70%) | node CPU/mem **request** vs **usage**; `container_cpu_usage_seconds_total` + `requests` | `kube-state-metrics`, **OpenCost** (CNCF), Kubecost, CloudWatch/CUR |
 | **Idle nodes** | nodes that exist but run almost no workload (over-provisioned ASGs) | Cluster-autoscaler `expendable`/scale-down, Spot |
 | **Storage** | PV GiB-months, snapshots, object storage egress | CSI metrics, S3/COS usage |
 | **Network/LBs** | per-Service LB (AWS ELB $), NAT-GW hourly, egress | cloud provider billing, KubeCost network cost |
@@ -46,7 +46,7 @@ Rule: **every namespace** carries cost-allocation labels (team, product, environ
 2. **Right-size** — shrink `requests` to actual usage (not "max ever"), drop unused limits. Avoid hard CPU `limits` (they throttle).
 3. **Spot / preemptible** for stateless workloads (`nodeAffinity` + `tolerations`; handle `SIGTERM`/preemption). Karpenter/Cluster-autoscaler diversify.
 4. **Right-node** — pick an `m5.xlarge` over `m5.24xlarge` for most teams; right-size the node type (not just the pod).
-5. **Pod Autoscaling** — HPA/VPA so you don't over-provision headroom (`--horizontal-pod-autoscaler`.
+5. **Pod Autoscaling & In-Place Resize** — use HPA/VPA (and Kubernetes v1.35+ GA in-place Pod resizing) plus Karpenter node consolidation so you don't over-provision headroom.
 6. **Network** — one `LoadBalancer` per cluster, or Gateway API + shared IPs; avoid `NodePort`-to-internet; delete orphan ELBs.
 
 ## CPU limits are an anti-pattern (FinOps note)
@@ -57,7 +57,8 @@ A hard CPU limit can throttle your SLOs while you pay for the **request** — yo
 
 | Tool | Type | Best for |
 |------|------|----------|
-| **KubeCost / Kubecost** | OSS + enterprise | allocation + idle + recommendations |
+| **OpenCost** | CNCF OSS | Vendor-neutral real-time Kubernetes & cloud cost allocation via Prometheus |
+| **Kubecost** | OSS + enterprise | OpenCost-based UI + multi-cluster optimization recommendations |
 | **CloudHealth / Turbonomic / Harness CCM** | commercial | multi-cloud + reserved-instance planning |
 | **AWS CUR / GCP Billing Export → BigQuery** | native | when you already live in one cloud |
 | **`resource-scissors` / Goldilocks** | OSS | right-sizing recommendations |
@@ -88,4 +89,3 @@ A: Idle = nodes whose CPU/mem **usage is a small fraction of their requests** (u
 - [Cluster Autoscaling](../03-workloads/cluster-autoscaler.md)
 - [HPA & VPA](../07-scheduling-autoscaling/hpa-vpa.md)
 - [Resource Requests/Limits](../07-scheduling-autoscaling/resource-management.md)
-- [Kubernetes Architecture](../02-architecture/architecture.md)

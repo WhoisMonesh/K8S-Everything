@@ -4,13 +4,15 @@
 
 ## Overview
 
-The Cloud Native Computing Foundation (CNCF) offers three Kubernetes certifications that validate your skills in different roles:
+The Cloud Native Computing Foundation (CNCF) offers five Kubernetes certifications that validate your skills across roles:
 
-| Certification | Level | Focus | Prerequisites |
-|--------------|-------|-------|---------------|
-| **CKA** | Associate | Cluster Administrator | None |
-| **CKAD** | Associate | Application Developer | None (CKA recommended) |
-| **CKS** | Specialty | Security Specialist | CKA (must be current) |
+| Certification | Level | Focus | Format | Prerequisites |
+|--------------|-------|-------|--------|---------------|
+| **KCNA** | Associate (entry) | Cloud Native & K8s Fundamentals | Multiple-choice (90 min) | None |
+| **KCSA** | Associate (entry) | Cloud Native Security Fundamentals | Multiple-choice (90 min) | None |
+| **CKA** | Administrator | Cluster Architecture, Upgrades & Ops | Hands-on terminal (120 min) | None |
+| **CKAD** | Developer | App Design, Packaging & Debugging | Hands-on terminal (120 min) | None (CKA recommended) |
+| **CKS** | Specialty | Hardening, Runtime & Supply Chain Security | Hands-on terminal (120 min) | Active CKA |
 
 ---
 
@@ -25,15 +27,15 @@ The Cloud Native Computing Foundation (CNCF) offers three Kubernetes certificati
 - **Validity**: 2 years
 - **Environment**: Proctored remote desktop terminal with official Kubernetes docs access
 
-### Curriculum (as of v1.31)
+### Curriculum (Updated 2025+ — CKA v1.32+)
 
 | Domain | Weight | Topics |
 |--------|--------|--------|
-| **Cluster Architecture, Installation & Configuration** | 25% | - Plan deployment<br>- kubeadm install/configure HA control plane<br>- High availability (kubeadm HA)<br>- Version skew policy<br>- Container runtime |
-| **Workloads** | 15% | - Deployments, StatefulSets, DaemonSets<br>- Pod management<br>- ConfigMaps & Secrets<br>- Multi-container pods |
-| **Services & Networking** | 20% | - Service networking<br>- Ingress controllers<br>- Network policies<br>- CoreDNS configuration |
-| **Storage** | 10% | - Storage classes<br>- PV/PVC provisioning<br>- Read/Write modes<br>- Storage drivers |
-| **Troubleshooting** | 30% | - kubelet issues<br>- application failures<br>- control plane issues<br>- networking issues |
+| **Cluster Architecture, Installation & Configuration** | 25% | - `kubeadm` install/configure HA control plane<br>- Upgrades, etcd backup/restore, CRI, RBAC, Helm & Kustomize |
+| **Workloads & Scheduling** | 15% | - Deployments, StatefulSets, DaemonSets<br>- ConfigMaps, Secrets, Resource limits, autoscaling |
+| **Services & Networking** | 20% | - Service networking, CoreDNS<br>- Ingress **& Gateway API (`Gateway`/`HTTPRoute`)**<br>- NetworkPolicies |
+| **Storage** | 10% | - StorageClasses, PV/PVC dynamic provisioning<br>- Access modes & reclaim policies |
+| **Troubleshooting** | 30% | - Control plane & worker node (`kubelet`) debugging<br>- Pod, networking & storage troubleshooting |
 
 ### Key Skills Tested
 
@@ -96,17 +98,16 @@ kubectl exec -it <pod> -- /bin/sh
 - **Passing Score**: 67%
 - **Validity**: 2 years
 
-### Curriculum (as of v1.31)
+### Curriculum (Updated — CKS)
 
 | Domain | Weight | Topics |
 |--------|--------|--------|
-| **Cluster Security** | 16% | - RBAC<br>- PSP migration<br>- Network policies<br>- Secrets encryption |
-| **Supply Chain** | 16% | - Image scanning<br>- Sigstore<br>- Admission controllers<br>- Image signatures |
-| **Infrastructure & Control** | 12% | - kube-bench<br>- CIS benchmark<br>- kubescape<br>- kube-hunter |
-| **Identity & Authorization** | 12% | - OIDC<br>- JWT tokens<br>- Webhook auth |
-| **Application & Data Security** | 20% | - Policy-as-code<br>- Kyverno<br>- OPA/Gatekeeper<br>- SealedSecrets |
-| **Security Monitoring & Audit** | 12% | - Audit logging<br>- Runtime security<br>- Falco<br>- kube-audit |
-| **Incident Response** | 24% | - Forensics<br>- Log analysis<br>- Security incident handling |
+| **Cluster Setup** | 15% | - NetworkPolicies, CIS benchmarks (`kube-bench`), Ingress/Gateway TLS |
+| **Cluster Hardening** | 15% | - RBAC least privilege, ServiceAccount tokens, API server hardening, upgrades |
+| **System Hardening** | 10% | - Minimize host OS footprint, AppArmor/seccomp, kernel/IAM hardening |
+| **Minimize Microservice Vulnerabilities** | 20% | - Pod Security Admission (PSA), SecurityContext, Secrets, RuntimeClass (gVisor/Kata), Pod-to-Pod mTLS |
+| **Supply Chain Security** | 20% | - ImagePolicyWebhook, ValidatingAdmissionPolicy, Cosign/SBOM, Trivy image scanning |
+| **Monitoring, Logging & Runtime Security** | 20% | - Falco behavioral analytics, audit logging, immutability, container forensics |
 
 ```bash
 # Security commands tested
