@@ -389,5 +389,5 @@ kubectl get namespace <ns> --show-labels
 - [CKS Certification](cks.md)
 - [CKA Mock Exam](cka-mock-exam.md)
 - [CKAD Mock Exam](ckad-mock-exam.md)
-- [Security Hardening Guide](../../docs/security-hardening-guide.md)
-- [CIS Benchmarks](../../docs/cis-benchmarks.md)
+- [Security Hardening Guide](../docs/security-hardening-guide.md)
+- [CIS Benchmarks](../docs/cis-benchmarks.md)

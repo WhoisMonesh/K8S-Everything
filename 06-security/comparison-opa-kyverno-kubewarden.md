@@ -247,4 +247,5 @@ spec:
 - [OPA Gatekeeper](../06-security/opa-gatekeeper.md)
 - [Kyverno](../06-security/kyverno.md)
 - [Kubewarden](../06-security/kubewarden.md)
-- [Policy as Code](../06-security/policy-as-code.md)
+- [Validating Admission Policy](../06-security/validating-admission-policy.md)
+- [Admission Controllers](../06-security/admission-controllers.md)

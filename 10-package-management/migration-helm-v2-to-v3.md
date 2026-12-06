@@ -164,5 +164,5 @@ rm -rf ~/.helm2
 ## Related
 
 - [Helm](../10-package-management/helm.md)
-- [Helm Best Practices](../10-package-management/helm-best-practices.md)
-- [Helm Chart Development](../10-package-management/helm-chart-development.md)
+- [Helm Charts](../10-package-management/helm-charts.md)
+- [Helm vs Kustomize vs Carvel](../10-package-management/comparison-helm-kustomize-carvel.md)

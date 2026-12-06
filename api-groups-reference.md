@@ -67,7 +67,6 @@ The most fundamental group. Also called the "legacy" or "core" group.
 | ReplicaSet | `/apis/apps/v1/replicasets` | get, list, watch, create, update, patch, delete | Ensure pod replicas |
 | StatefulSet | `/apis/apps/v1/statefulsets` | get, list, watch, create, update, patch, delete | Stateful workload |
 | DaemonSet | `/apis/apps/v1/daemonsets` | get, list, watch, create, update, patch, delete | Run on all nodes |
-| ReplicaSet | `/apis/apps/v1/replicasets` | get, list, watch, create, update, patch, delete | Replica management |
 
 ### 3. networking.k8s.io
 
@@ -76,11 +75,23 @@ The most fundamental group. Also called the "legacy" or "core" group.
 | Ingress | `/apis/networking.k8s.io/v1/ingresses` | get, list, watch, create, update, patch, delete | HTTP routing |
 | IngressClass | `/apis/networking.k8s.io/v1/ingressclasses` | get, list, watch, create, update, patch, delete | Ingress controller config |
 | NetworkPolicy | `/apis/networking.k8s.io/v1/networkpolicies` | get, list, watch, create, update, patch, delete | Pod network isolation |
-| GatewayClass | `/apis/networking.k8s.io/v1/gatewayclasses` | get, list, watch, create, update, patch, delete | Gateway controller |
-| Gateway | `/apis/networking.k8s.io/v1/gateways` | get, list, watch, create, update, patch, delete | Service gateway |
-| HTTPRoute | `/apis/networking.k8s.io/v1/httproutes` | get, list, watch, create, update, patch, delete | HTTP routing rule |
-| GRPCRoute | `/apis/networking.k8s.io/v1/grpcroutes` | get, list, watch, create, update, patch, delete | gRPC routing |
-| ServiceEntry | `/apis/networking.k8s.io/v1alpha1/serviceentries` | get, list, watch, create, update, patch, delete | Istio service discovery |
+
+### 3a. gateway.networking.k8s.io (Gateway API)
+
+| Kind | Endpoint | Verbs | Description |
+|------|----------|-------|-------------|
+| GatewayClass | `/apis/gateway.networking.k8s.io/v1/gatewayclasses` | get, list, watch, create, update, patch, delete | Gateway controller |
+| Gateway | `/apis/gateway.networking.k8s.io/v1/gateways` | get, list, watch, create, update, patch, delete | Service gateway |
+| HTTPRoute | `/apis/gateway.networking.k8s.io/v1/httproutes` | get, list, watch, create, update, patch, delete | HTTP routing rule |
+| GRPCRoute | `/apis/gateway.networking.k8s.io/v1/grpcroutes` | get, list, watch, create, update, patch, delete | gRPC routing |
+
+### 3b. networking.istio.io (Istio CRD Group)
+
+| Kind | Endpoint | Verbs | Description |
+|------|----------|-------|-------------|
+| VirtualService | `/apis/networking.istio.io/v1/virtualservices` | get, list, watch, create, update, patch, delete | Istio traffic routing |
+| DestinationRule | `/apis/networking.istio.io/v1/destinationrules` | get, list, watch, create, update, patch, delete | Istio traffic policy |
+| ServiceEntry | `/apis/networking.istio.io/v1/serviceentries` | get, list, watch, create, update, patch, delete | Istio external service registration |
 
 ### 4. rbac.authorization.k8s.io
 
@@ -102,16 +113,38 @@ The most fundamental group. Also called the "legacy" or "core" group.
 
 | Kind | Endpoint | Verbs | Description |
 |------|----------|-------|-------------|
-| HorizontalPodAutoscaler | `/apis/autoscaling/v2/horizontalpodautoscalers` | get, list, watch, create, update, patch, delete, patch | Scale pods |
-| VerticalPodAutoscaler | `/apis/autoscaling.k8s.io/v1/verticalpodautoscalers` | get, list, watch, create, update, patch, delete | Scale resources |
+| HorizontalPodAutoscaler | `/apis/autoscaling/v2/horizontalpodautoscalers` | get, list, watch, create, update, patch, delete | Scale pods |
+| VerticalPodAutoscaler | `/apis/autoscaling.k8s.io/v1/verticalpodautoscalers` | get, list, watch, create, update, patch, delete | Scale resources (CRD) |
+
+### 6a. scheduling.k8s.io
+
+| Kind | Endpoint | Verbs | Description |
+|------|----------|-------|-------------|
 | PriorityClass | `/apis/scheduling.k8s.io/v1/priorityclasses` | get, list, watch, create, update, patch, delete | Pod priority |
+
+### 6b. resource.k8s.io (Dynamic Resource Allocation)
+
+| Kind | Endpoint | Verbs | Description |
+|------|----------|-------|-------------|
+| ResourceClaim | `/apis/resource.k8s.io/v1/resourceclaims` | get, list, watch, create, update, patch, delete | Accelerator/device claim |
+| ResourceClaimTemplate | `/apis/resource.k8s.io/v1/resourceclaimtemplates` | get, list, watch, create, update, patch, delete | Template for per-pod claims |
+| DeviceClass | `/apis/resource.k8s.io/v1/deviceclasses` | get, list, watch, create, update, patch, delete | Hardware device class |
+
+### 6c. admissionregistration.k8s.io
+
+| Kind | Endpoint | Verbs | Description |
+|------|----------|-------|-------------|
+| ValidatingWebhookConfiguration | `/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations` | get, list, watch, create, update, patch, delete | External validation webhooks |
+| MutatingWebhookConfiguration | `/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations` | get, list, watch, create, update, patch, delete | External mutation webhooks |
+| ValidatingAdmissionPolicy | `/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies` | get, list, watch, create, update, patch, delete | In-process CEL validation |
+| MutatingAdmissionPolicy | `/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicies` | get, list, watch, create, update, patch, delete | In-process CEL mutation |
 
 ### 7. policy
 
 | Kind | Endpoint | Verbs | Description |
 |------|----------|-------|-------------|
-| PodDisruptionBudget | `/apis/policy/v1/poddisruptionbudgets` | get, list, watch, create, update, patch, delete, patch | Graceful disruption |
-| PodSecurityPolicy | `/apis/policy/v1beta1/podsecuritypolicies` | ⚠️ Deprecated | Use PSA instead |
+| PodDisruptionBudget | `/apis/policy/v1/poddisruptionbudgets` | get, list, watch, create, update, patch, delete | Graceful disruption |
+| PodSecurityPolicy | `/apis/policy/v1beta1/podsecuritypolicies` | Removed in v1.25 | Use Pod Security Admission (PSA) instead |
 
 ### 8. metrics.k8s.io
 

@@ -242,6 +242,6 @@ kubectl delete -n kube-system -l app.kubernetes.io/name=traefik
 ## Related
 
 - [NGINX Ingress](nginx-ingress.md)
-- [Traefik](traefik.md)
+- [Traefik Ingress](traefik-ingress.md)
 - [Ingress Overview](ingress.md)
 - [Service Mesh Overview](../12-service-mesh/service-mesh.md)

@@ -17,12 +17,13 @@ The Cloud Native Computing Foundation (CNCF) offers three Kubernetes certificati
 ## CKA — Certified Kubernetes Administrator
 
 ### Exam Details
-- **Duration**: 3 hours
+- **Duration**: 2 hours (120 minutes)
 - **Format**: Hands-on, performance-based labs
-- **Cost**: $395
-- **Curve**: ~66% passing score required
-- **Attempts**: 1 free retake within 1 year
-- **Environment**: Killer.sh proctored online environment
+- **Cost**: $445
+- **Passing Score**: 66%
+- **Attempts**: 1 free retake within 1 year (plus 2 `killer.sh` simulator sessions)
+- **Validity**: 2 years
+- **Environment**: Proctored remote desktop terminal with official Kubernetes docs access
 
 ### Curriculum (as of v1.31)
 
@@ -67,29 +68,33 @@ kubectl exec -it <pod> -- /bin/sh
 ## CKAD — Certified Kubernetes Application Developer
 
 ### Exam Details
-- **Duration**: 3 hours
+- **Duration**: 2 hours (120 minutes)
 - **Format**: Hands-on labs
-- **Cost**: $395
-- **Environment**: Linux with kubectl
+- **Cost**: $445
+- **Passing Score**: 66%
+- **Validity**: 2 years
+- **Environment**: Proctored Linux terminal with `kubectl`
 
-### Curriculum (as of v1.31)
+### Curriculum Highlights
 
 | Domain | Weight | Topics |
 |--------|--------|--------|
-| **Application Design & Build** | 20% | - Multi-container pods<br>- Pod affinity/anti-affinity<br>- Sidecar, adapter patterns |
-| **Configuration** | 25% | - ConfigMaps, Secrets<br>- Downward API<br>- Service account |
-| **State** | 15% | - PV/PVC<br>- StatefulSet<br>- Pod lifecycle (init) |
-| **Communication & Production** | 25% | - Service & ingress<br>- Network policy (import/export)<br>- Gateway API |
-| **Security** | 15% | - PSP, Network Policies<br>- Security context<br>- Image scanning |
+| **Application Design & Build** | 20% | - Multi-container pods (sidecar, init, native sidecars)<br>- Jobs, CronJobs, container images<br>- Persistent & ephemeral volumes |
+| **Application Deployment** | 20% | - Deployments, rolling updates, blue-green/canary<br>- Helm charts and Kustomize |
+| **Application Observability & Maintenance** | 15% | - Liveness, readiness, startup probes<br>- Container logs, debugging, API deprecations |
+| **Application Environment, Configuration & Security** | 25% | - ConfigMaps, Secrets, ServiceAccounts<br>- SecurityContext, ResourceQuotas, LimitRanges |
+| **Services & Networking** | 20% | - Services, Ingress, Gateway API<br>- NetworkPolicies |
 
 ---
 
 ## CKS — Certified Kubernetes Security Specialist
 
 ### Exam Details
-- **Duration**: 2 hours
+- **Duration**: 2 hours (120 minutes)
 - **Prerequisites**: Valid CKA certification
-- **Cost**: $395
+- **Cost**: $445
+- **Passing Score**: 67%
+- **Validity**: 2 years
 
 ### Curriculum (as of v1.31)
 

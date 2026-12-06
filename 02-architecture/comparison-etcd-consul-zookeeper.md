@@ -128,5 +128,5 @@ done
 ## Related
 
 - [etcd](../02-architecture/etcd.md)
-- [Consul](../12-service-mesh/consul.md)
-- [ZooKeeper](../12-service-mesh/zookeeper.md)
+- [Service Mesh Overview](../12-service-mesh/service-mesh.md)
+- [CoreDNS](../04-networking/coredns.md)

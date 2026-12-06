@@ -486,4 +486,4 @@ kubectl get deploy nginx -o yaml | yq '.metadata.namespace = "production"'
 ## Related
 
 - [Cheat Sheets](../cheat-sheets/)
-- [kubectl Reference](../docs/kubectl-reference.md)
+- [kubectl Cheatsheet](kubectl.md)

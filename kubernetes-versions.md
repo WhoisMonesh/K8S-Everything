@@ -11,7 +11,7 @@ Kubernetes follows a strict release cycle with **three-way version skew policy**
 ```mermaid
 graph LR
     subgraph "Active" ["Active release window (n-3 minors overlap)"]
-        A["v1.30<br/>Jun 2024"] --> B["v1.31<br/>Sep 2024"] --> C["v1.32<br/>Dec 2024"] --> D["v1.33<br/>2025"]
+        A["v1.33<br/>Apr 2025"] --> B["v1.34<br/>Aug 2025"] --> C["v1.35<br/>Dec 2025"] --> D["v1.36<br/>Apr 2026"]
     end
     O["v1.0<br/>Jul 2015"] -->|quarterly minor releases| A
     style A fill:#e8f0fe
@@ -30,7 +30,7 @@ A new minor release lands roughly every 14 weeks; only the **n-3 most recent** m
 | Feature Freeze | 6 weeks before release | No new features after this |
 | Code Freeze | 3 weeks before release | Only critical fixes allowed |
 | Release | ~14 weeks from cycle start | GA version published |
-| EOL (End of Life) | +14 weeks after release | No more patches |
+| EOL (End of Life) | ~14 months after release | No more patches |
 
 ## Version History (v1.0 → current)
 
@@ -72,7 +72,11 @@ A new minor release lands roughly every 14 weeks; only the **n-3 most recent** m
 | v1.29 | Feb 2024 | Live config reload for kube-scheduler/controller-manager; Windows CNI GA |
 | v1.30 | Jun 2024 | **Native node swap** support (alpha GA-bound); `registry.k8s.io` default; `kubectl` 1.30 |
 | v1.31 | Sep 2024 | **CEL** for ValidatingAdmissionPolicy GA; min Go 1.22; `kubectl` 1.31 |
-| v1.32 | Dec 2024 | `PodLifecycleSleepAction`; min Go 1.22; in-place Pod resources resize |
+| v1.32 | Dec 2024 | `PodLifecycleSleepAction`; min Go 1.22; in-place Pod resources resize (alpha) |
+| v1.33 | Apr 2025 | **Octarine** — **Native Sidecar Containers** GA; **User Namespaces** enabled by default; In-place Pod Vertical Scaling beta |
+| v1.34 | Aug 2025 | **Of Wind & Will** — **Dynamic Resource Allocation (DRA)** `resource.k8s.io/v1` GA; downward in-place Pod resize; `PreferSameZone`/`PreferSameNode` |
+| v1.35 | Dec 2025 | **Timbernetes** — **In-Place Pod Resource Resizing** GA; Workload API / gang scheduling (alpha); cgroup v1 & IPVS deprecation |
+| v1.36 | Apr 2026 | **Haru** — **User Namespaces** (`hostUsers: false`) GA; **MutatingAdmissionPolicy** (CEL) GA; **Volume Group Snapshots** GA; OCI Volume Sources stable; `gitRepo` volume removed |
 
 > ℹ️ Dates are approximate release-month; see the official [release history](https://github.com/kubernetes/sig-release/tree/master/releases) for exact days.
 
@@ -108,16 +112,17 @@ Kubernetes supports **three minor versions** at a time for both upgrades and dow
 
 ## Official Support Windows
 
-| Release | Release Date | End of Life | Patches |
-|---------|--------------|-------------|---------|
-| v1.32 | Dec 2024 | +14 wks | Latest |
-| v1.31 | Sep 2024 | Mar 2025 | Latest |
-| v1.30 | Jun 2024 | Dec 2024 | Maintenance |
-| v1.29 | Feb 2024 | Aug 2024 | Maintenance |
-| v1.28 | Dec 2023 | Jul 2024 | EOL |
-| v1.27 | Aug 2023 | Jan 2024 | EOL |
-| v1.26 | Dec 2022 | Sep 2023 | EOL |
-| v1.25 | Aug 2022 | Dec 2022 | EOL |
+| Release | Release Date | End of Life | Status |
+|---------|--------------|-------------|--------|
+| v1.36 | Apr 2026 | Jun 2027 | Active |
+| v1.35 | Dec 2025 | Feb 2027 | Active |
+| v1.34 | Aug 2025 | Oct 2026 | Active |
+| v1.33 | Apr 2025 | Jun 2026 | Maintenance / EOL |
+| v1.32 | Dec 2024 | Feb 2026 | EOL |
+| v1.31 | Sep 2024 | Nov 2025 | EOL |
+| v1.30 | Jun 2024 | Aug 2025 | EOL |
+| v1.29 | Feb 2024 | Apr 2025 | EOL |
+| v1.28 | Dec 2023 | Feb 2025 | EOL |
 
 ## Upgrade Paths
 
@@ -194,6 +199,10 @@ pluto detect-ingress -p yaml/
 
 | Kubernetes Version | containerd | Docker (deprecated) | CRI-O |
 |--------------------|------------|---------------------|-------|
+| v1.36 | containerd 2.0+ | ❌ Removed | 1.32+ |
+| v1.35 | containerd 1.7, 2.0 | ❌ Removed | 1.31+ |
+| v1.34 | containerd 1.7, 2.0 | ❌ Removed | 1.30+ |
+| v1.33 | containerd 1.7, 2.0 | ❌ Removed | 1.29+ |
 | v1.32 | containerd 1.7, 2.0 | ❌ Removed | 1.29+ |
 | v1.31 | containerd 1.6, 1.7 | ❌ Removed | 1.27+ |
 | v1.30 | containerd 1.6, 1.7 | ❌ Removed | 1.27+ |
