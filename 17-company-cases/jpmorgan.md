@@ -29,7 +29,7 @@ graph TD
     APP --> Risk[Risk engine pod]
     APP --> Cache["(Redis)"]
     subgraph "EKS"
-        SA[ServiceAccount -> IAM Role via IRSA]
+        SA["ServiceAccount -> IAM Role via IRSA"]
         NET[NetworkPolicy, deny-by-default]
         APP --> SA
         APP --> NET

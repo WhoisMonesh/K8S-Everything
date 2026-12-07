@@ -31,7 +31,7 @@ graph TD
     Rec --> BQ["(BigQuery<br/>user embeddings)"]
     Checkout --> DB["(Spanner / Redis)"]
     subgraph "GKE"
-        WI[Workload Identity<br/>KSA->GSA]
+        WI["Workload Identity<br/>KSA->GSA"]
         Rec --> WI
         WI --> BQ
     end

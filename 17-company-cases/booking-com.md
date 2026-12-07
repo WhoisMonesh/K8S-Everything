@@ -32,7 +32,7 @@ graph TD
     subgraph "K8s"
         HPA[HPA by CPU + custom<br/>search QPS]
         Search --> HPA
-        Aff[Affinity: search <-> cache<br/>same AZ]
+        Aff["Affinity: search <-> cache<br/>same AZ"]
         Search --> Aff
     end
 ```

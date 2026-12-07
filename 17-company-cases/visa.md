@@ -30,7 +30,7 @@ graph TD
     POD --> Cache["(Redis)"]
     POD --> DB["(Aurora Postgres)"]
     subgraph "EKS"
-        IRSA[IRSA: KSA -> IAM Role]
+        IRSA["IRSA: KSA -> IAM Role"]
         NET[NetworkPolicy default-deny]
         POD --> IRSA
         POD --> NET

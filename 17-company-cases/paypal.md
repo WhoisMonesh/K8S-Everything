@@ -32,7 +32,7 @@ graph TD
     subgraph "EKS"
         KEDA[KEDA scaledobject<br/>on Kafka lag]
         Fraud --> KEDA
-        IRSA[IRSA -> IAM Role<br/>S3 model bucket]
+        IRSA["IRSA -> IAM Role<br/>S3 model bucket"]
         Fraud --> IRSA
     end
 ```

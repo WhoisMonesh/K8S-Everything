@@ -30,7 +30,7 @@ graph TD
     Data --> BQ["(BigQuery)"]
     API --> Redis["(Redis cache)"]
     subgraph "GKE"
-        WI[Workload Identity<br/>KSA->GSA] --> API
+        WI["Workload Identity<br/>KSA->GSA"] --> API
     end
 ```
 

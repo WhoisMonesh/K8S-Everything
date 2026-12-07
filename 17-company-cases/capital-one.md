@@ -29,7 +29,7 @@ graph TD
     Ingress --> SVC[Service]
     SVC --> POD[Microservice pod + Envoy sidecar]
     subgraph "EKS"
-        IRSA[IRSA: KSA -> IAM Role]
+        IRSA["IRSA: KSA -> IAM Role"]
         POD --> IRSA
         IRSA --> S3[S3 log archives + RDS]
     end
