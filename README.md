@@ -14,23 +14,23 @@
 | 3 | [Architecture](02-architecture/README.md) | Control Plane, Worker Nodes, kube-apiserver, etcd, Scheduler, APF, Runtimes | 13 |
 | 4 | [Workloads](03-workloads/README.md) | Pods, Native Sidecars, KubeVirt VMs, Deployments, StatefulSets, DaemonSets, Jobs, CronJobs, HPA/VPA/KEDA | 17 |
 | 5 | [Networking](04-networking/README.md) | CNI (Calico, Cilium, Flannel), Services, CoreDNS, ExternalDNS, MetalLB/kube-vip, Ingress, Gateway API (+ Inference), Network Policies | 22 |
-| 6 | [Storage](05-storage/README.md) | Volumes, PV, PVC, StorageClasses, CSI Engines (Rook-Ceph, Longhorn, OpenEBS), OCI Image Volumes, Snapshots, Velero Backup | 10 |
-| 7 | [Security](06-security/README.md) | RBAC, ServiceAccounts, SPIFFE/SPIRE, Structured Auth & User Namespaces, PSA, Validating/MutatingAdmissionPolicy, OPA, Kyverno, Kubewarden, Falco, Tetragon | 23 |
+| 6 | [Storage](05-storage/README.md) | Volumes, PV, PVC, StorageClasses, `VolumeAttributesClass`, CSI Engines (Rook-Ceph, Longhorn, OpenEBS), OCI Image Volumes, Snapshots, Velero Backup | 11 |
+| 7 | [Security](06-security/README.md) | RBAC, ServiceAccounts, SPIFFE/SPIRE, Structured Auth & User Namespaces, PSA, Validating/MutatingAdmissionPolicy, OPA, Kyverno, Kubewarden, Falco, Tetragon, Kubescape/Trivy | 24 |
 | 8 | [Scheduling & Autoscaling](07-scheduling-autoscaling/README.md) | Scheduling, Taints, Affinity, DRA, In-Place Pod Resize, Karpenter, Topology Spread | 15 |
-| 9 | [Cluster Operations](08-cluster-operations/README.md) | kubeadm, Upgrades, Backup/DR, FinOps, Cluster API, Migrations, Production Readiness | 16 |
+| 9 | [Cluster Operations](08-cluster-operations/README.md) | kubeadm, Upgrades, Node Graceful Shutdown, Backup/DR, FinOps, Cluster API, Migrations, Production Readiness | 17 |
 | 10 | [Cloud Integrations](09-cloud-integrations/README.md) | EKS, GKE, AKS, k3s/k0s/kind/minikube, Talos Linux | 9 |
 | 11 | [Package Management](10-package-management/README.md) | Helm, Kustomize, Carvel (kapp/ytt), OCI Artifacts | 8 |
-| 12 | [CI/CD & GitOps](11-ci-cd-gitops/README.md) | CI/CD, Argo CD, Flux, Tekton, Progressive Delivery (Rollouts/Flagger), Local Dev (Tilt/Skaffold/Backstage) | 8 |
+| 12 | [CI/CD & GitOps](11-ci-cd-gitops/README.md) | CI/CD, Argo CD, Flux, Tekton, Argo Workflows, Progressive Delivery (Rollouts/Flagger), Local Dev (Tilt/Skaffold/Backstage) | 9 |
 | 13 | [Supply Chain Security](11-supply-chain/README.md) | Cosign, SBOM, Image Scanning | 4 |
-| 14 | [Service Mesh](12-service-mesh/README.md) | Service Mesh, Istio, Linkerd, Multi-Cluster Federation | 6 |
+| 14 | [Service Mesh](12-service-mesh/README.md) | Service Mesh, Istio (Sidecar & Ambient), Linkerd, Multi-Cluster Federation | 7 |
 | 15 | [Observability](13-observability/README.md) | Monitoring, Prometheus, Grafana, Logging, Tracing, OpenTelemetry, Vector/Alloy/VictoriaMetrics/Profiling, Alerting | 11 |
 | 16 | [Troubleshooting](14-troubleshooting/README.md) | Debugging Pods, Patterns, Encyclopedia, Disaster Cases, 49 Incident Case Studies | 55 |
-| 17 | [Advanced Patterns](15-advanced-patterns/README.md) | CRDs, Operators, Stateful Databases (CNPG/Strimzi), Crossplane, Kueue, AI/ML & GPU, Multi-Tenancy/vCluster, Knative, Chaos, WASM, Sandboxes | 20 |
-| 18 | [Interview Prep](16-interview-prep/README.md) | CKA/CKAD/CKS Mock Exams & Study Plans, Interview Q&A, System Design | 18 |
+| 17 | [Advanced Patterns](15-advanced-patterns/README.md) | CRDs, Operators, Stateful Databases (CNPG/Strimzi), Dapr, Crossplane, Kueue, AI/ML & GPU, Multi-Tenancy/vCluster, Knative, Chaos, WASM, Sandboxes | 20 |
+| 18 | [Interview Prep](16-interview-prep/README.md) | KCNA/KCSA Prep, CKA/CKAD/CKS Mock Exams & Study Plans, Interview Q&A, System Design | 19 |
 | 19 | [Company Case Studies](17-company-cases/README.md) | Production Kubernetes journeys at 31 organizations | 33 |
 | 20 | [Learning Path, Cheatsheets & Examples](docs/README.md) | Learning path, hardening/tuning guides, Headlamp/`krew`, [cheat-sheets](cheat-sheets/README.md), [examples](examples/README.md) | 66 |
 
-**Total: 20+ topic categories, 344 Markdown guides & references, and 48 hands-on YAML manifests/tutorials.**
+**Total: 20+ topic categories, 351 Markdown guides & references, and 48 hands-on YAML manifests/tutorials.**
 
 > 💡 *Covers core concepts through Kubernetes v1.36 (Native Sidecars, DRA, In-Place Pod Resize, MutatingAdmissionPolicy, OCI Image Volumes, Pod User Namespaces), cloud & bare-metal (EKS/GKE/AKS, Talos, MetalLB/kube-vip), platform & AI tooling (Crossplane, Karpenter, Kueue, Gateway Inference Extension, CloudNativePG, Strimzi, Argo Rollouts/Flagger, Tetragon/Hubble, SPIFFE/SPIRE, OpenTelemetry/Vector/Pyroscope), 49 real-world incident case studies, and 31 company deployments.*
 
