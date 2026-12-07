@@ -96,20 +96,29 @@ After enabling:
 - New secrets are encrypted
 - **Existing secrets** must be re-written (`kubectl delete` + re-create, or `kubectl annotate` to trigger)
 
-### KMS Provider (cloud key management)
+### KMS v2 Provider (Envelope Encryption, GA v1.29+)
+
+**KMS v2** is the recommended provider for production clusters: `kube-apiserver` encrypts secrets locally using fast in-memory **Data Encryption Keys (DEKs)** wrapped by an external cloud KMS **Key Encryption Key (KEK)** over a UNIX socket—supporting live KEK rotation without API-server restarts or full secret re-writes.
 
 | Cloud | Plugin |
 |-------|--------|
-| AWS | `kms` (AWS KMS key) |
-| GCP | `kms` (Cloud KMS key) |
-| Azure | `kms` (Key Vault) |
+| AWS | `aws-encryption-provider` / AWS KMS |
+| GCP | Cloud KMS plugin |
+| Azure | Azure Key Vault KMS provider |
 
 ```yaml
-providers:
-- kms:
-    apiVersion: v1.4
-    endpoint: "grpc://localhost:8888"   # External KMS plugin
-    name: kms-provider
+apiVersion: apiserver.config.k8s.io/v1
+kind: EncryptionConfiguration
+resources:
+  - resources:
+      - secrets
+    providers:
+      - kms:
+          apiVersion: v2
+          name: cloud-kms-v2
+          endpoint: unix:///var/run/kmsplugin/socket.sock
+          timeout: 3s
+      - identity: {}
 ```
 
 ## Using Secrets in Pods

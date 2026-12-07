@@ -76,7 +76,7 @@ The most fundamental group. Also called the "legacy" or "core" group.
 | IngressClass | `/apis/networking.k8s.io/v1/ingressclasses` | get, list, watch, create, update, patch, delete | Ingress controller config |
 | NetworkPolicy | `/apis/networking.k8s.io/v1/networkpolicies` | get, list, watch, create, update, patch, delete | Pod network isolation |
 
-### 3a. gateway.networking.k8s.io (Gateway API)
+### 3a. gateway.networking.k8s.io & inference.networking.k8s.io
 
 | Kind | Endpoint | Verbs | Description |
 |------|----------|-------|-------------|
@@ -84,6 +84,15 @@ The most fundamental group. Also called the "legacy" or "core" group.
 | Gateway | `/apis/gateway.networking.k8s.io/v1/gateways` | get, list, watch, create, update, patch, delete | Service gateway |
 | HTTPRoute | `/apis/gateway.networking.k8s.io/v1/httproutes` | get, list, watch, create, update, patch, delete | HTTP routing rule |
 | GRPCRoute | `/apis/gateway.networking.k8s.io/v1/grpcroutes` | get, list, watch, create, update, patch, delete | gRPC routing |
+| InferencePool | `/apis/inference.networking.k8s.io/v1/inferencepools` | get, list, watch, create, update, patch, delete | LLM inference backend pool |
+
+### 3c. storage.k8s.io
+
+| Kind | Endpoint | Verbs | Description |
+|------|----------|-------|-------------|
+| StorageClass | `/apis/storage.k8s.io/v1/storageclasses` | get, list, watch, create, update, patch, delete | Dynamic volume provisioner |
+| CSIDriver | `/apis/storage.k8s.io/v1/csidrivers` | get, list, watch, create, update, patch, delete | Installed CSI driver spec |
+| VolumeAttributesClass | `/apis/storage.k8s.io/v1/volumeattributesclasses` | get, list, watch, create, update, patch, delete | Mutable PVC IOPS/throughput parameters (GA v1.34) |
 
 ### 3b. networking.istio.io (Istio CRD Group)
 

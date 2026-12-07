@@ -35,12 +35,11 @@ kind: Job
 metadata:
   name: pi
 spec:
-  completions: 6                 # Total successful pods needed
+  completions: 6                 # Total successful pods needed (omit for work queue; set 1 for one-shot)
   parallelism: 3                 # Concurrent pods
   backoffLimit: 4                # Max retries before giving up (default: 6)
   activeDeadlineSeconds: 3600    # Max runtime (1 hour) before termination
   ttlSecondsAfterFinished: 86400 # Clean up after 24 hours
-  completions: 1                 # Wait for 1 successful completion (one-shot)
   selector:                      # Label selector (optional, auto-generated)
     matchLabels:
       job-name: pi
@@ -68,7 +67,39 @@ spec:
 
 ### Work-Queue Job
 
-`completions: -1`, `parallelism: 3` — **no completion count** set. Pods process a work queue; they're done when **all** Pods exit successfully (or the `activeDeadlineSeconds` timer expires).
+Omit `completions` (leave unset) and set `parallelism: 3`. Pods pull items from a shared queue and finish once any Pod exits `0` cleanly and all others finish (or `activeDeadlineSeconds` expires).
+
+### Indexed Jobs (`completionMode: Indexed`) & `podFailurePolicy`
+
+Indexed Jobs assign each Pod an ordinal (`JOB_COMPLETION_INDEX` env var and annotation) for sharded ETL or distributed ML training, while `podFailurePolicy` separates non-retriable app bugs from infra preemptions:
+
+```yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: sharded-batch
+spec:
+  completionMode: Indexed
+  completions: 10
+  parallelism: 4
+  backoffLimitPerIndex: 2
+  podFailurePolicy:
+    rules:
+      - action: FailJob               # Do not retry fatal config errors (exit 42)
+        onExitCodes:
+          containerName: worker
+          operator: In
+          values: [42]
+      - action: Ignore                # Spot preemption does not consume backoffLimit
+        onPodConditions:
+          - type: DisruptionTarget
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: worker
+          image: myapp/worker:1.0
+```
 
 ## Job States
 
