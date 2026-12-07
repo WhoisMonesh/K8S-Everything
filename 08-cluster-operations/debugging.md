@@ -27,7 +27,7 @@ flowchart TD
     B -->|Yes| D{Running?}
     D -->|"No / CrashLoopBackOff"| E[Logs --previous + describe]
     D -->|Yes| F{Serving traffic?}
-    F -->|No| G[Exec shell; probe; check config / net]
+    F -->|No| G["Exec shell; probe; check config / net"]
     F -->|Yes| H[Check upstream dependency / client]
 ```
 

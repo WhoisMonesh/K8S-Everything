@@ -10,7 +10,7 @@ Kubernetes follows a strict release cycle with **three-way version skew policy**
 
 ```mermaid
 graph LR
-    subgraph "Active" ["Active release window (n-3 minors overlap)"]
+    subgraph Active["Active release window (n-3 minors overlap)"]
         A["v1.33<br/>Apr 2025"] --> B["v1.34<br/>Aug 2025"] --> C["v1.35<br/>Dec 2025"] --> D["v1.36<br/>Apr 2026"]
     end
     O["v1.0<br/>Jul 2015"] -->|quarterly minor releases| A
