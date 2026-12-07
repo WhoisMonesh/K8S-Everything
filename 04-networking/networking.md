@@ -106,7 +106,7 @@ A Service uses `iptables` (or `ipvs`) rules to **redirect traffic** to backend P
 
 ```mermaid
 graph LR
-    A[Pod] -->|traffic to svc.cluster.local:80| B[iptables<br/>on Node]
+    A[Pod] -->|"traffic to svc.cluster.local:80"| B[iptables<br/>on Node]
     B --> C{Any healthy Pod?}
     C -->|Yes| D[Pod A]
     C -->|Yes| E[Pod B]

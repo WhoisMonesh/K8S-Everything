@@ -21,9 +21,9 @@ EKS runs the K8s control plane across 3 AWS AZs, managed by AWS. You manage the 
 
 ```mermaid
 graph TD
-    subgraph "AWS" Cloud
+    subgraph "AWS Cloud"
         subgraph "VPC"
-            subgraph "Private" Subnets
+            subgraph "Private Subnets"
                 subgraph "AZ-1"
                     M1[etcd]
                     A1[API Server]
@@ -39,13 +39,13 @@ graph TD
                     A3[API Server]
                     S3[Scheduler]
                 end
-                subgraph "Worker" Nodes
+                subgraph "Worker Nodes"
                     W1[Node 1]
                     W2[Node 2]
                     W3[Node 3]
                 end
             end
-            subgraph "Public" Subnets
+            subgraph "Public Subnets"
                 NLB[NLB]
             end
         end

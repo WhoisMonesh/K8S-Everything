@@ -96,7 +96,7 @@ roleRef:
 graph TD
     A[Admin creates PSP] --> B[Grant RBAC use]
     B --> C[Pod creator uses PSP]
-    C --> D{Admission: pod uses a PSP?}
+    C --> D{"Admission: pod uses a PSP?"}
     D -->|Yes| E[Pod created]
     D -->|No| F[Rejected]
 ```
