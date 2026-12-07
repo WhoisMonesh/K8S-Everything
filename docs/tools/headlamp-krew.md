@@ -18,7 +18,7 @@
 
 ```mermaid
 flowchart LR
-    User["Developer / SRE"] -->|OIDC / kubeconfig| Headlamp["Headlamp Web UI / Desktop"]
+    User["Developer / SRE"] -->|"OIDC / kubeconfig"| Headlamp["Headlamp Web UI / Desktop"]
     User -->|CLI| Kubectl["kubectl + krew plugins"]
     Headlamp -->|Impersonated User Token| API["kube-apiserver (RBAC Enforced)"]
     Kubectl -->|User Credentials| API

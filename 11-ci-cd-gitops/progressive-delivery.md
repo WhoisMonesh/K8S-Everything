@@ -17,13 +17,13 @@ Standard Kubernetes `Deployment` rolling updates only verify readiness probes an
 
 ```mermaid
 flowchart LR
-    Git["GitOps (Argo CD / Flux)"] -->|updates Rollout / Canary| Ctrl["Argo Rollouts / Flagger"]
-    Ctrl -->|shifts 5% -> 25% -> 100%| GW["Gateway API HTTPRoute / Mesh"]
+    Git["GitOps (Argo CD / Flux)"] -->|"updates Rollout / Canary"| Ctrl["Argo Rollouts / Flagger"]
+    Ctrl -->|"shifts 5% -> 25% -> 100%"| GW["Gateway API HTTPRoute / Mesh"]
     GW --> Stable["Stable Pods (v1)"]
     GW --> Canary["Canary Pods (v2)"]
-    Ctrl -->|queries error rate &amp; P99 latency| Prom["Prometheus / Datadog"]
-    Prom -->|Pass: promote| Ctrl
-    Prom -->|Fail: instant rollback| Ctrl
+    Ctrl -->|"queries error rate &amp; P99 latency"| Prom["Prometheus / Datadog"]
+    Prom -->|"Pass: promote"| Ctrl
+    Prom -->|"Fail: instant rollback"| Ctrl
 ```
 
 ## Argo Rollouts Example (Canary + Prometheus Analysis)

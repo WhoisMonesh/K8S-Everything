@@ -24,9 +24,9 @@ flowchart TD
     Pod["Workload Container<br/>execve / openat / connect"] --> Kernel["Linux Kernel Hooks<br/>kprobes / tracepoints / LSM"]
     Kernel --> Tet["Tetragon eBPF Programs"]
     Kernel --> Hub["Cilium eBPF Datapath + Hubble"]
-    Tet -->|Post / Override / Sigkill| Block["Block Escape / Kill Malicious Process"]
+    Tet -->|"Post / Override / Sigkill"| Block["Block Escape / Kill Malicious Process"]
     Tet -->|Enriched JSON Events| SIEM["OTel / SIEM / Prometheus"]
-    Hub -->|L4/L7 Identity Flows| UI["Hubble CLI / UI / Grafana"]
+    Hub -->|"L4/L7 Identity Flows"| UI["Hubble CLI / UI / Grafana"]
 ```
 
 ## Cilium Tetragon `TracingPolicy`

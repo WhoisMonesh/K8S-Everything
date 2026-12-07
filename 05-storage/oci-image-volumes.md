@@ -19,7 +19,7 @@ With OCI Image Volumes, kubelet uses the node's container runtime (`containerd` 
 
 ```mermaid
 flowchart LR
-    Reg["OCI Registry<br/>Model / Assets / Tools"] -->|kubelet pulls &amp; caches layers| Runtime["CRI Runtime<br/>containerd / CRI-O"]
+    Reg["OCI Registry<br/>Model / Assets / Tools"] -->|"kubelet pulls &amp; caches layers"| Runtime["CRI Runtime<br/>containerd / CRI-O"]
     Runtime -->|read-only overlay mount| Pod["Pod"]
     Pod --> App1["Container: inference-server<br/>mounts /models (read-only)"]
     Pod --> App2["Container: helper<br/>mounts /tools (read-only)"]

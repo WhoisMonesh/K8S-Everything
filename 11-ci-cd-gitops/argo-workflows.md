@@ -21,7 +21,7 @@ flowchart LR
     WF --> Ctrl["Argo Workflow Controller"]
     Ctrl -->|Step A| PodA["Pod: Prepare Dataset"]
     PodA -->|writes artifact| S3["Object Storage (S3 / MinIO)"]
-    Ctrl -->|Step B &amp; C parallel DAG| PodB["Pod: Shard 0 Train"]
+    Ctrl -->|"Step B &amp; C parallel DAG"| PodB["Pod: Shard 0 Train"]
     Ctrl -->|parallel DAG| PodC["Pod: Shard 1 Train"]
     S3 --> PodB
     S3 --> PodC

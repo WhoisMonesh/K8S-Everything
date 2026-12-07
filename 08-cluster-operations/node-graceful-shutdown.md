@@ -19,10 +19,10 @@ Without `gracefulNodeShutdown`, an OS reboot or cloud VM preemption kills system
 
 ```mermaid
 sequenceDiagram
-    participant OS as Linux systemd (Inhibitor Lock)
-    participant Kubelet as kubelet (gracefulNodeShutdown)
-    participant Regular as Regular App Pods (Priority < 2B)
-    participant Critical as System/Critical Pods (Priority >= 2B)
+    participant OS as "Linux systemd (Inhibitor Lock)"
+    participant Kubelet as "kubelet (gracefulNodeShutdown)"
+    participant Regular as "Regular App Pods (Priority below 2B)"
+    participant Critical as "System/Critical Pods (Priority 2B+)"
 
     OS->>Kubelet: Shutdown signal (Delay Shutdown Lock held)
     Kubelet->>Regular: Send SIGTERM + run PreStop (Phase 1 window)

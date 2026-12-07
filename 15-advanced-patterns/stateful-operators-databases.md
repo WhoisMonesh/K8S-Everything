@@ -21,7 +21,7 @@ Running stateful databases and streaming brokers on Kubernetes requires more tha
 flowchart TD
     App["Application Pods"] -->|read-write| RW["Service: pg-cluster-rw"]
     App -->|read-only| RO["Service: pg-cluster-ro"]
-    Ctrl["CloudNativePG Operator"] -->|reconciles &amp; fences| P["Primary Pod (pg-cluster-1)"]
+    Ctrl["CloudNativePG Operator"] -->|"reconciles &amp; fences"| P["Primary Pod (pg-cluster-1)"]
     Ctrl -->|reconciles| R1["Replica Pod (pg-cluster-2)"]
     Ctrl -->|reconciles| R2["Replica Pod (pg-cluster-3)"]
     P -->|streaming replication| R1

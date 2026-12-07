@@ -10,7 +10,7 @@ This category covers **delivering** containers into Kubernetes: CI pipelines (bu
 graph LR
     A[CI: Build + Test<br/>GitHub Actions / GitLab CI / Tekton] --> B[Push Image<br/>to registry]
     B --> C[Git commit<br/>new image tag]
-    C --> D[GitOps: Argo CD / Flux<br/>reconciles cluster <-> Git]
+    C --> D["GitOps: Argo CD / Flux<br/>reconciles cluster <-> Git"]
     D --> E[kubernetes Deployment<br/>updated → rollout]
 ```
 
