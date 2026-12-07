@@ -10,7 +10,10 @@ A **service mesh** is a dedicated infrastructure layer for **service-to-service 
 |------|-------|
 | [service-mesh.md](service-mesh.md) | What a mesh is, sidecar injection, mTLS |
 | [istio.md](istio.md) | Istio components + routing |
+| [istio-ambient-mesh.md](istio-ambient-mesh.md) | Istio Ambient Mesh (sidecarless `ztunnel` + Waypoint proxies) |
 | [linkerd.md](linkerd.md) | Linkerd (lightweight alternative) |
+| [multicluster.md](multicluster.md) | Multi-cluster federation & cross-cluster traffic |
+| [comparison-istio-linkerd-cilium.md](comparison-istio-linkerd-cilium.md) | Service mesh comparison matrix (Istio vs Linkerd vs Cilium) |
 
 ## Architecture
 

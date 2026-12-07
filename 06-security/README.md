@@ -27,6 +27,7 @@ This category covers Kubernetes' built-in security primitives: **authentication,
 | [mutating-admission-policy.md](mutating-admission-policy.md) | In-process CEL mutation (GA v1.36) |
 | [comparison-opa-kyverno-kubewarden.md](comparison-opa-kyverno-kubewarden.md) | Policy engine comparison |
 | [tetragon-ebpf-security.md](tetragon-ebpf-security.md) | eBPF Runtime Security (`TracingPolicy` & Hubble L4/L7 flow visibility) |
+| [kubescape-trivy-operator.md](kubescape-trivy-operator.md) | Continuous in-cluster compliance & scanning (`Kubescape` & `Trivy Operator`) |
 
 ## Security Architecture
 

@@ -11,6 +11,7 @@ Kubernetes storage provides ways for Pods to **persist data** beyond their lifec
 | [storage.md](storage.md) | Volumes, PV, PVC, StorageClass fundamentals |
 | [persistent-volumes.md](persistent-volumes.md) | PV, PVC, access modes, reclaim policies |
 | [storage-classes.md](storage-classes.md) | Dynamic provisioning of volumes |
+| [volume-attributes-class.md](volume-attributes-class.md) | Live PVC IOPS/throughput tuning (`VolumeAttributesClass`, GA v1.34) |
 | [csi-storage-engines.md](csi-storage-engines.md) | Distributed CSI storage engines (Rook-Ceph, Longhorn, OpenEBS) |
 | [volume-snapshots.md](volume-snapshots.md) | Snapshot/backup of PVCs |
 | [velero.md](velero.md) | Velero cluster backup, restore, and migration |

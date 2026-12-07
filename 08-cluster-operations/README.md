@@ -9,12 +9,23 @@ This category covers **running, inspecting, and debugging** a Kubernetes cluster
 | File | Topic |
 |------|-------|
 | [kubelet.md](kubelet.md) | Kubelet — the node agent (pods, volumes, CRI) |
+| [kubeadm.md](kubeadm.md) | `kubeadm` cluster bootstrap, HA control plane & certificate renewal |
 | [debugging.md](debugging.md) | Debugging Pods & Nodes |
-| [kubectl.md](../cheat-sheets/kubectl.md) | kubectl reference |
 | [upgrades.md](upgrades.md) | Upgrading clusters (control plane + nodes) |
+| [cluster-upgrade-playbook.md](cluster-upgrade-playbook.md) | Step-by-step zero-downtime upgrade playbook |
+| [node-graceful-shutdown.md](node-graceful-shutdown.md) | Kubelet `gracefulNodeShutdown` & Pod `preStop.sleep` drain lifecycle |
 | [backup-restore.md](backup-restore.md) | etcd backup + Velero |
-| [logging.md](../13-observability/logging.md) | Cluster logging (fluentd, fluent-bit, Loki) |
+| [backup-disaster-recovery.md](backup-disaster-recovery.md) | Production etcd snapshot & DR runbook |
+| [disaster-recovery-runbook.md](disaster-recovery-runbook.md) | Emergency cluster recovery procedures |
+| [finops.md](finops.md) | Kubernetes FinOps (OpenCost, Kubecost, right-sizing, Spot) |
 | [cluster-api.md](cluster-api.md) | Cluster API (declarative multi-cluster lifecycle) |
+| [production-readiness-checklist.md](production-readiness-checklist.md) | Pre-production cluster readiness validation |
+| [migration-bare-metal-to-cloud.md](migration-bare-metal-to-cloud.md) | Migration: bare-metal to managed cloud |
+| [migration-docker-to-containerd.md](migration-docker-to-containerd.md) | Migration: dockershim to `containerd` |
+| [migration-kubeadm-to-managed.md](migration-kubeadm-to-managed.md) | Migration: `kubeadm` to managed control plane |
+| [migration-self-managed-to-managed.md](migration-self-managed-to-managed.md) | Migration: self-managed to EKS/GKE/AKS |
+| [kubectl.md](../cheat-sheets/kubectl.md) | kubectl reference |
+| [logging.md](../13-observability/logging.md) | Cluster logging (Fluent Bit, Vector, Loki) |
 | [monitoring.md](../13-observability/prometheus.md) | Monitoring (Prometheus + kube-state-metrics) |
 
 ## Quick Start: Node Inspection

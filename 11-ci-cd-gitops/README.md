@@ -22,6 +22,7 @@ graph LR
 | [argo-cd.md](argo-cd.md) | Argo CD — declarative GitOps CD |
 | [flux.md](flux.md) | Flux (Git/Memory + Helm) |
 | [tekton.md](tekton.md) | Tekton — cloud-native CI/CD (YAML pipelines) |
+| [argo-workflows.md](argo-workflows.md) | Argo Workflows — DAG/ML/ETL container orchestration on K8s |
 | [progressive-delivery.md](progressive-delivery.md) | Progressive Delivery — Argo Rollouts & Flagger metric-driven canaries |
 | [local-dev-idp.md](local-dev-idp.md) | Inner-loop dev (Tilt, Skaffold, DevSpace) & Backstage IDP |
 | [comparison-argocd-flux-jenkinsx.md](comparison-argocd-flux-jenkinsx.md) | GitOps engine comparison |

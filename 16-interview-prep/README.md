@@ -8,38 +8,55 @@ The CNCF offers three hands-on Kubernetes certifications, plus a large set of **
 
 | File | Topic |
 |------|-------|
+| [kcna-kcsa-prep.md](kcna-kcsa-prep.md) | KCNA & KCSA — entry & security associate blueprints + MCQs |
 | [cka.md](cka.md) | CKA (admin) — cluster ops, troubleshooting, networking, storage |
 | [ckad.md](ckad.md) | CKAD (app dev) — designing/configuring apps, probes, services |
 | [cks.md](cks.md) | CKS (security) — hardening, NetworkPolicies, secrets, admission |
+| [study-plan.md](study-plan.md) | Structured certification study plan |
+| [exam-checklist.md](exam-checklist.md) | Exam day checklist |
+| [exam-walkthrough.md](exam-walkthrough.md) | Domain-to-command exam walkthrough |
+| [cka-practice.md](cka-practice.md) | CKA hands-on practice scenarios |
+| [cka-mock-exam.md](cka-mock-exam.md) | Full CKA mock exam |
+| [ckad-mock-exam.md](ckad-mock-exam.md) | Full CKAD mock exam |
+| [cks-mock-exam.md](cks-mock-exam.md) | Full CKS mock exam |
+| [debugging-commands.md](debugging-commands.md) | High-speed `kubectl` debugging commands |
+| [troubleshooting-scenarios.md](troubleshooting-scenarios.md) | Live troubleshooting practice scenarios |
 | [interview-questions.md](interview-questions.md) | Conceptual interview questions + answers |
-| [advanced-questions.md](advanced-questions.md) | System-design / whiteboard-style K8s questions |
+| [advanced-questions.md](advanced-questions.md) | Advanced Kubernetes architecture questions |
+| [system-design-questions.md](system-design-questions.md) | System-design / whiteboard-style K8s questions |
+| [job-ready-checklist.md](job-ready-checklist.md) | Platform/K8s engineer job-readiness checklist |
+| [salary-negotiation-tips.md](salary-negotiation-tips.md) | Offer evaluation & negotiation guide |
 
 ## Certification Matrix
 
 | Exam | Focus | Prereqs | Passing | Hands-on? |
 |------|-------|---------|---------|-----------|
-| **CKA** | Cluster admin (install, configure, troubleshoot, upgrade) | — | 66% (42/65 min) | ✅ Yes (live cluster) |
-| **CKAD** | App dev/delivery (design, config, rollout) | — | 66% (38/75 min) | ✅ Yes (live cluster) |
-| **CKS** | Cluster + app security hardening | **CKA required** first | 66% (75 min) | ✅ Yes (live cluster) |
+| **KCNA** | Cloud Native & K8s Fundamentals | — | 75% (90 min) | Multiple-choice |
+| **KCSA** | Cloud Native Security Fundamentals | — | 75% (90 min) | Multiple-choice |
+| **CKA** | Cluster admin (install, configure, troubleshoot, upgrade) | — | 66% (120 min) | ✅ Yes (live cluster) |
+| **CKAD** | App dev/delivery (design, config, rollout) | — | 66% (120 min) | ✅ Yes (live cluster) |
+| **CKS** | Cluster + app security hardening | **CKA required** first | 67% (120 min) | ✅ Yes (live cluster) |
 
-### Domain weighting (current as of v1.30-1.31)
+### Domain weighting (Updated CNCF Curricula)
 
 | Domain | CKA | CKAD | CKS |
 |--------|-----|------|-----|
 | Cluster Architecture, Installation & Configuration | 25% | — | — |
-| Workloads & Scheduling | 15% | — | 11% |
+| Workloads & Scheduling | 15% | — | — |
 | Services & Networking | 20% | — | — |
 | Storage | 10% | — | — |
-| Troubleshooting | 30% | — | 15% |
-| — | — | Core Concepts (16%) | — |
-| — | — | Configuration (17%) | — |
-| — | — | Multi-container pods (10%) | — |
-| — | — | Observability (15%) | — |
-| — | — | Services & Networking (21%) | — |
-| — | — | — | Cluster Hardening (21%) |
-| — | — | — | Cluster Hardening (18%) |
-| — | — | — | Network Security (7%) |
-| — | — | — | Sec. & Supply Chain (11%) |
+| Troubleshooting | 30% | — | — |
+| Application Design & Build | — | 20% | — |
+| Application Deployment | — | 20% | — |
+| Application Observability & Maintenance | — | 15% | — |
+| Application Environment, Configuration & Security | — | 25% | — |
+| Services & Networking (App) | — | 20% | — |
+| Cluster Setup | — | — | 15% |
+| Cluster Hardening | — | — | 15% |
+| System Hardening | — | — | 10% |
+| Minimize Microservice Vulnerabilities | — | — | 20% |
+| Supply Chain Security | — | — | 20% |
+| Monitoring, Logging & Runtime Security | — | — | 20% |
 
 > **Note:** these percentages shift slightly between versions; check the [certification page](https://www.cncf.io/certification/). What does NOT change is the exam format: **2-hour, proctored, live-cluster** — you get a terminal and a browser tab of docs. The only site allowed is `kubernetes.io/docs` + `kubernetes.io/blog`.
 
