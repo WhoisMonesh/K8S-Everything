@@ -152,7 +152,7 @@ graph TD
     DR[Disaster] --> A{etcd healthy?}
     A -->|No, quorum lost| B[Restore etcd from snapshot]
     A -->|Yes| C{Control plane up?}
-    C -->|No| D[Restart static pods; check certs]
+    C -->|No| D["Restart static pods; check certs"]
     C -->|Yes| E{Apps down?}
     E --> F[Roll back Helm / Deployment]
     E --> G[Scale / reschedule]

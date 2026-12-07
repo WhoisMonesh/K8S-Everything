@@ -27,7 +27,7 @@ graph TD
     subgraph "Azure"
         AKS[AKS Control Plane<br/>managed]
     end
-    subgraph "On-prem" / Local
+    subgraph "On-prem / Local"
         K3s[k3s single server<br/>embedded containerd/etcd]
         Kind[kind<br/>docker-contained]
     end

@@ -16,7 +16,7 @@
 
 ```mermaid
 graph TD
-    subgraph "AWS" Region
+    subgraph "AWS Region"
         CP[EKS Control Plane<br/>API + etcd<br/>3 AZ HA]
         OIDC[OIDC Provider<br/>oidc.eks.amazonaws.com]
         OIDC --> CP
@@ -24,7 +24,7 @@ graph TD
             NG1[Managed Node Group<br/>EC2 + SSM/user-data]
         end
         CP -->|kubeconfig + IAM auth| NG1
-        NG1 --> Pod1[Pod SA -> IRSA<br/>assume IAM role]
+        NG1 --> Pod1["Pod SA -> IRSA<br/>assume IAM role"]
         IAM[IAM Role<br/>e.g. S3 read-only]
         Pod1 --> IAM
         Pod1 --> S3[S3 / RDS / etc.]

@@ -18,7 +18,7 @@
 graph TD
     subgraph "GCP"
         CP[GKE Control Plane<br/>managed]
-        WI[Workload Identity<br/>KSA -> GSA]
+        WI["Workload Identity<br/>KSA -> GSA"]
         CP --> WI
         subgraph "NodePool"
             N1[N1<br/>containerd + kubelet]

@@ -64,8 +64,8 @@ spec:
 
 ```mermaid
 graph LR
-    C[Client] --> V1[Ingress Router<br/>90% -> svc:v1]
-    C --> V2[Ingress Router<br/>10% -> svc:v2]
+    C[Client] --> V1["Ingress Router<br/>90% -> svc:v1"]
+    C --> V2["Ingress Router<br/>10% -> svc:v2"]
 ```
 
 Canary uses **traffic splitting** — a percentage routed to the new version. The split can live in:
