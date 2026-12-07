@@ -299,7 +299,7 @@ kubectl delete namespace cert-manager
 flowchart LR
     Client[Client] -->|DNS| LB[LoadBalancer IP]
     LB --> Ingress[nginx-ingress Controller]
-    Ingress -->|Host: myapp.example.com| Svc[nginx Service<br/>ClusterIP]
+    Ingress -->|"Host: myapp.example.com"| Svc[nginx Service<br/>ClusterIP]
     Svc --> Pod1[nginx Pod 1]
     Svc --> Pod2[nginx Pod 2]
     Svc --> Pod3[nginx Pod 3]
