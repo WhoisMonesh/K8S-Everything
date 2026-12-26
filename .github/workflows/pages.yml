@@ -29,13 +29,18 @@ jobs:
       - name: Install MkDocs Material
         run: pip install mkdocs-material
 
-      - name: Build static site
-        run: mkdocs build --site-dir site
+      - name: Stage docs and build static site
+        run: |
+          mkdir -p /tmp/mkdocs-build/docs
+          cp -a . /tmp/mkdocs-build/docs/
+          rm -rf /tmp/mkdocs-build/docs/.git /tmp/mkdocs-build/docs/.github /tmp/mkdocs-build/docs/scripts /tmp/mkdocs-build/docs/mkdocs.yml
+          sed 's/^docs_dir: \./docs_dir: docs/' mkdocs.yml > /tmp/mkdocs-build/mkdocs.yml
+          mkdocs build -f /tmp/mkdocs-build/mkdocs.yml --site-dir /tmp/mkdocs-build/site
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: /tmp/mkdocs-build/site
 
   deploy:
     environment:

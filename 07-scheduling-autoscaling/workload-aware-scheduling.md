@@ -48,7 +48,8 @@ spec:
       schedulingPolicy:
         gang:
           minCount: 4
-      disruptionMode: Single
+      disruptionMode:
+        single: {}
 ---
 apiVersion: scheduling.k8s.io/v1beta1
 kind: PodGroup
@@ -64,7 +65,8 @@ spec:
   schedulingPolicy:
     gang:
       minCount: 4
-  disruptionMode: Single
+  disruptionMode:
+    single: {}
   priorityClassName: high-priority-batch
 ```
 

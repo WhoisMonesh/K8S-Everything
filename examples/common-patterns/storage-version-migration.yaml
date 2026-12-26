@@ -7,5 +7,4 @@ metadata:
 spec:
   resource:
     group: ""
-    version: "v1"
     resource: "secrets"

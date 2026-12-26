@@ -73,7 +73,6 @@ metadata:
 spec:
   resource:
     group: ""
-    version: "v1"
     resource: "secrets"
 ```
 Wait for `status.conditions` to show `Succeeded: True` before retiring the old key.

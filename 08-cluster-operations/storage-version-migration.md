@@ -39,7 +39,6 @@ metadata:
 spec:
   resource:
     group: "platform.example.com"
-    version: "v1"
     resource: "widgets"
 ```
 
@@ -53,7 +52,6 @@ metadata:
 spec:
   resource:
     group: ""
-    version: "v1"
     resource: "secrets"
 ```
 
@@ -90,7 +88,7 @@ Pair `StorageVersionMigration` with these critical upgrade checks:
 |-------|-------|----------|
 | CRD still cannot drop old version | `StorageVersionMigration` has not completed or failed on an invalid object | Inspect `status.conditions` and fix/delete invalid CR instances; verify `status.storedVersions` on CRD |
 | Elevated API server latency during migration | Large object count rewritten rapidly | Migrate one resource at a time during low-traffic windows; monitor `etcd_disk_wal_fsync_duration_seconds` |
-| `resource not found` | Incorrect `group` (use `""` for core), plural `resource`, or `version` | Verify exact tuple with `kubectl api-resources -o wide` |
+| `resource not found` | Incorrect `group` (use `""` for core) or plural `resource` | Verify exact tuple with `kubectl api-resources -o wide` |
 
 ## Related Concepts
 
