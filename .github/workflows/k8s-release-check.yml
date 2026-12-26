@@ -1,0 +1,55 @@
+name: Kubernetes Release Watcher
+
+on:
+  schedule:
+    # Weekly every Monday at 07:00 UTC
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-k8s-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check latest upstream Kubernetes minor release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          LATEST_TAG=$(curl -fsSL https://api.github.com/repos/kubernetes/kubernetes/releases/latest | jq -r '.tag_name')
+          LATEST_MINOR=$(echo "$LATEST_TAG" | grep -oE '^v[0-9]+\.[0-9]+')
+          echo "Latest upstream Kubernetes release: $LATEST_TAG ($LATEST_MINOR)"
+
+          if [ -z "$LATEST_MINOR" ]; then
+            echo "::warning::Could not parse latest Kubernetes minor version."
+            exit 0
+          fi
+
+          if grep -q "$LATEST_MINOR" kubernetes-versions.md; then
+            echo "kubernetes-versions.md already covers $LATEST_MINOR." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          echo "New minor release detected: $LATEST_MINOR ($LATEST_TAG)!" >> "$GITHUB_STEP_SUMMARY"
+
+          EXISTING=$(gh issue list --state open --search "Update encyclopedia for Kubernetes $LATEST_MINOR in:title" --json number --jq 'length')
+          if [ "$EXISTING" -gt 0 ]; then
+            echo "Tracking issue for $LATEST_MINOR already exists."
+            exit 0
+          fi
+
+          gh issue create \
+            --title "Update encyclopedia for Kubernetes $LATEST_MINOR" \
+            --body "A new upstream Kubernetes release was detected: **$LATEST_TAG** (\`$LATEST_MINOR\`), which is not yet listed in \`kubernetes-versions.md\`.
+
+          ### Update Checklist
+          - [ ] Update \`kubernetes-versions.md\` (history, support window, skew examples, breaking changes)
+          - [ ] Update \`api-groups-reference.md\` with any newly graduated/deprecated APIs
+          - [ ] Update \`README.md\` banner & badge (\`assets/banner.svg\`)
+          - [ ] Add guides for headline GA/Beta features and update \`COMPLETE-INDEX.md\`
+          - [ ] Run \`validate-links.py\`, \`check-mermaid.py\`, and \`check-counts.py\`"

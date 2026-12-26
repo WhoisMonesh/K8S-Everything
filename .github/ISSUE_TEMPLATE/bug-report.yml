@@ -1,0 +1,23 @@
+name: Outdated / Incorrect Documentation
+description: Report an outdated Kubernetes version, broken command, or inaccurate explanation.
+labels: ["documentation", "bug"]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: Affected File / URL
+      placeholder: "e.g., 07-scheduling-autoscaling/in-place-pod-resize.md"
+    validations:
+      required: true
+  - type: input
+    id: k8s-version
+    attributes:
+      label: Kubernetes Version
+      placeholder: "e.g., v1.38"
+  - type: textarea
+    id: details
+    attributes:
+      label: What is outdated or incorrect?
+      description: Describe the issue and link official Kubernetes docs if available.
+    validations:
+      required: true

@@ -15,7 +15,9 @@ FORBIDDEN_PATTERNS = [
 
 
 def count_assets():
-    md_files = [p for p in REPO_ROOT.rglob("*.md") if ".git" not in p.parts]
+    md_files = [
+        p for p in REPO_ROOT.rglob("*.md") if ".git" not in p.parts and ".github" not in p.parts
+    ]
     yaml_files = [
         p
         for p in list((REPO_ROOT / "examples").rglob("*.yaml"))

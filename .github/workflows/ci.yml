@@ -30,6 +30,14 @@ jobs:
       - name: Verify index counts and API hygiene
         run: python3 scripts/check-counts.py
 
+      - name: Lint shell scripts
+        run: shellcheck 15-advanced-patterns/chaos-lab/*.sh
+
+      - name: Lint GitHub Actions workflows
+        run: |
+          bash <(curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash) latest /tmp
+          /tmp/actionlint -color
+
       - name: Validate YAML syntax
         run: |
           python3 -c '

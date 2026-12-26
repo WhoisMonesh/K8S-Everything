@@ -1,0 +1,49 @@
+name: External Link Health Check
+
+on:
+  schedule:
+    # Weekly every Sunday at 06:00 UTC
+    - cron: "0 6 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-external-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run lychee external link checker
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --verbose
+            --no-progress
+            --max-retries 2
+            --retry-wait-time 2
+            --timeout 15
+            --accept 200..=299,301,302,307,308,403,429
+            --exclude 'https://img\.shields\.io/'
+            --exclude 'https://github\.com/WhoisMonesh/K8S-Everything'
+            --exclude 'https://raw\.githubusercontent\.com/kubernetes/kubernetes/master/CHANGELOG/'
+            --exclude 'http://localhost'
+            --exclude 'https://10\.'
+            --exclude 'https://192\.168\.'
+            --exclude 'https://example\.com'
+            --exclude 'https://openbao\.security\.svc'
+            --output lychee-report.md
+            --format markdown
+            '**/*.md'
+          fail: false
+
+      - name: Publish link report to job summary
+        if: always()
+        run: |
+          if [ -f lychee-report.md ]; then
+            cat lychee-report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No lychee report generated." >> "$GITHUB_STEP_SUMMARY"
+          fi

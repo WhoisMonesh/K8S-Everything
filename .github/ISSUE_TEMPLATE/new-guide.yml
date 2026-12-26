@@ -1,0 +1,42 @@
+name: Suggest a New Guide or Enhancement
+description: Propose a new Kubernetes topic, CNCF tool guide, YAML example, or incident study.
+labels: ["enhancement", "documentation"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic / Tool Name
+      placeholder: "e.g., Kubernetes v1.39 feature, Gateway API policy, CNCF project"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Target Category
+      options:
+        - 01-core-concepts
+        - 02-architecture
+        - 03-workloads
+        - 04-networking
+        - 05-storage
+        - 06-security
+        - 07-scheduling-autoscaling
+        - 08-cluster-operations
+        - 09-cloud-integrations
+        - 10-package-management
+        - 11-ci-cd-gitops
+        - 11-supply-chain
+        - 12-service-mesh
+        - 13-observability
+        - 14-troubleshooting
+        - 15-advanced-patterns
+        - 16-interview-prep
+        - 17-company-cases
+        - cheat-sheets / examples
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Key Points to Cover
+      placeholder: APIs, real-world pitfalls, comparison points, or reference links.

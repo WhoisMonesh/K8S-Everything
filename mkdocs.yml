@@ -2,6 +2,7 @@ site_name: K8S-Everything
 site_description: Complete Kubernetes Encyclopedia — core concepts, architecture, operations, troubleshooting, interview prep, and real-world incidents.
 repo_url: https://github.com/WhoisMonesh/K8S-Everything
 repo_name: WhoisMonesh/K8S-Everything
+edit_uri: edit/main/
 docs_dir: .
 
 theme:
@@ -14,6 +15,8 @@ theme:
     - search.suggest
     - search.highlight
     - content.code.copy
+    - content.action.edit
+    - content.action.view
 
 markdown_extensions:
   - tables
