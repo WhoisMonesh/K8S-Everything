@@ -161,7 +161,7 @@ kind: RuntimeClass; handler: kata   # gVisor/wasm for multi-tenant
 | Make a Pod use a Secret as env | `k create secret...; envFrom/...` |
 | Debug no endpoints | `k get endpoints <svc>; k describe svc` |
 | Roll back | `k rollout undo deploy/<x>` |
-| Drain+safe reboot | `k drain <n> --ignore-daemonsets --delete-local-data; k uncordon <n>` |
+| Drain+safe reboot | `k drain <n> --ignore-daemonsets --delete-emptydir-data; k uncordon <n>` |
 | Resize PVC | `k patch sc ...allowVolumeExpansion; k patch pvc <x> -p '{...storage:...}'` |
 
 ## Interview Questions

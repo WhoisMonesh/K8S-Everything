@@ -57,9 +57,18 @@ talosctl upgrade --nodes 192.168.1.11 --image ghcr.io/siderolabs/installer:v1.9.
 | Pod cannot mount `/var/lib/...` hostPath | Read-only root filesystem outside `/var` | Mount persistent directories under `/var` (writable `EPHEMERAL` partition) |
 | Locked out of `talosctl` | Lost `talosconfig` client credentials | Re-generate `talosconfig` using the saved `secrets.yaml` bundle |
 
+## Interview Questions
+
+**Q: How do you debug a failing node on Talos Linux without SSH?**
+A: Use `talosctl` over mTLS gRPC: `talosctl service kubelet status`, `talosctl logs kubelet`, `talosctl dmesg`, `talosctl get links`, and `talosctl pcap` to inspect host state without opening shell access.
+
+**Q: How does Talos keep OS upgrades safe?**
+A: Talos uses immutable SquashFS **A/B partitions** — upgrades write to the inactive partition, verify boot, and automatically roll back to the previous working partition if the node fails to come up healthy.
+
 ## Related Concepts
 
 - [Lightweight K8s (k3s/k0s/kind/minikube)](k3s.md)
 - [Cluster API](../08-cluster-operations/cluster-api.md)
 - [kubeadm Bootstrap](../08-cluster-operations/kubeadm.md)
 - [CIS Benchmarks](../docs/cis-benchmarks.md)
+- [Node Graceful Shutdown](../08-cluster-operations/node-graceful-shutdown.md)

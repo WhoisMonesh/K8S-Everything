@@ -122,7 +122,7 @@ kubectl exec -it <pod> -- /bin/sh
 kubectl port-forward svc/nginx-svc 8080:80
 
 # Node debugging
-kubectl drain <node> --ignore-daemonsets --delete-local-data
+kubectl drain <node> --ignore-daemonsets --delete-emptydir-data
 kubectl cordon <node>
 kubectl uncordon <node>
 

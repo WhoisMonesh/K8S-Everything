@@ -1,10 +1,10 @@
-# In-Place Pod Resource Resizing
+# In-Place Pod Resource Resizing & Pod-Level Resources
 
-> **Category:** Scheduling & Autoscaling / Resource Management (GA in Kubernetes v1.35)
+> **Category:** Scheduling & Autoscaling / Resource Management (Container Resize GA v1.35; **Pod-Level Resources & In-Place Resize GA v1.38**)
 
 ## What It Is
 
-**In-Place Pod Vertical Scaling** (`InPlacePodVerticalScaling`) allows changing a running Pod's container CPU and memory `requests` and `limits` **without deleting or restarting the Pod**.
+**In-Place Pod Vertical Scaling** (`InPlacePodVerticalScaling`) allows changing a running Pod's CPU and memory `requests` and `limits` **without deleting or restarting the Pod**. As of **Kubernetes v1.38**, **Pod-Level Resources** (`spec.resources`) and Pod-level in-place resizing are also **Stable (GA)**, letting you set a single shared resource budget for an entire Pod.
 
 ## Why It Exists
 
@@ -26,6 +26,39 @@ graph LR
 - **Per-Resource `resizePolicy`**: Choose `NotRequired` (live cgroup update without restart) or `RestartContainer` (e.g., for JVM `-Xmx` heap flags that only read limits on startup).
 - **Scale Up & Scale Down**: Supports both increasing and decreasing CPU/memory (downward resize matured in v1.34+).
 - **Capacity-Aware (`Infeasible` vs `Deferred`)**: If a node lacks free CPU/memory right now, the kubelet marks the resize `Deferred` (or `Infeasible` if it exceeds node total capacity) without killing the Pod.
+- **Pod-Level Resources (`spec.resources`, GA v1.38)**: Define shared `cpu`, `memory`, and `hugepages` budgets across app + sidecar containers and resize the Pod sandbox live on Linux nodes with container runtime `UpdatePodSandboxResources` support (`containerd` / `CRI-O`).
+
+## Pod-Level Resources Example (`spec.resources`, GA v1.38)
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: shared-budget-pod
+spec:
+  # Shared budget across all containers in the Pod (GA v1.38)
+  resources:
+    requests:
+      cpu: "1"
+      memory: "1Gi"
+    limits:
+      cpu: "2"
+      memory: "2Gi"
+  containers:
+    - name: app
+      image: nginx:1.27
+    - name: sidecar-helper
+      image: busybox:1.37
+      command: ["sh", "-c", "sleep 3600"]
+```
+
+```bash
+# Resize the entire Pod's shared resource budget in place (v1.38+)
+kubectl patch pod shared-budget-pod --subresource resize --patch \
+  '{"spec":{"resources":{"requests":{"cpu":"1500m","memory":"1536Mi"},"limits":{"cpu":"3","memory":"3Gi"}}}}'
+```
+
+> **v1.38 Alpha Note:** Kubernetes v1.38 also introduced experimental Alpha features for **per-pod PID limits**, **per-container `ulimits`**, and **Dynamic Pods** (opt-in behind feature gates).
 
 ## Code Example
 

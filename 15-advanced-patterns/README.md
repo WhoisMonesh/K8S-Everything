@@ -19,6 +19,7 @@ Beyond plain Deployments live the patterns that let you **run your own controlle
 | [crossplane.md](crossplane.md) | Cloud infrastructure control planes via CRDs |
 | [kueue.md](kueue.md) | Kubernetes-native batch & AI/ML job queueing |
 | [ai-ml-workloads.md](ai-ml-workloads.md) | GPU Operator, MIG, KubeRay, and Kubeflow workloads |
+| [ai-distributed-orchestration.md](ai-distributed-orchestration.md) | `JobSet`, `LeaderWorkerSet`, `KubeRay`, `KAITO` & `Dragonfly` P2P |
 | [multi-tenancy-vcluster.md](multi-tenancy-vcluster.md) | Virtual clusters (vCluster), HNC, and Capsule multi-tenancy |
 | [wasm.md](wasm.md) | WebAssembly workloads on Kubernetes |
 

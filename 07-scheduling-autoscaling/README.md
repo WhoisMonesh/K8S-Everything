@@ -17,8 +17,9 @@ This category covers how Kubernetes **decides which node runs a Pod**, and how t
 | [resource-quotas.md](resource-quotas.md) | Per-namespace quotas |
 | [priority-classes.md](priority-classes.md) | Let critical pods preempt others (in 03-workloads) |
 | [topology-spread.md](topology-spread.md) | Even distribution across zones/hosts |
-| [dynamic-resource-allocation.md](dynamic-resource-allocation.md) | DRA (`resource.k8s.io/v1`) for GPUs & accelerators |
-| [in-place-pod-resize.md](in-place-pod-resize.md) | Live vertical scaling without Pod restart (GA v1.35) |
+| [dynamic-resource-allocation.md](dynamic-resource-allocation.md) | DRA (`resource.k8s.io/v1`) for GPUs & accelerators (expanded v1.36–v1.38) |
+| [in-place-pod-resize.md](in-place-pod-resize.md) | Live vertical scaling & Pod-Level Resources (`spec.resources`, GA v1.38) |
+| [workload-aware-scheduling.md](workload-aware-scheduling.md) | Native gang scheduling: `Workload`, `PodGroup` (`v1beta1`, v1.37+) & `CompositePodGroup` |
 | [karpenter.md](karpenter.md) | Just-in-time node provisioning and consolidation |
 
 ## Autoscaling (see `../03-workloads` for hpa/vpa/keda/cluster-autoscaler.md`)

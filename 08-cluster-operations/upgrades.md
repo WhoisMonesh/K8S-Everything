@@ -53,10 +53,10 @@ The **principles** are the same; the **commands** differ.
 ### Control-plane node (HA or single)
 
 ```bash
-# 1. Upgrade the API object + coreDNS:
-kubeadm upgrade apply v1.30.0
+# 1. Upgrade the API object + CoreDNS:
+kubeadm upgrade apply v1.38.0
 # 2. Upgrade kubelet on the control-plane node:
-apt-mark unhold kubelet && apt-get update && apt-get install -y kubelet=1.30.0-00
+apt-mark unhold kubelet && apt-get update && apt-get install -y kubelet='1.38.0-*'
 # 3. Restart kubelet:
 systemctl daemon-reload && systemctl restart kubelet
 apt-mark hold kubelet
@@ -68,21 +68,19 @@ If using stacked etcd (`kubeadm`), this upgrades etcd too. If using **external e
 
 ```bash
 # On the worker (after control plane is done):
-curl -s "https://packages.cloud.google.com/pks/....setup" | bash   # the same repo as the control plane
-kubeadm upgrade node          # updates the kubelet binary + kube-proxy image
-systemctl restart kubelet
-# OR in automation:
-apt-mark unhold kubelet && apt-get update && apt-get install -y kubelet=1.30.0-00 && apt-mark hold kubelet
-systemctl restart kubelet
+# Ensure the Kubernetes apt repo points to the target minor (e.g., v1.38)
+kubeadm upgrade node          # updates the kubelet config + kube-proxy image
+apt-mark unhold kubelet && apt-get update && apt-get install -y kubelet='1.38.0-*' && apt-mark hold kubelet
+systemctl daemon-reload && systemctl restart kubelet
 ```
 
 ### Zero-downtime worker drain
 
 ```bash
 # From the control plane, per node:
-kubectl drain node worker-2 --ignore-daemonsets --delete-local-data --force
+kubectl drain worker-2 --ignore-daemonsets --delete-emptydir-data
 # then upgrade the node (or let an autoscaler replace it)
-kubectl uncordon node worker-2
+kubectl uncordon worker-2
 ```
 
 ## Pre-Upgrade Checklist

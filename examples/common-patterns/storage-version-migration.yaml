@@ -1,0 +1,11 @@
+# Native StorageVersionMigration (Kubernetes v1.37+ GA)
+# Triggers rewriting all Secrets in etcd under the active EncryptionConfiguration key.
+apiVersion: storagemigration.k8s.io/v1
+kind: StorageVersionMigration
+metadata:
+  name: rotate-secrets-kms-2026-12
+spec:
+  resource:
+    group: ""
+    version: "v1"
+    resource: "secrets"

@@ -52,7 +52,7 @@ The `--discovery-token-ca-cert-hash` prevents a MITM at join time (you verify th
 # kubeadm-config.yaml
 apiVersion: kubeadm.k8s.io/v1beta4
 kind: ClusterConfiguration
-kubernetesVersion: v1.30.0
+kubernetesVersion: v1.38.0
 controlPlaneEndpoint: "k8s-lb.example.com:6443"   # a TCP LB/VIP in front of the 3 CPs
 etcd:
   local:

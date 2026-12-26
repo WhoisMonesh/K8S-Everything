@@ -1,0 +1,31 @@
+# Native Workload-Aware & Gang Scheduling (Kubernetes v1.37+ Beta)
+# Requires --runtime-config=scheduling.k8s.io/v1beta1=true and GenericWorkload feature gate.
+apiVersion: scheduling.k8s.io/v1beta1
+kind: Workload
+metadata:
+  name: ml-training-workload
+  namespace: default
+spec:
+  podGroupTemplates:
+    - name: worker-group-template
+      schedulingPolicy:
+        gang:
+          minCount: 4
+      disruptionMode: Single
+---
+apiVersion: scheduling.k8s.io/v1beta1
+kind: PodGroup
+metadata:
+  name: ml-training-run-001
+  namespace: default
+  labels:
+    app.kubernetes.io/name: ml-training
+spec:
+  workloadRef:
+    workloadName: ml-training-workload
+    templateName: worker-group-template
+  schedulingPolicy:
+    gang:
+      minCount: 4
+  disruptionMode: Single
+  priorityClassName: high-priority-batch

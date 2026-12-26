@@ -135,13 +135,41 @@ kubectl -n kube-system get pods -l k8s-app=metrics-server  # Is Metrics Server u
 
 ## Metrics Server
 
-HPA needs the **Metrics Server** for CPU/memory:
+HPA needs the **Metrics Server** for CPU/memory. Note that the **`metrics.k8s.io` API graduated to Stable (`v1`) in Kubernetes v1.37** (after ~9 years in `v1beta1`):
 
 ```bash
 kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
-kubectl get apiservice v1beta1.metrics.k8s.io    # Status = Available
+kubectl get apiservice v1.metrics.k8s.io v1beta1.metrics.k8s.io    # Status = Available
 kubectl top nodes
 ```
+
+## Native HPA Scale to Zero (`HPAScaleToZero`, Beta in v1.37)
+
+Enabled by default starting in **Kubernetes v1.37**, `HorizontalPodAutoscaler` natively supports `minReplicas: 0` when scaling on **Object** or **External** metrics (CPU/memory resource metrics do not exist at 0 replicas):
+
+```yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: queue-worker-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: queue-worker
+  minReplicas: 0               # Native scale-to-zero (Beta, default enabled in v1.37+)
+  maxReplicas: 20
+  metrics:
+    - type: External
+      external:
+        metric:
+          name: jobs_queue_depth
+        target:
+          type: Value
+          value: "10"
+```
+
+When scaled down by the HPA controller, Kubernetes sets the **`ScaledToZero`** status condition on the HPA object so operators can distinguish autoscaler scale-down from a manual `kubectl scale --replicas=0`. For rich event connectors (Kafka, SQS, Redis, Cron, HTTP), combine or compare with [KEDA](keda.md).
 
 ## HPA with VPA
 
@@ -290,7 +318,7 @@ A: Observed metrics — CPU/mem from the Metrics Server; custom/external metrics
 A: HPA targets CPU **utilization** = actual CPU usage / requested CPU. If utilization > target %, HPA scales up. You must set `resources.requests.cpu` on Pods, or HPA cannot compute %.
 
 **Q: Can HPA scale to 0?**
-A: HPA itself can't set replicas to 0 (unlike KEDA). It respects `minReplicas`, so you set `minReplicas: 0`. But most apps want `minReplicas: 1` to avoid cold starts.
+A: Yes on **Kubernetes v1.37+**! `HPAScaleToZero` graduated to **Beta and is enabled by default in v1.37**, allowing `minReplicas: 0` with **Object** or **External** metrics (not CPU/memory, which vanish at 0 replicas). It reports a `ScaledToZero` status condition. On older clusters or when you need built-in connectors for Kafka/SQS/Cron, use [KEDA](keda.md).
 
 **Q: What happens if the Metrics Server is missing?**
 A: HPA can't see metrics — it stays at the last `currentReplicas` and logs warnings ("unable to get metrics for resource cpu"). Install Metrics Server to fix.

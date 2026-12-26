@@ -17,26 +17,26 @@
 | 1 | Core Concepts | [01-core-concepts](01-core-concepts) | [README](01-core-concepts/README.md) + 16 docs |
 | 2 | Architecture | [02-architecture](02-architecture) | [README](02-architecture/README.md) + 12 docs |
 | 3 | Workloads | [03-workloads](03-workloads) | [README](03-workloads/README.md) + 16 docs |
-| 4 | Networking | [04-networking](04-networking) | [README](04-networking/README.md) + 21 docs |
+| 4 | Networking | [04-networking](04-networking) | [README](04-networking/README.md) + 22 docs |
 | 5 | Storage | [05-storage](05-storage) | [README](05-storage/README.md) + 10 docs |
-| 6 | Security | [06-security](06-security) | [README](06-security/README.md) + 23 docs |
-| 7 | Scheduling & Autoscaling | [07-scheduling-autoscaling](07-scheduling-autoscaling) | [README](07-scheduling-autoscaling/README.md) + 14 docs |
-| 8 | Cluster Operations | [08-cluster-operations](08-cluster-operations) | [README](08-cluster-operations/README.md) + 16 docs |
+| 6 | Security | [06-security](06-security) | [README](06-security/README.md) + 25 docs |
+| 7 | Scheduling & Autoscaling | [07-scheduling-autoscaling](07-scheduling-autoscaling) | [README](07-scheduling-autoscaling/README.md) + 15 docs |
+| 8 | Cluster Operations | [08-cluster-operations](08-cluster-operations) | [README](08-cluster-operations/README.md) + 18 docs |
 | 9 | Cloud Integrations | [09-cloud-integrations](09-cloud-integrations) | [README](09-cloud-integrations/README.md) + 8 docs |
-| 10 | Package Management | [10-package-management](10-package-management) | [README](10-package-management/README.md) + 7 docs |
-| 11 | CI/CD & GitOps | [11-ci-cd-gitops](11-ci-cd-gitops) | [README](11-ci-cd-gitops/README.md) + 8 docs |
+| 10 | Package Management | [10-package-management](10-package-management) | [README](10-package-management/README.md) + 9 docs |
+| 11 | CI/CD & GitOps | [11-ci-cd-gitops](11-ci-cd-gitops) | [README](11-ci-cd-gitops/README.md) + 9 docs |
 | 11b | Supply Chain Security | [11-supply-chain](11-supply-chain) | [README](11-supply-chain/README.md) + 3 docs |
-| 12 | Service Mesh | [12-service-mesh](12-service-mesh) | [README](12-service-mesh/README.md) + 6 docs |
-| 13 | Observability | [13-observability](13-observability) | [README](13-observability/README.md) + 10 docs |
+| 12 | Service Mesh | [12-service-mesh](12-service-mesh) | [README](12-service-mesh/README.md) + 7 docs |
+| 13 | Observability | [13-observability](13-observability) | [README](13-observability/README.md) + 11 docs |
 | 14 | Troubleshooting | [14-troubleshooting](14-troubleshooting) | [README](14-troubleshooting/README.md) + 4 docs + [incidents/](14-troubleshooting/incidents) (49 case studies + README) |
-| 15 | Advanced Patterns | [15-advanced-patterns](15-advanced-patterns) | [README](15-advanced-patterns/README.md) + 18 docs + chaos-lab |
-| 16 | Interview Prep | [16-interview-prep](16-interview-prep) | [README](16-interview-prep/README.md) + 18 docs |
+| 15 | Advanced Patterns | [15-advanced-patterns](15-advanced-patterns) | [README](15-advanced-patterns/README.md) + 19 docs + chaos-lab |
+| 16 | Interview Prep | [16-interview-prep](16-interview-prep) | [README](16-interview-prep/README.md) + 19 docs |
 | 17 | Company Cases | [17-company-cases](17-company-cases) | [README](17-company-cases/README.md) + 32 docs |
 | 18 | Learning & Reference | [docs](docs) | [README](docs/README.md) + 9 docs |
-| 19 | Cheat Sheets | [cheat-sheets](cheat-sheets) | [README](cheat-sheets/README.md) + 7 docs |
-| 20 | Examples | [examples](examples) | [README](examples/README.md) + 48 manifests & tutorials |
+| 19 | Cheat Sheets | [cheat-sheets](cheat-sheets) | [README](cheat-sheets/README.md) + 8 docs |
+| 20 | Examples | [examples](examples) | [README](examples/README.md) + 54 manifests & tutorials |
 
-**Total: 21 sections, 351 Markdown documents + 37 YAML/script examples.**
+**Total: 21 sections, 366 Markdown documents + 42 YAML/script examples.**
 
 ---
 
@@ -124,6 +124,7 @@
 | 19 | ExternalDNS | [external-dns.md](04-networking/external-dns.md) |
 | 20 | MetalLB & kube-vip | [metallb-kube-vip.md](04-networking/metallb-kube-vip.md) |
 | 21 | Gateway API Inference Extension (LLM Routing) | [gateway-api-inference.md](04-networking/gateway-api-inference.md) |
+| 22 | Migration: `ingress-nginx` to Gateway API (Post-Mar 2026) | [migration-ingress-nginx-to-gateway-api.md](04-networking/migration-ingress-nginx-to-gateway-api.md) |
 
 ## 5. Storage (05-storage)
 
@@ -167,6 +168,8 @@
 | 21 | Structured AuthN/AuthZ & Pod User Namespaces | [structured-auth-user-namespaces.md](06-security/structured-auth-user-namespaces.md) |
 | 22 | eBPF Runtime Security (Tetragon & Hubble) | [tetragon-ebpf-security.md](06-security/tetragon-ebpf-security.md) |
 | 23 | Continuous Posture & Scanning (Kubescape & Trivy Operator) | [kubescape-trivy-operator.md](06-security/kubescape-trivy-operator.md) |
+| 24 | Native Pod Certificates & `ClusterTrustBundle` (GA v1.37) | [pod-certificates.md](06-security/pod-certificates.md) |
+| 25 | Modern PKI & Secrets (`cert-manager`, `trust-manager` & `OpenBao`) | [cert-manager-trust-manager-openbao.md](06-security/cert-manager-trust-manager-openbao.md) |
 
 ## 7. Scheduling & Autoscaling (07-scheduling-autoscaling)
 
@@ -186,6 +189,7 @@
 | 12 | Dynamic Resource Allocation (DRA) | [dynamic-resource-allocation.md](07-scheduling-autoscaling/dynamic-resource-allocation.md) |
 | 13 | In-Place Pod Resource Resizing | [in-place-pod-resize.md](07-scheduling-autoscaling/in-place-pod-resize.md) |
 | 14 | Karpenter | [karpenter.md](07-scheduling-autoscaling/karpenter.md) |
+| 15 | Workload-Aware & Gang Scheduling (`Workload` / `PodGroup`) | [workload-aware-scheduling.md](07-scheduling-autoscaling/workload-aware-scheduling.md) |
 
 ## 8. Cluster Operations (08-cluster-operations)
 
@@ -208,6 +212,8 @@
 | 15 | Disaster Recovery Runbook | [disaster-recovery-runbook.md](08-cluster-operations/disaster-recovery-runbook.md) |
 | 16 | Production Readiness Checklist | [production-readiness-checklist.md](08-cluster-operations/production-readiness-checklist.md) |
 | 17 | Node Graceful Shutdown & Termination Lifecycle | [node-graceful-shutdown.md](08-cluster-operations/node-graceful-shutdown.md) |
+| 18 | StorageVersionMigration (`storagemigration.k8s.io/v1`, GA v1.37) | [storage-version-migration.md](08-cluster-operations/storage-version-migration.md) |
+| 19 | Kubernetes v1.38 Alpha & v1.39 Readiness Watchlist | [k8s-v1.38-alpha-v1.39-watchlist.md](08-cluster-operations/k8s-v1.38-alpha-v1.39-watchlist.md) |
 
 ## 8b. Cloud Integrations (09-cloud-integrations)
 
@@ -233,6 +239,8 @@
 | 5 | Carvel (kapp + ytt) | [kapp-ytt.md](10-package-management/kapp-ytt.md) |
 | 6 | Helm vs Kustomize vs Carvel | [comparison-helm-kustomize-carvel.md](10-package-management/comparison-helm-kustomize-carvel.md) |
 | 7 | Migration: Helm v2 to v3 | [migration-helm-v2-to-v3.md](10-package-management/migration-helm-v2-to-v3.md) |
+| 8 | Helm 4 (SSA, `kstatus`, WASM Plugins & Helm 3 EOL) | [helm-v4.md](10-package-management/helm-v4.md) |
+| 9 | OCI Registries (`Zot`) & Runtimes (`SpinKube`, `Firecracker`) | [oci-registries-zot-spinkube-firecracker.md](10-package-management/oci-registries-zot-spinkube-firecracker.md) |
 
 ## 10. CI/CD & GitOps (11-ci-cd-gitops)
 
@@ -246,6 +254,7 @@
 | 6 | Local Dev & IDP (Tilt, Skaffold, Backstage) | [local-dev-idp.md](11-ci-cd-gitops/local-dev-idp.md) |
 | 7 | Progressive Delivery (Argo Rollouts & Flagger) | [progressive-delivery.md](11-ci-cd-gitops/progressive-delivery.md) |
 | 8 | Argo Workflows (DAG & ML Pipelines) | [argo-workflows.md](11-ci-cd-gitops/argo-workflows.md) |
+| 9 | Next-Gen GitOps & Delivery (`Kargo`, `Flux Operator`, `Keptn`) | [kargo-flux-operator-keptn.md](11-ci-cd-gitops/kargo-flux-operator-keptn.md) |
 
 ## 10b. Supply Chain Security (11-supply-chain)
 
@@ -265,6 +274,7 @@
 | 4 | Multi-Cluster Federation | [multicluster.md](12-service-mesh/multicluster.md) |
 | 5 | Istio vs Linkerd vs Cilium | [comparison-istio-linkerd-cilium.md](12-service-mesh/comparison-istio-linkerd-cilium.md) |
 | 6 | Istio Ambient Mesh (Sidecarless) | [istio-ambient-mesh.md](12-service-mesh/istio-ambient-mesh.md) |
+| 7 | Multi-Cluster Fleet Tools (`Karmada`, `OCM`, `Liqo`, `Submariner`, `ClusterClass`) | [multi-cluster-fleet-tools.md](12-service-mesh/multi-cluster-fleet-tools.md) |
 
 ## 12. Observability (13-observability)
 
@@ -280,6 +290,7 @@
 | 8 | OpenTelemetry Collector | [opentelemetry.md](13-observability/opentelemetry.md) |
 | 9 | Alerting (PrometheusRule & Alertmanager) | [alerting.md](13-observability/alerting.md) |
 | 10 | Telemetry Pipelines & Continuous Profiling (Vector, Alloy, VictoriaMetrics) | [telemetry-pipelines-profiling.md](13-observability/telemetry-pipelines-profiling.md) |
+| 11 | Observability-as-Code (`Perses` & `Sloth`) | [observability-as-code-perses-sloth.md](13-observability/observability-as-code-perses-sloth.md) |
 
 ## 13. Troubleshooting (14-troubleshooting)
 
@@ -369,6 +380,7 @@
 | 16 | CKAD Mock Exam | [ckad-mock-exam.md](16-interview-prep/ckad-mock-exam.md) |
 | 17 | CKS Mock Exam | [cks-mock-exam.md](16-interview-prep/cks-mock-exam.md) |
 | 18 | KCNA & KCSA Prep Guide & MCQs | [kcna-kcsa-prep.md](16-interview-prep/kcna-kcsa-prep.md) |
+| 19 | Modern Kubernetes v1.35–v1.38 Exam & Interview Q&A | [modern-k8s-v1.35-v1.38-qa.md](16-interview-prep/modern-k8s-v1.35-v1.38-qa.md) |
 
 ## 14b. Advanced Patterns (15-advanced-patterns)
 
@@ -393,6 +405,7 @@
 | 17 | Multi-Tenancy & Virtual Clusters (vCluster, HNC, Capsule) | [multi-tenancy-vcluster.md](15-advanced-patterns/multi-tenancy-vcluster.md) |
 | 18 | Stateful Operators & Databases (CloudNativePG, Strimzi) | [stateful-operators-databases.md](15-advanced-patterns/stateful-operators-databases.md) |
 | 19 | Dapr (Distributed Application Runtime) | [dapr.md](15-advanced-patterns/dapr.md) |
+| 20 | Distributed AI/ML Orchestration (`JobSet`, `LeaderWorkerSet`, `KAITO`, `Dragonfly`) | [ai-distributed-orchestration.md](15-advanced-patterns/ai-distributed-orchestration.md) |
 
 ## 14c. Company Case Studies (17-company-cases)
 
@@ -410,7 +423,7 @@
 | DoD | [dod.md](17-company-cases/dod.md) | Reddit | [reddit.md](17-company-cases/reddit.md) | Zalando | [zalando.md](17-company-cases/zalando.md) |
 | Elastic | [elastic.md](17-company-cases/elastic.md) | GitHub | [github.md](17-company-cases/github.md) | | |
 
-## 15. Reference (top-level)
+## 18. Reference (top-level)
 
 | Topic | File |
 |-------|------|
@@ -419,11 +432,12 @@
 | Companies Using Kubernetes | [companies-using-kubernetes.md](companies-using-kubernetes.md) |
 | Certifications (CKA, CKAD, CKS) | [kubernetes-certifications.md](kubernetes-certifications.md) |
 
-## 15. Cheat Sheets (cheat-sheets)
+## 19. Cheat Sheets (cheat-sheets)
 
 | Tool | File |
 |------|------|
 | kubectl | [kubectl.md](cheat-sheets/kubectl.md) |
+| kuberc (v1.38 GA) | [kuberc.md](cheat-sheets/kuberc.md) |
 | Helm | [helm.md](cheat-sheets/helm.md) |
 | YAML | [yaml.md](cheat-sheets/yaml.md) |
 | CKA/CKAD/CKS exam | [cert-cheatsheet.md](cheat-sheets/cert-cheatsheet.md) |
@@ -444,6 +458,7 @@
 | Monitoring | [examples/monitoring/](examples/monitoring) |
 | Security | [examples/security/](examples/security) |
 | Storage | [examples/storage/](examples/storage) |
+| Local `kind` Lab (v1.37/v1.38 + `kuberc`) | [examples/kind-lab/](examples/kind-lab) |
 
 ### Tutorials (examples/tutorials/)
 

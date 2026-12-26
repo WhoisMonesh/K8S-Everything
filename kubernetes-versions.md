@@ -1,48 +1,50 @@
 # Kubernetes Versions & Release Lifecycle
 
-> **Category:** Reference / Version Management
+> **Category:** Reference / Version Management (Current through **v1.38**, Dec 2026)
 
 ## What It Is
 
-Kubernetes follows a strict release cycle with **three-way version skew policy**, quarterly major releases, and well-defined support windows. This reference covers version compatibility, upgrade paths, and support matrices.
+Kubernetes follows a strict release cycle with a well-defined **component version skew policy**, three minor releases per year, and predictable support windows. This reference covers version history, v1.35–v1.38 highlights and breaking changes, compatibility matrices, upgrade paths, and API deprecation rules.
 
 ## Release Cycle
 
 ```mermaid
 graph LR
-    subgraph Active["Active release window (n-3 minors overlap)"]
-        A["v1.33<br/>Apr 2025"] --> B["v1.34<br/>Aug 2025"] --> C["v1.35<br/>Dec 2025"] --> D["v1.36<br/>Apr 2026"]
+    subgraph Active["Active release window (3-4 minors overlap)"]
+        A["v1.35<br/>Dec 2025"] --> B["v1.36<br/>Apr 2026"] --> C["v1.37<br/>Aug 2026"] --> D["v1.38<br/>Dec 2026"]
     end
-    O["v1.0<br/>Jul 2015"] -->|quarterly minor releases| A
+    O["v1.0<br/>Jul 2015"] -->|"~14-week minor releases"| A
     style A fill:#e8f0fe
     style B fill:#e8f0fe
     style C fill:#e8f0fe
-    style D fill:#e8f0fe
+    style D fill:#c8e6c9
 ```
 
-A new minor release lands roughly every 14 weeks; only the **n-3 most recent** minors receive patches, so each release is supported for ~14 months of overlap.
+A new minor release lands roughly every 14–16 weeks (**three minor releases per year**). Each minor receives roughly **14 months of total support** (12 months of active patch support plus 2 months of maintenance mode) before reaching End of Life (EOL).
 
 ### Release Cadence
+
 | Milestone | Frequency | Description |
 |-----------|-----------|-------------|
-| Minor Release (x.y.0) | Every ~3 months (14 weeks) | New features, API changes |
-| Patch Release (x.y.z) | Weekly (as needed) | Bug fixes, security patches |
-| Feature Freeze | 6 weeks before release | No new features after this |
-| Code Freeze | 3 weeks before release | Only critical fixes allowed |
-| Release | ~14 weeks from cycle start | GA version published |
+| Minor Release (`x.y.0`) | Every ~14–16 weeks (3/year) | New features, API graduations, deprecations |
+| Patch Release (`x.y.z`) | Monthly / as needed | Bug fixes, security patches |
+| Enhancements Freeze | ~8 weeks before release | KEPs must be opted in and approved |
+| Code Freeze | ~3–4 weeks before release | Only critical bug fixes allowed |
+| Release | Cycle end (Apr / Aug / Dec) | GA version published |
+| Maintenance Mode | Months 12–14 | Critical fixes & CVEs only |
 | EOL (End of Life) | ~14 months after release | No more patches |
 
-## Version History (v1.0 → current)
+## Version History (v1.0 → v1.38)
 
-> The initial production release, **v1.0**, shipped **21 July 2015**. Since then Kubernetes has cut a **minor release every ~14 weeks (three per year)**. Only the **n-3 most recent** minors are patched (the *support window*), so a given release is live + maintained for roughly 14 months before it stops receiving fixes. Dates below follow the project's official release history.
+> The initial production release, **v1.0**, shipped **21 July 2015**. Dates below follow the project's official release history.
 
-### Major milestones
+### Major Milestones
 
-| Version | Released | Release Theme / Notable |
-|---------|----------|--------------------------|
+| Version | Released | Release Theme / Notable Highlights |
+|---------|----------|------------------------------------|
 | v1.0 | Jul 2015 | Initial production **GA** release — Pods, Services, ReplicationController, Deployments, `kubectl` |
 | v1.1 | Nov 2015 | `PetSet` (→ StatefulSet), Namespaces GA, network isolation |
-| v1.2 | Mar 2016 | Scalability — cluster size raised to **5000 nodes** |
+| v1.2 | Mar 2016 | Scalability — cluster size raised to **5,000 nodes** |
 | v1.3 | Jul 2016 | **Container Runtime Interface (CRI)**; rkt integration |
 | v1.4 | Sep 2016 | `kubectl apply` (strategic merge); `Deployment` rollout GA; Helm 1.0 |
 | v1.5 | Jan 2017 | **kubeadm** beta; Secrets encryption (alpha); RuntimeClassName (alpha) |
@@ -56,194 +58,255 @@ A new minor release lands roughly every 14 weeks; only the **n-3 most recent** m
 | v1.13 | Jan 2019 | **Local PersistentVolumes** GA; `kubectl` kustomize built-in |
 | v1.14 | Mar 2019 | Windows Server containers **GA** as worker nodes; scheduler extensibility |
 | v1.15 | Jul 2019 | **CustomResourceDefinitions** GA; `kubectl` plugin manager (`krew`) |
-| v1.16 | Sep 2019 | **Server-side apply** (alpha); CRDs `apiextensions.k8s.io/v1` GA; `kubectl` apply dry-run |
+| v1.16 | Sep 2019 | **Server-side apply** (alpha); CRDs `apiextensions.k8s.io/v1` GA |
 | v1.17 | Dec 2019 | Default container image (`k8s.gcr.io` namespace); CSI Windows |
-| v1.18 | Mar 2020 | Server-side apply **beta**; `kubectl` debug (ephemeral containers) beta |
-| v1.19 | Aug 2020 | **Ingress** GA (`networking.k8s.io/v1`); Windows CSI; `kubectl` 1.0 maturity |
-| v1.20 | Dec 2020 | Node **cgroup v2** support; `kubectl` logs for crash-loop; dockershim warning |
-| v1.21 | Apr 2021 | `kubectl` 1.21; Windows CSI GA; PodSecurityPolicy deprecation announced |
-| v1.22 | Aug 2021 | **Dockershim deprecated** (Docker to be removed as a runtime); `node.kubernetes.io` not-ready taint |
-| v1.23 | Dec 2021 | `kubectl` 1.23; minimum `kubectl` skew window widened to +/- 2 minors |
-| v1.24 | May 2022 | **Dockershim removed** — containerd/CRI-O only (Docker-cre based `cri-dockerd` workaround) |
-| v1.25 | Aug 2022 | **PodSecurityPolicy removed**; **Pod Security Admission** GA; `kubectl` 1.25 |
-| v1.26 | Dec 2022 | **n-3 support window** formalized; stable metrics (`metrics.k8s.io`); `kubectl` 1.26 |
-| v1.27 | Apr 2023 | containerd default for EKS, GKE; Windows cgroup v2 GA |
-| v1.28 | Aug 2023 | Server-side `apply`/`kubectl` improvements; `CronJob` suspend; min Go 1.20 |
-| v1.29 | Feb 2024 | Live config reload for kube-scheduler/controller-manager; Windows CNI GA |
-| v1.30 | Jun 2024 | **Native node swap** support (alpha GA-bound); `registry.k8s.io` default; `kubectl` 1.30 |
-| v1.31 | Sep 2024 | **CEL** for ValidatingAdmissionPolicy GA; min Go 1.22; `kubectl` 1.31 |
-| v1.32 | Dec 2024 | `PodLifecycleSleepAction`; min Go 1.22; in-place Pod resources resize (alpha) |
-| v1.33 | Apr 2025 | **Octarine** — **Native Sidecar Containers** GA; **User Namespaces** enabled by default; In-place Pod Vertical Scaling beta |
-| v1.34 | Aug 2025 | **Of Wind & Will** — **Dynamic Resource Allocation (DRA)** `resource.k8s.io/v1` GA; downward in-place Pod resize; `PreferSameZone`/`PreferSameNode` |
-| v1.35 | Dec 2025 | **Timbernetes** — **In-Place Pod Resource Resizing** GA; Workload API / gang scheduling (alpha); cgroup v1 & IPVS deprecation |
-| v1.36 | Apr 2026 | **Haru** — **User Namespaces** (`hostUsers: false`) GA; **MutatingAdmissionPolicy** (CEL) GA; **Volume Group Snapshots** GA; OCI Volume Sources stable; `gitRepo` volume removed |
+| v1.18 | Mar 2020 | Server-side apply **beta**; `kubectl debug` (ephemeral containers) beta |
+| v1.19 | Aug 2020 | **Ingress** GA (`networking.k8s.io/v1`); Windows CSI |
+| v1.20 | Dec 2020 | Node **cgroup v2** support; dockershim deprecation announced |
+| v1.21 | Apr 2021 | `CronJob` beta; PodSecurityPolicy deprecation announced |
+| v1.22 | Aug 2021 | **Server-side apply** GA; `extensions/v1beta1` & `networking.k8s.io/v1beta1` Ingress removed |
+| v1.23 | Dec 2021 | Dual-stack IPv4/IPv6 GA; HPA v2beta2 |
+| v1.24 | May 2022 | **Dockershim removed** — containerd/CRI-O only (`cri-dockerd` external shim) |
+| v1.25 | Aug 2022 | **PodSecurityPolicy removed**; **Pod Security Admission** GA; `batch/v1beta1` CronJob removed |
+| v1.26 | Dec 2022 | `autoscaling/v2` GA; `registry.k8s.io` transition begins |
+| v1.27 | Apr 2023 | `registry.k8s.io` default; SeccompDefault GA; Windows cgroup v2 GA |
+| v1.28 | Aug 2023 | Supported kubelet skew widened to **n-3**; native sidecars (alpha); Non-graceful node shutdown GA |
+| v1.29 | Dec 2023 | Native sidecars (beta); `ReadWriteOncePod` PVC mode GA |
+| v1.30 | Apr 2024 | **ValidatingAdmissionPolicy** (CEL) GA; Structured AuthN/AuthZ beta; `registry.k8s.io` default |
+| v1.31 | Aug 2024 | `nftables` kube-proxy (beta); OCI Image Volumes (alpha); `kubectl` `kuberc` alpha beginnings |
+| v1.32 | Dec 2024 | `PodLifecycleSleepAction` GA; **MutatingAdmissionPolicy** (alpha); DRA structured params beta |
+| v1.33 | Apr 2025 | **Octarine** — **Native Sidecar Containers** GA; `kube-proxy` **`nftables`** mode GA; In-place Pod Resize beta |
+| v1.34 | Aug 2025 | **Of Wind & Will** — **Dynamic Resource Allocation (DRA)** `resource.k8s.io/v1` GA; **`VolumeAttributesClass`** GA; downward in-place Pod resize |
+| v1.35 | Dec 2025 | **Timbernetes** — **In-Place Pod Resource Resizing** GA; native gang scheduling (alpha); **cgroup v1 removed**; `kube-proxy` **IPVS deprecated** |
+| v1.36 | Apr 2026 | **Haru** — **User Namespaces** (`hostUsers: false`) GA; **MutatingAdmissionPolicy** (CEL) GA; **OCI Image Volumes** GA; `service.spec.externalIPs` deprecated; `gitRepo` volume removed |
+| v1.37 | Aug 2026 | **Garhwal** (67 enhancements: 16 GA, 23 Beta, 27 Alpha, 1 removal) — **`metrics.k8s.io/v1`** GA; **Pod Certificates & ClusterTrustBundle** (`certificates.k8s.io/v1`) GA; **`StorageVersionMigration`** (`storagemigration.k8s.io/v1`) GA; **HPA Scale to Zero** (Beta, default enabled); `Workload` & `PodGroup` (`scheduling.k8s.io/v1beta1`) Beta; `CompositePodGroup` (Alpha); Pod-level Checkpoint/Restore (Alpha); `KubeletInUserNamespace` Beta |
+| v1.38 | Dec 2026 | **The Lotus of the Heart** (69 enhancements: 12 GA, 28 Beta, 29 Alpha) — **Pod-Level Resources (`spec.resources`) & In-Place Resize** GA; **`kuberc`** (`kubectl.config.k8s.io/v1`) GA; **WebSockets for `kubectl` streaming** GA; **DRA** partitionable devices, consumable capacity & binding conditions GA; Workload-Aware Scheduling core (Beta); `AtomicWriteVolumeUserFields` (Beta); Dynamic Pods, `EvictionRequest` API, `SecurityProfileOCI`, per-pod PID limits & per-container `ulimits` (Alpha); ~30 old GA feature gates purged |
 
-> ℹ️ Dates are approximate release-month; see the official [release history](https://github.com/kubernetes/sig-release/tree/master/releases) for exact days.
+> ℹ️ See the official [Kubernetes release history](https://github.com/kubernetes/sig-release/tree/master/releases) and [release notes](https://kubernetes.io/docs/setup/release/notes/) for exact patch dates and KEP details.
 
-### Support & EOL policy (at a glance)
+---
 
-- A minor is **actively patched** while it is within the **n-3 window**; once it falls out, it is EOL.
-- **kubelet skew**: nodes may be **1 minor** older (or newer) than the API server.
-- **kubectl skew**: `kubectl` is compatible with the API server **±2 minors**.
-- **managed services** (EKS/GKE/AKS) **delay** the upstream minor by a few weeks, but inherit the same n-3 patch policy on the underlying distro.
+## Recent Releases Deep Dive (v1.36 → v1.38)
 
-## Version Skew Policy
+### Kubernetes v1.38 — *"The Lotus of the Heart"* (December 16, 2026)
 
-Kubernetes supports **three minor versions** at a time for both upgrades and downgrades. The rule is: **newer kubelet can talk to older control plane, and vice versa**, but within the supported range.
+- **69 enhancements**: 12 Stable (GA), 28 Beta, 29 Alpha.
+- **Stable (GA)**:
+  - **Pod-Level Resources (`spec.resources`) & In-Place Resize**: Define a shared CPU, memory, and hugepages budget for an entire Pod (shared by app + sidecars) and resize in place without restarting on Linux nodes supporting `UpdatePodSandboxResources`. See [In-Place Pod Resource Resizing](07-scheduling-autoscaling/in-place-pod-resize.md).
+  - **`kuberc` (`kubectl.config.k8s.io/v1`)**: Dedicated user preferences file (`~/.kube/kuberc`) for `defaults`, `aliases`, and `credentialPluginPolicy` separate from `kubeconfig`. See [kuberc Cheat Sheet](cheat-sheets/kuberc.md).
+  - **WebSockets for `kubectl` Streaming**: Standardized WebSockets are now the stable default for `exec`, `attach`, `cp`, and `port-forward` (with automatic SPDY fallback).
+  - **DRA Graduations**: Partitionable devices (e.g., GPU slicing), consumable capacity, and device binding conditions reach GA. See [Dynamic Resource Allocation](07-scheduling-autoscaling/dynamic-resource-allocation.md).
+  - **Stricter IP and CIDR Validation**: Tightened control-plane validation to prevent ambiguous or malformed IP/CIDR configurations.
+- **Notable Beta**:
+  - **Workload-Aware Scheduling core** improvements (topology-aware placement and coordinated scheduling).
+  - **`AtomicWriteVolumeUserFields`**: File owner (UID) configuration fields for ConfigMap, Secret, DownwardAPI, and projected volumes enabled by default.
+  - **`kube-proxy` `nftables` localhost NodePorts userspace proxy** (KEP-6032) closes a major parity gap with `iptables`.
+  - **Control-plane scalability**: Streaming informer lists and etcd/API server memory optimizations.
+- **Notable Alpha**:
+  - **Dynamic Pods**, **`EvictionRequest` API**, **per-pod PID limits**, **per-container `ulimits`**, **`SecurityProfileOCI`** (seccomp/security profiles fetched from digest-pinned OCI registries), **API server authentication to admission webhooks**, **Network-Isolated Pods**, and **`DRAPreemption`**.
+- **Removals & Breaking Changes**:
+  - `KUBECTL_REMOTE_COMMAND_WEBSOCKETS` and `KUBECTL_PORT_FORWARD_WEBSOCKETS` opt-out environment variables removed.
+  - `kuberc` `v1alpha1` / `v1beta1` deprecated; legacy alias field `name` dropped in favor of `command` under `kubectl.config.k8s.io/v1`.
+  - **~30 long-GA feature gates removed** from kubelet/kubeadm/control-plane binaries — leaving them in `--feature-gates` causes an `unrecognized feature gate` startup crash.
+  - *Deferred:* Removal of kubelet `cgroupDriver` fallback was deferred to **v1.39**, though confirming your CRI reports `RuntimeConfig` is strongly recommended now.
 
-| Component A | Component B | Supported? |
-|-------------|-------------|------------|
-| kube-apiserver v1.31 | kubelet v1.30 | ✅ Yes (within 1 minor version) |
-| kube-apiserver v1.31 | kubelet v1.28 | ❌ No (more than 1 version gap) |
-| kube-controller-manager v1.31 | kube-apiserver v1.30 | ✅ Yes |
-| kubectl v1.32 | kube-apiserver v1.30 | ✅ Yes (kubectl supports +/- 2 versions) |
-| kubelet v1.29 | kube-apiserver v1.31 | ✅ Yes |
+### Kubernetes v1.37 — *"Garhwal"* (August 26, 2026)
+
+- **67 enhancements**: 16 Stable (GA), 23 Beta, 27 Alpha, 1 deprecation/removal.
+- **Stable (GA)**:
+  - **`metrics.k8s.io/v1`**: Core resource metrics API powering `kubectl top` and HPA graduates from `v1beta1` after ~9 years.
+  - **Pod Certificates & `ClusterTrustBundle`** (`certificates.k8s.io/v1`): Short-lived X.509 workload identity certificates mounted via `podCertificate` projected volumes without manual CSR approval. See [Pod Certificates](06-security/pod-certificates.md).
+  - **`StorageVersionMigration`** (`storagemigration.k8s.io/v1`): Built-in control-plane migration for CRD schema versions and KMS encryption-at-rest key rotation. See [StorageVersionMigration](08-cluster-operations/storage-version-migration.md).
+  - **DRA Device Status**: Stable `ResourceClaim` device status handling (e.g., secondary network interface metadata) and standardized attributes.
+- **Notable Beta**:
+  - **HPA Scale to Zero (`HPAScaleToZero`)**: Enabled by default; allows `minReplicas: 0` with Object/External metrics and adds the `ScaledToZero` status condition. See [HPA](03-workloads/hpa.md).
+  - **`Workload` & `PodGroup` (`scheduling.k8s.io/v1beta1`)**: Native gang scheduling, workload-aware preemption, and PodGroup queueing (`GenericWorkload`). See [Workload-Aware Scheduling](07-scheduling-autoscaling/workload-aware-scheduling.md).
+  - **`KubeletInUserNamespace`** (rootless kubelet) moves to Beta.
+  - **`etcd` RangeStream** optimization reduces memory spikes during large list reads.
+- **Notable Alpha**:
+  - **`CompositePodGroup`** (KEP-6012) for hierarchical multi-level gang scheduling topologies (e.g., JobSet, LeaderWorkerSet).
+  - **Pod-Level Checkpoint/Restore** for snapshotting memory/process state.
+- **Deprecations & Security Hardening**:
+  - Static pods can no longer improperly reference Secrets or ConfigMaps.
+  - Legacy `scheduling.k8s.io/v1alpha2` manifests must be removed before moving to `v1beta1`.
+
+### Kubernetes v1.36 — *"Haru"* (April 2026)
+
+- **Stable (GA)**: **OCI Image Volumes** (`volumes[].image`), **MutatingAdmissionPolicy** (CEL), **User Namespaces in Pods** (`hostUsers: false`), **DRA** node allocatable resources & hardware taints.
+- **Deprecations & Removals**: **`service.spec.externalIPs` deprecated** (security/MITM risk); legacy **`gitRepo` volume driver removed**. *(Ecosystem note: `ingress-nginx` stewardship transition/retirement also took effect in 2026 — migrate to [Gateway API](04-networking/gateway-api.md) or actively maintained controllers.)*
+
+### Kubernetes v1.35 — *"Timbernetes"* (December 2025)
+
+- **Stable (GA)**: **In-Place Pod Resource Resizing** (`InPlacePodVerticalScaling`), native Pod Certificates scaffolding.
+- **Deprecations & Removals**: **cgroup v1 support completely removed** (nodes must run cgroup v2 or kubelet fails to start); **`kube-proxy` `ipvs` mode formally deprecated** in favor of `nftables` or eBPF.
+
+---
+
+## Official Version Skew Policy
+
+Kubernetes strictly enforces **which component versions may coexist** during upgrades and steady-state operation. Always upgrade the control plane (`kube-apiserver`) **first**, never nodes before the API server.
 
 ### Component Compatibility Matrix
 
-| Component | Max Skew from Control Plane | Notes |
-|-----------|-----------------------------|-------|
-| kube-apiserver | N/A (source of truth) | Always the highest version in upgrade |
-| kube-controller-manager | +/- 1 minor version | Must be >= apiserver during upgrade |
-| kube-scheduler | +/- 1 minor version | Must be >= apiserver during upgrade |
-| kubelet | +/- 1 minor version | Can be 1 below apiserver |
-| kubectl | +/- 2 minor versions | Most lenient skew |
-| cloud-controller-manager | +/- 1 minor version | Match cloud provider |
+| Component | Allowed Skew Relative to `kube-apiserver` | Example when `kube-apiserver` is `v1.38` |
+|-----------|-------------------------------------------|------------------------------------------|
+| `kube-apiserver` (HA) | Within **1 minor version** of oldest/newest instance | `v1.38` and `v1.37` |
+| `kube-controller-manager` | Must **not be newer**; up to **1 minor older** | `v1.38` or `v1.37` |
+| `kube-scheduler` | Must **not be newer**; up to **1 minor older** | `v1.38` or `v1.37` |
+| `cloud-controller-manager` | Must **not be newer**; up to **1 minor older** | `v1.38` or `v1.37` |
+| `kubelet` | Must **not be newer**; up to **3 minors older** | `v1.38`, `v1.37`, `v1.36`, or `v1.35` |
+| `kube-proxy` | Must **not be newer**; up to **3 minors older** (and within ±3 of `kubelet`) | `v1.38`, `v1.37`, `v1.36`, or `v1.35` |
+| `kubectl` | **±1 minor version** (client may be 1 newer or 1 older) | `v1.39`, `v1.38`, or `v1.37` |
+
+| Component A | Component B | Supported? |
+|-------------|-------------|------------|
+| `kube-apiserver` v1.38 | `kubelet` v1.35 | ✅ Yes (within 3 minors older) |
+| `kube-apiserver` v1.38 | `kubelet` v1.34 | ❌ No (4 minors older) |
+| `kube-apiserver` v1.37 | `kubelet` v1.38 | ❌ No (kubelet newer than apiserver) |
+| `kube-controller-manager` v1.37 | `kube-apiserver` v1.38 | ✅ Yes (1 minor older) |
+| `kube-controller-manager` v1.38 | `kube-apiserver` v1.37 | ❌ No (controller-manager newer than apiserver) |
+| `kubectl` v1.38 | `kube-apiserver` v1.37 | ✅ Yes (±1 minor version) |
+
+> ⚠️ In HA clusters with mixed `kube-apiserver` versions during a rolling upgrade (e.g., `v1.38` + `v1.37`), `kubelet`, `kube-proxy`, and controllers must still respect the **oldest** active API server (so `v1.38` kubelet is not supported until every API server is at `v1.38`).
 
 ## Official Support Windows
 
-| Release | Release Date | End of Life | Status |
-|---------|--------------|-------------|--------|
-| v1.36 | Apr 2026 | Jun 2027 | Active |
-| v1.35 | Dec 2025 | Feb 2027 | Active |
-| v1.34 | Aug 2025 | Oct 2026 | Active |
-| v1.33 | Apr 2025 | Jun 2026 | Maintenance / EOL |
-| v1.32 | Dec 2024 | Feb 2026 | EOL |
-| v1.31 | Sep 2024 | Nov 2025 | EOL |
-| v1.30 | Jun 2024 | Aug 2025 | EOL |
-| v1.29 | Feb 2024 | Apr 2025 | EOL |
-| v1.28 | Dec 2023 | Feb 2025 | EOL |
+| Release | Codename | Release Date | Maintenance Mode | End of Life (EOL) | Status (as of Dec 2026) |
+|---------|----------|--------------|------------------|-------------------|-------------------------|
+| **v1.38** | The Lotus of the Heart | Dec 2026 | Dec 2027 | **Feb 2028** | Active |
+| **v1.37** | Garhwal | Aug 2026 | Aug 2027 | **Oct 2027** | Active |
+| **v1.36** | Haru | Apr 2026 | Apr 2027 | **Jun 2027** | Active |
+| **v1.35** | Timbernetes | Dec 2025 | Dec 2026 | **Feb 2027** | Maintenance |
+| v1.34 | Of Wind & Will | Aug 2025 | Aug 2026 | Oct 2026 | EOL |
+| v1.33 | Octarine | Apr 2025 | Apr 2026 | Jun 2026 | EOL |
+| v1.32 | Penelope | Dec 2024 | Dec 2025 | Feb 2026 | EOL |
+| v1.31 | Elli | Aug 2024 | Aug 2025 | Oct 2025 | EOL |
 
 ## Upgrade Paths
 
-### In-Place Upgrades (kubeadm)
+### In-Place Upgrades (`kubeadm`: v1.37 → v1.38)
 
 ```bash
-# Apply version upgrade
-sudo kubeadm upgrade apply v1.31.0
+# 1. Control plane node: upgrade kubeadm, plan, and apply
+sudo apt-get update && sudo apt-get install -y kubeadm='1.38.0-*'
+sudo kubeadm upgrade plan
+sudo kubeadm upgrade apply v1.38.0
 
-# Upgrade worker nodes
-sudo kubeadm upgrade node v1.31.0
+# 2. Drain and upgrade kubelet/kubectl on control plane, then uncordon
+kubectl drain <control-plane-node> --ignore-daemonsets
+sudo apt-get install -y kubelet='1.38.0-*' kubectl='1.38.0-*'
+sudo systemctl daemon-reload && sudo systemctl restart kubelet
+kubectl uncordon <control-plane-node>
 
-# Upgrade kubelet
-sudo apt-get update && sudo apt-get install -y kubelet=1.31.0-00
-sudo systemctl daemon-reload
-sudo systemctl restart kubelet
+# 3. Worker nodes (one minor at a time; never skip minors)
+sudo apt-get update && sudo apt-get install -y kubeadm='1.38.0-*'
+sudo kubeadm upgrade node
+kubectl drain <worker-node> --ignore-daemonsets --delete-emptydir-data
+sudo apt-get install -y kubelet='1.38.0-*' kubectl='1.38.0-*'
+sudo systemctl daemon-reload && sudo systemctl restart kubelet
+kubectl uncordon <worker-node>
 ```
 
-### Version Upgrade Matrix (kubeadm)
+### Multi-Minor Upgrade Path Example
 
-| From Version | To Version | Downtime | Notes |
-|--------------|------------|----------|-------|
-| v1.30 → v1.31 | One step | 0-5 min | Standard upgrade path |
-| v1.29 → v1.31 | Two steps | 5-10 min | Must go through v1.30 |
-| v1.28 → v1.31 | Three steps | 10-15 min | Must go through v1.29 → v1.30 |
-| v1.27 → v1.31 | Four steps | 15-20 min | Multiple intermediate upgrades |
+| From Version | To Version | Steps Required | Notes |
+|--------------|------------|----------------|-------|
+| v1.37 → v1.38 | One step | Single minor upgrade | Audit removed GA feature gates & `kuberc` `v1` |
+| v1.36 → v1.38 | Two steps | `v1.36 → v1.37 → v1.38` | Remove `v1alpha2` Workload/PodGroup manifests before `v1.37` |
+| v1.35 → v1.38 | Three steps | `v1.35 → v1.36 → v1.37 → v1.38` | Replace `gitRepo` volumes & `service.spec.externalIPs` |
+| v1.34 → v1.38 | Four steps | `v1.34 → v1.35 → v1.36 → v1.37 → v1.38` | Verify **cgroup v2** before `v1.35`! |
 
-## Managed Service Version Differences
+## Managed Service Version Lag
 
-| Platform | Latest Version | Delay from upstream | SLA |
-|----------|---------------|---------------------|-----|
-| EKS | v1.31 | ~6-8 weeks | 99.95% |
-| GKE | v1.31 (regular) | ~4-6 weeks | 99.95% |
-| GKE Autopilot | v1.30 | ~8-10 weeks | 99.95% |
-| AKS | v1.31 | ~4-8 weeks | 99.95% |
-| k3s | v1.31 | ~1-2 weeks | No SLA |
+| Platform | Typical Delay from Upstream | SLA | Notes |
+|----------|-----------------------------|-----|-------|
+| **EKS** | ~6–8 weeks | 99.95% | Standard (14 mo) + Extended Support (paid, up to +12 mo) |
+| **GKE (Regular)** | ~4–6 weeks | 99.95% | Rapid channel tracks upstream closely; Stable lags further |
+| **GKE Autopilot** | ~8–10 weeks | 99.95% | Managed node pools & kernel upgrades included |
+| **AKS** | ~4–8 weeks | 99.95% | Long Term Support (LTS) available on selected minors |
+| **k3s** | ~1–2 weeks | No SLA | Lightweight CNCF-certified distribution |
 
-## API Deprecation Policy
+> Always verify the exact currently offered minor versions in your cloud provider's release calendar, as regional rollouts vary.
+
+## API Deprecation & Graduation Tracking
 
 Kubernetes deprecates APIs over a multi-release cycle:
 
 1. **Announced** — Deprecation notice in release notes
-2. **Deprecated** — Warning events, feature gate available
-3. **Removed** — API endpoint returns 404
+2. **Deprecated** — API warning headers & metrics (`apiserver_requested_deprecated_apis`)
+3. **Removed** — API endpoint returns `404`
 
-### Common API Migrations
+### Key API Migrations & Graduations
 
-| Old API | New API | Deprecated In | Removed In |
-|---------|---------|---------------|------------|
-| `extensions/v1beta1` Ingress | `networking.k8s.io/v1` | v1.19 | v1.22 ✅ |
-| `apps/v1beta1` Deployment | `apps/v1` | v1.9 | v1.16 ✅ |
-| `batch/v1beta1` CronJob | `batch/v1` | v1.21 | v1.25 ✅ |
-| `policy/v1beta1` PodDisruptionBudget | `policy/v1` | v1.21 | v1.25 ✅ |
-| `apiextensions.k8s.io/v1beta1` CRD | `apiextensions.k8s.io/v1` | v1.16 | v1.22 ✅ |
-| `networking.k8s.io/v1beta1` Ingress | `networking.k8s.io/v1` | v1.19 | v1.22 ✅ |
+| Old / Pre-GA API | Current API | Status / Milestone |
+|------------------|-------------|--------------------|
+| `extensions/v1beta1` Ingress | `networking.k8s.io/v1` | Removed in v1.22 ✅ |
+| `apps/v1beta1` Deployment | `apps/v1` | Removed in v1.16 ✅ |
+| `batch/v1beta1` CronJob | `batch/v1` | Removed in v1.25 ✅ |
+| `policy/v1beta1` PodSecurityPolicy | Pod Security Admission (PSA) | Removed in v1.25 ✅ |
+| `apiextensions.k8s.io/v1beta1` CRD | `apiextensions.k8s.io/v1` | Removed in v1.22 ✅ |
+| `metrics.k8s.io/v1beta1` Pod/NodeMetrics | `metrics.k8s.io/v1` | **GA in v1.37** ✅ |
+| `storagemigration.k8s.io/v1alpha1` | `storagemigration.k8s.io/v1` | **GA in v1.37** ✅ |
+| `certificates.k8s.io/v1beta1` PodCert / TrustBundle | `certificates.k8s.io/v1` | **GA in v1.37** ✅ |
+| `scheduling.k8s.io/v1alpha2` Workload/PodGroup | `scheduling.k8s.io/v1beta1` | **Beta in v1.37** (purge `v1alpha2`) |
+| `kubectl.config.k8s.io/v1alpha1` / `v1beta1` | `kubectl.config.k8s.io/v1` (`kuberc`) | **GA in v1.38** (legacy deprecated) |
+| `service.spec.externalIPs` | LoadBalancer / Gateway API | **Deprecated in v1.36** |
+| `gitRepo` volume source | Init container / OCI Image Volume | **Removed in v1.36** |
 
-### Checking API Versions
+### Checking API Versions & Deprecations
 
 ```bash
-# Check which APIs are available in your cluster
+# List available API versions and resources
 kubectl api-versions
-
-# Check a specific API resource
 kubectl api-resources
 
-# Validate if your YAML uses deprecated APIs
-kubectl apply --dry-run=client -f manifest.yaml
+# Check API server metrics for deprecated API calls
+kubectl get --raw /metrics | grep apiserver_requested_deprecated_apis
 
-# Use pluto to detect deprecated APIs
-pluto detect-ingress -p yaml/
+# Scan manifests/charts before upgrading with pluto or kubent
+pluto detect-files -d ./manifests/ --target-versions k8s=v1.38.0
+kubent --target-version v1.38.0
 ```
 
 ## Container Runtime Compatibility
 
-| Kubernetes Version | containerd | Docker (deprecated) | CRI-O |
-|--------------------|------------|---------------------|-------|
-| v1.36 | containerd 2.0+ | ❌ Removed | 1.32+ |
-| v1.35 | containerd 1.7, 2.0 | ❌ Removed | 1.31+ |
-| v1.34 | containerd 1.7, 2.0 | ❌ Removed | 1.30+ |
-| v1.33 | containerd 1.7, 2.0 | ❌ Removed | 1.29+ |
-| v1.32 | containerd 1.7, 2.0 | ❌ Removed | 1.29+ |
-| v1.31 | containerd 1.6, 1.7 | ❌ Removed | 1.27+ |
-| v1.30 | containerd 1.6, 1.7 | ❌ Removed | 1.27+ |
-| v1.29 | containerd 1.6, 1.7 | ❌ Removed | 1.27+ |
-| v1.28 | containerd 1.6, 1.7 | ❌ Removed | 1.27+ |
-| v1.27 | containerd 1.6, 1.7 | ❌ Removed | 1.26+ |
-| v1.26 | containerd 1.6 | ❌ | 1.25+ |
-| v1.25 | containerd 1.6 | ❌ | 1.25 |
-| v1.24 | containerd 1.6 | ⚠️ Warning | 1.24 |
-| v1.23 | containerd 1.5 | ❌ | 1.23 |
+| Kubernetes Version | containerd | Docker (dockershim) | CRI-O | cgroup Requirement |
+|--------------------|------------|---------------------|-------|--------------------|
+| **v1.38** | containerd 2.0+ (1.7 legacy) | ❌ Removed | 1.33+ | **cgroup v2 only** |
+| **v1.37** | containerd 2.0+ (1.7 legacy) | ❌ Removed | 1.32+ | **cgroup v2 only** |
+| **v1.36** | containerd 2.0+ | ❌ Removed | 1.32+ | **cgroup v2 only** |
+| **v1.35** | containerd 1.7, 2.0 | ❌ Removed | 1.31+ | **cgroup v2 only** (v1 removed) |
+| v1.34 | containerd 1.7, 2.0 | ❌ Removed | 1.30+ | cgroup v2 recommended |
+| v1.33 | containerd 1.7, 2.0 | ❌ Removed | 1.29+ | cgroup v2 recommended |
+| v1.32 | containerd 1.7, 2.0 | ❌ Removed | 1.29+ | cgroup v2 recommended |
+| v1.31 | containerd 1.6, 1.7 | ❌ Removed | 1.27+ | cgroup v1/v2 |
+| v1.24 | containerd 1.6 | ❌ Removed | 1.24 | cgroup v1/v2 |
 
-## kubectl Version Compatibility
+> Both `containerd` and `CRI-O` follow independent release/EOL calendars; verify your OS kernel (e.g., Linux 5.13+ for `kube-proxy` `nftables` mode) and CRI `UpdatePodSandboxResources` support for pod-level in-place resizing.
 
-`kubectl` is compatible with clusters that are **+/- one minor version** from the control plane (officially +/- two minors is supported).
+## `kubectl` Version Compatibility
+
+`kubectl` is officially supported within **±1 minor version** of `kube-apiserver`. Note that the `--short` flag was removed in `kubectl` v1.28+.
 
 ```bash
-# Check client and server version
-kubectl version --short
+# Check client and server versions
+kubectl version
 
-# Example output showing skew tolerance:
-# Client Version: v1.31.0
-# Server Version: v1.30.1  ← ✅ Compatible
-# 
-# Client Version: v1.32.0
-# Server Version: v1.29.1  ← ❌ Too far behind
+# Example compatible output:
+# Client Version: v1.38.0
+# Server Version: v1.37.2  ← ✅ Compatible (±1 minor)
+#
+# Client Version: v1.38.0
+# Server Version: v1.35.4  ← ❌ Outside official skew window
 ```
-
-## Cloud Provider SLA Comparison
-
-| Provider | Kubernetes SLA | Credit at SLA Miss |
-|----------|----------------|-------------------|
-| EKS | 99.95% | 10-100% credit |
-| GKE | 99.95% | 10-100% credit |
-| AKS | 99.95% | 10-100% credit |
-| k3s | No SLA | — |
 
 ---
 
 ## Related Resources
 
-- [Kubernetes Release Cycle](https://github.com/kubernetes/sig-release/tree/master/releases)
-- [Version Skew Policy](https://www.kubernetes.dev/docs/releases/version-skew/)
+- [Kubernetes Release History](https://github.com/kubernetes/sig-release/tree/master/releases)
+- [Version Skew Policy](https://kubernetes.io/releases/version-skew-policy/)
 - [API Deprecation Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/)
-- [Upgrade Checklist](16-interview-prep/exam-checklist.md)
+- [Cluster Upgrade Playbook](08-cluster-operations/cluster-upgrade-playbook.md)
+- [StorageVersionMigration](08-cluster-operations/storage-version-migration.md)
+- [kuberc Cheat Sheet](cheat-sheets/kuberc.md)

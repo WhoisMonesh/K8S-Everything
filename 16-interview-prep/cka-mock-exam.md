@@ -36,19 +36,19 @@ ETCDCTL_API=3 etcdctl snapshot status /var/lib/etcd/snapshot.db --write-out=tabl
 
 ### Task 2: Upgrade Control Plane
 
-**Question:** Upgrade the control plane to version `v1.29.0`.
+**Question:** Upgrade the control plane to version `v1.38.0`.
 
 ```bash
 # Solution
 # On control plane node
 sudo kubeadm upgrade plan
-sudo kubeadm upgrade apply v1.29.0
+sudo kubeadm upgrade apply v1.38.0
 
 # Drain worker node first
 kubectl drain node-1 --ignore-daemonsets --delete-emptydir-data
 
 # Upgrade kubelet
-sudo apt-get update && sudo apt-get install -y kubelet=1.29.0-00 kubectl=1.29.0-00
+sudo apt-get update && sudo apt-get install -y kubelet='1.38.0-*' kubectl='1.38.0-*'
 sudo systemctl daemon-reload
 sudo systemctl restart kubelet
 

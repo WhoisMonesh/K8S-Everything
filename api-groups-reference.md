@@ -129,15 +129,19 @@ The most fundamental group. Also called the "legacy" or "core" group.
 
 | Kind | Endpoint | Verbs | Description |
 |------|----------|-------|-------------|
-| PriorityClass | `/apis/scheduling.k8s.io/v1/priorityclasses` | get, list, watch, create, update, patch, delete | Pod priority |
+| PriorityClass | `/apis/scheduling.k8s.io/v1/priorityclasses` | get, list, watch, create, update, patch, delete | Pod priority & preemption |
+| Workload | `/apis/scheduling.k8s.io/v1beta1/workloads` | get, list, watch, create, update, patch, delete | Workload scheduling policy template (Beta v1.37) |
+| PodGroup | `/apis/scheduling.k8s.io/v1beta1/podgroups` | get, list, watch, create, update, patch, delete | Runtime gang-scheduling group (Beta v1.37) |
+| CompositePodGroup | `/apis/scheduling.k8s.io/v1alpha1/compositepodgroups` | get, list, watch, create, update, patch, delete | Hierarchical gang scheduling tree (Alpha v1.37) |
 
 ### 6b. resource.k8s.io (Dynamic Resource Allocation)
 
 | Kind | Endpoint | Verbs | Description |
 |------|----------|-------|-------------|
-| ResourceClaim | `/apis/resource.k8s.io/v1/resourceclaims` | get, list, watch, create, update, patch, delete | Accelerator/device claim |
+| ResourceClaim | `/apis/resource.k8s.io/v1/resourceclaims` | get, list, watch, create, update, patch, delete | Accelerator/device claim (device status GA v1.37) |
 | ResourceClaimTemplate | `/apis/resource.k8s.io/v1/resourceclaimtemplates` | get, list, watch, create, update, patch, delete | Template for per-pod claims |
-| DeviceClass | `/apis/resource.k8s.io/v1/deviceclasses` | get, list, watch, create, update, patch, delete | Hardware device class |
+| DeviceClass | `/apis/resource.k8s.io/v1/deviceclasses` | get, list, watch, create, update, patch, delete | Hardware device class (partitionable/consumable GA v1.38) |
+| ResourceSlice | `/apis/resource.k8s.io/v1/resourceslices` | get, list, watch, create, update, patch, delete | Node-published device inventory |
 
 ### 6c. admissionregistration.k8s.io
 
@@ -155,12 +159,32 @@ The most fundamental group. Also called the "legacy" or "core" group.
 | PodDisruptionBudget | `/apis/policy/v1/poddisruptionbudgets` | get, list, watch, create, update, patch, delete | Graceful disruption |
 | PodSecurityPolicy | `/apis/policy/v1beta1/podsecuritypolicies` | Removed in v1.25 | Use Pod Security Admission (PSA) instead |
 
-### 8. metrics.k8s.io
+### 8. metrics.k8s.io (GA v1.37)
 
 | Kind | Endpoint | Verbs | Description |
 |------|----------|-------|-------------|
-| PodMetrics | `/apis/metrics.k8s.io/v1/pods` | get, list, watch | CPU/memory per pod |
-| NodeMetrics | `/apis/metrics.k8s.io/v1/nodes` | get, list, watch | CPU/memory per node |
+| PodMetrics | `/apis/metrics.k8s.io/v1/pods` | get, list, watch | CPU/memory per pod (GA v1.37) |
+| NodeMetrics | `/apis/metrics.k8s.io/v1/nodes` | get, list, watch | CPU/memory per node (GA v1.37) |
+
+### 8a. certificates.k8s.io
+
+| Kind | Endpoint | Verbs | Description |
+|------|----------|-------|-------------|
+| CertificateSigningRequest | `/apis/certificates.k8s.io/v1/certificatesigningrequests` | get, list, watch, create, update, patch, delete | Node/client X.509 CSR |
+| PodCertificateRequest | `/apis/certificates.k8s.io/v1/podcertificaterequests` | get, list, watch, create, update, patch, delete | Automated short-lived Pod X.509 cert request (GA v1.37) |
+| ClusterTrustBundle | `/apis/certificates.k8s.io/v1/clustertrustbundles` | get, list, watch, create, update, patch, delete | Cluster-scoped X.509 trust anchor bundle (GA v1.37) |
+
+### 8b. storagemigration.k8s.io (GA v1.37)
+
+| Kind | Endpoint | Verbs | Description |
+|------|----------|-------|-------------|
+| StorageVersionMigration | `/apis/storagemigration.k8s.io/v1/storageversionmigrations` | get, list, watch, create, update, patch, delete | Re-write stored API/CRD objects to latest version or KMS key (GA v1.37) |
+
+### 8c. kubectl.config.k8s.io (Client Configuration, GA v1.38)
+
+| Kind | File | Description |
+|------|------|-------------|
+| Preference | `~/.kube/kuberc` | `kubectl` `defaults`, `aliases`, and `credentialPluginPolicy` (GA v1.38) |
 
 ### 9. keda.sh (KEDA)
 

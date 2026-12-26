@@ -109,7 +109,7 @@ kubectl apply -f pdb.yaml
 kubectl delete pdb <name>
 
 # Force a drain (ignore PDB — dangerous)
-kubectl drain <node> --ignore-daemonsets --delete-local-data --force
+kubectl drain <node> --ignore-daemonsets --delete-emptydir-data --force
 ```
 
 ## Common Issues

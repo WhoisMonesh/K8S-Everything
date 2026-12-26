@@ -1,5 +1,7 @@
 # Services
 
+> **Companion guide:** Looking for the Core Concept Intro? See [services.md](../01-core-concepts/services.md).
+
 > **Category:** Networking
 
 ## What It Is

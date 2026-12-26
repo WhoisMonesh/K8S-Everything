@@ -11,8 +11,10 @@ This category covers Kubernetes' built-in security primitives: **authentication,
 | [rbac.md](rbac.md) | RBAC: roles, bindings, service accounts |
 | [service-accounts.md](service-accounts.md) | ServiceAccounts, tokens, IAM integration |
 | [spiffe-spire.md](spiffe-spire.md) | SPIFFE & SPIRE cryptographic workload identity (SVIDs) |
+| [pod-certificates.md](pod-certificates.md) | Native Pod Certificates & `ClusterTrustBundle` (GA v1.37) |
 | [structured-auth-user-namespaces.md](structured-auth-user-namespaces.md) | Structured AuthN/AuthZ (CEL) & Pod User Namespaces (`hostUsers: false`) |
 | [secrets.md](secrets.md) | Secret management (etcd encryption, external secrets) |
+| [cert-manager-trust-manager-openbao.md](cert-manager-trust-manager-openbao.md) | Modern PKI & secrets: `cert-manager`, `trust-manager` & `OpenBao` |
 | [pod-security-admission.md](pod-security-admission.md) | PSA (replaced PodSecurityPolicy) |
 | [admission-controllers.md](admission-controllers.md) | Admission controllers (PodSecurity, NamespaceLifecycle, etc.) |
 
@@ -52,7 +54,7 @@ graph TD
 ## Key Questions
 
 - **How is access controlled?** RBAC (Roles + Bindings) on authenticated users/service accounts
-- **How are pods constrained?** Pod Security Admission (PSA) / PodSecurityPolicy (legacy)
+- **How are pods constrained?** Pod Security Admission (PSA) — replaced removed PodSecurityPolicy (v1.25)
 - **How are secrets stored?** etcd (encrypted at rest), optionally externalized
 - **How are requests validated?** Admission controllers (mutating + validating)
 - **How are secrets injected into pods?** As env vars or mounted volumes

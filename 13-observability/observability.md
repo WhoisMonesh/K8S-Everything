@@ -65,8 +65,16 @@ A: No. **Metrics Server** is CPU/memory **resource** metrics (live, in-memory, f
 **Q: How do you trace a request across Services in Kubernetes?**
 A: Instrument each service with an **OpenTelemetry SDK** that emits W3C `traceparent` headers; the headers propagate in-band so the collector stitches one trace. In-cluster, you also need the collector to capture ingress/egress (Gateway, Istio, or Envoy metrics) and the same service name in every cluster's OTel pipeline.
 
+## Modern Additions (2026)
+
+- **Core `metrics.k8s.io/v1` (GA v1.37)**: Core resource metrics API powering `kubectl top` and HPA reached stable `v1`.
+- **Dashboards & SLOs-as-Code**: Pair Prometheus/VictoriaMetrics with **[Perses](observability-as-code-perses-sloth.md)** (versioned CRDs) and **[Sloth](observability-as-code-perses-sloth.md)** (multi-window burn-rate alerts).
+- **eBPF Continuous Profiling & Pipelines**: Use **[Telemetry Pipelines & Profiling](telemetry-pipelines-profiling.md)** (Vector, Grafana Alloy, Pyroscope) for low-overhead fleet-wide collection.
+
 ## Related Resources
 - [Monitoring](monitoring-fundamentals.md)
 - [Logging](logging.md)
+- [Observability-as-Code (`Perses` & `Sloth`)](observability-as-code-perses-sloth.md)
+- [Telemetry Pipelines & Profiling](telemetry-pipelines-profiling.md)
 - [Pods](../03-workloads/pods.md)
 - [Disaster Cases](../14-troubleshooting/disaster-cases.md)

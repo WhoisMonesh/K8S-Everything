@@ -1,5 +1,7 @@
 # PersistentVolume (PV) & PersistentVolumeClaim (PVC)
 
+> **Companion guide:** Looking for the Storage Deep Dive? See [persistent-volumes.md](../05-storage/persistent-volumes.md).
+
 > **Category:** Core Concept / Storage
 > **Also known as:** PV, PVC, Storage
 

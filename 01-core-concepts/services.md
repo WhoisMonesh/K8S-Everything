@@ -1,5 +1,7 @@
 # Service
 
+> **Companion guide:** Looking for the Networking Deep Dive? See [services.md](../04-networking/services.md).
+
 > **Category:** Core Concept / Networking
 > **Interview Focus:** Networking, Services
 

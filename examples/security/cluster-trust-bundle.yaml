@@ -1,0 +1,12 @@
+# Native ClusterTrustBundle (Kubernetes v1.37+ GA)
+# Replace the placeholder PEM certificate with your real CA certificate before applying.
+apiVersion: certificates.k8s.io/v1
+kind: ClusterTrustBundle
+metadata:
+  name: example.com:mesh:v1
+spec:
+  signerName: example.com/mesh
+  trustBundle: |
+    -----BEGIN CERTIFICATE-----
+    REPLACE_WITH_BASE64_ENCODED_CA_CERTIFICATE
+    -----END CERTIFICATE-----

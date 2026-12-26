@@ -79,7 +79,10 @@ spec:
 
 ## Related Concepts
 
+- [Distributed AI/ML Orchestration (`JobSet`, `LeaderWorkerSet`, `KAITO`, `Dragonfly`)](ai-distributed-orchestration.md)
 - [Dynamic Resource Allocation (DRA)](../07-scheduling-autoscaling/dynamic-resource-allocation.md)
+- [Workload-Aware Scheduling (`Workload` / `PodGroup`)](../07-scheduling-autoscaling/workload-aware-scheduling.md)
 - [Kueue (Job Queueing)](kueue.md)
 - [Karpenter](../07-scheduling-autoscaling/karpenter.md)
+- [OCI Image Volumes](../05-storage/oci-image-volumes.md)
 - [In-Place Pod Resource Resizing](../07-scheduling-autoscaling/in-place-pod-resize.md)

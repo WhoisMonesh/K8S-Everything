@@ -69,8 +69,17 @@ kubectl exec -n spire-system spire-server-0 -- /opt/spire/bin/spire-server entry
 | Node attestation fails | `kubelet` certificate verification or node token mismatch | Inspect `spire-agent` logs for `k8s_psat` attestation errors |
 | App does not pick up rotated SVID | App reads cert file once on startup instead of watching/SDS | Use Envoy SDS or `spiffe-helper` / Go `go-spiffe` SDK to reload live |
 
+## SPIFFE/SPIRE vs Native Pod Certificates (v1.37 GA)
+
+Starting in **Kubernetes v1.37**, native **[Pod Certificates & `ClusterTrustBundle`](pod-certificates.md)** (`certificates.k8s.io/v1`) let Pods obtain short-lived X.509 certs directly from `kubelet` without a node DaemonSet. Choose **SPIFFE/SPIRE** when you need:
+- Unified identity across **Kubernetes + VMs + bare metal + multi-cloud** clusters
+- Native **cross-trust-domain federation** and Envoy SDS / gRPC integration
+- Rich workload selectors beyond Pod/ServiceAccount identity
+
 ## Related Concepts
 
+- [Native Pod Certificates & `ClusterTrustBundle`](pod-certificates.md)
+- [Modern PKI & OpenBao](cert-manager-trust-manager-openbao.md)
 - [Service Accounts](service-accounts.md)
 - [TLS Certificates](certificates.md)
 - [Service Mesh Overview](../12-service-mesh/service-mesh.md)

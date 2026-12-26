@@ -160,7 +160,7 @@ EOF
 ### Symptoms
 ```
 NAME     STATUS     ROLES    AGE   VERSION
-node1    NotReady   worker   10d   v1.27.0
+node1    NotReady   worker   10d   v1.37.0
 ```
 
 ### Investigation

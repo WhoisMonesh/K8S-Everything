@@ -76,9 +76,18 @@ spec:
 | Frequent node churn | Aggressive `consolidateAfter` without `PDB`s | Increase `consolidateAfter` (e.g., `2m`–`5m`) and add `PodDisruptionBudget`s |
 | Spot interruptions cause downtime | Stateful single-replica pods scheduled on Spot | Restrict stateful workloads to `on-demand` via `nodeAffinity` |
 
+## Interview Questions
+
+**Q: How does Karpenter differ from Cluster Autoscaler?**
+A: `Cluster Autoscaler` scales **pre-configured node groups** (ASGs/VMSS) up and down, forcing you to maintain many instance-type groups. **Karpenter** inspects pending Pods directly and calls cloud APIs to provision the **exact right-sized instance type** (Spot or On-Demand) in seconds — then **consolidates** underutilized nodes automatically.
+
+**Q: How do you protect stateful or batch jobs during Karpenter consolidation?**
+A: Add **`PodDisruptionBudget`s**, set `karpenter.sh/do-not-disrupt: "true"` on non-interruptible Pods, tune `consolidateAfter`, and restrict critical/stateful workloads to `on-demand` capacity via `nodeAffinity`.
+
 ## Related Concepts
 
 - [Cluster Autoscaler](../03-workloads/cluster-autoscaler.md)
 - [FinOps & Cost Optimization](../08-cluster-operations/finops.md)
 - [HPA & VPA](hpa-vpa.md)
+- [In-Place Pod Resize & Pod-Level Resources](in-place-pod-resize.md)
 - [Topology Spread Constraints](topology-spread.md)

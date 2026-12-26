@@ -1,5 +1,7 @@
 # Limit Ranges
 
+> **Companion guide:** Looking for the Core Concept Intro? See [limit-ranges.md](../01-core-concepts/limit-ranges.md).
+
 > **Category:** Scheduling / Quotas
 
 ## What It Is

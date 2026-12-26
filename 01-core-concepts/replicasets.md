@@ -1,5 +1,7 @@
 # ReplicaSet
 
+> **Companion guide:** Looking for the Workloads Deep Dive? See [replicasets.md](../03-workloads/replicasets.md).
+
 > **Category:** Core Concept / Workload Controller
 
 ## What It Is

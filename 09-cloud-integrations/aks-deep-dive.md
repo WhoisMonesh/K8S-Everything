@@ -212,11 +212,11 @@ spec:
 az aks get-upgrades --resource-group my-rg --name my-cluster
 
 # Upgrade control plane + node pools
-az aks upgrade --resource-group my-rg --name my-cluster --kubernetes-version 1.29.0
+az aks upgrade --resource-group my-rg --name my-cluster --kubernetes-version 1.37.0
 
 # Upgrade node pool only
 az aks nodepool upgrade --resource-group my-rg --cluster-name my-cluster \
-  --name default --kubernetes-version 1.29.0
+  --name default --kubernetes-version 1.37.0
 ```
 
 ## Cost Optimization

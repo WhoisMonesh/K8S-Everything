@@ -16,6 +16,7 @@ Observability = understanding what your cluster and apps are doing through **met
 | [opentelemetry.md](opentelemetry.md) | OpenTelemetry Collector & Kubernetes instrumentation |
 | [telemetry-pipelines-profiling.md](telemetry-pipelines-profiling.md) | Vector, Grafana Alloy, VictoriaMetrics & eBPF Continuous Profiling |
 | [alerting.md](alerting.md) | PrometheusRule & Alertmanager routing/inhibition |
+| [observability-as-code-perses-sloth.md](observability-as-code-perses-sloth.md) | Dashboards & SLOs-as-Code (`Perses` & `Sloth`) |
 | [comparison-prometheus-datadog.md](comparison-prometheus-datadog.md) | Prometheus vs Datadog vs New Relic |
 
 ## Architecture

@@ -12,7 +12,9 @@ This category covers **running, inspecting, and debugging** a Kubernetes cluster
 | [kubeadm.md](kubeadm.md) | `kubeadm` cluster bootstrap, HA control plane & certificate renewal |
 | [debugging.md](debugging.md) | Debugging Pods & Nodes |
 | [upgrades.md](upgrades.md) | Upgrading clusters (control plane + nodes) |
-| [cluster-upgrade-playbook.md](cluster-upgrade-playbook.md) | Step-by-step zero-downtime upgrade playbook |
+| [cluster-upgrade-playbook.md](cluster-upgrade-playbook.md) | Step-by-step zero-downtime upgrade playbook (updated for v1.37/v1.38) |
+| [storage-version-migration.md](storage-version-migration.md) | Native `StorageVersionMigration` (`storagemigration.k8s.io/v1`, GA v1.37) & upgrade checks |
+| [k8s-v1.38-alpha-v1.39-watchlist.md](k8s-v1.38-alpha-v1.39-watchlist.md) | v1.38 Alpha features & v1.39+ breaking-change readiness checklist |
 | [node-graceful-shutdown.md](node-graceful-shutdown.md) | Kubelet `gracefulNodeShutdown` & Pod `preStop.sleep` drain lifecycle |
 | [backup-restore.md](backup-restore.md) | etcd backup + Velero |
 | [backup-disaster-recovery.md](backup-disaster-recovery.md) | Production etcd snapshot & DR runbook |

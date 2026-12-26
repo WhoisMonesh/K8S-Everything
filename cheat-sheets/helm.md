@@ -1,5 +1,7 @@
 # Helm CLI Cheatsheet
 
+> **Companion guide:** Looking for the Full Guide? See [helm.md](../10-package-management/helm.md).
+
 > Quick reference for Helm commands.
 
 ## Installation

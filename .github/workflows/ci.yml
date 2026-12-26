@@ -27,6 +27,9 @@ jobs:
       - name: Validate Mermaid diagrams
         run: python3 scripts/check-mermaid.py
 
+      - name: Verify index counts and API hygiene
+        run: python3 scripts/check-counts.py
+
       - name: Validate YAML syntax
         run: |
           python3 -c '

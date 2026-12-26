@@ -1,5 +1,7 @@
 # LimitRange
 
+> **Companion guide:** Looking for the Scheduling Deep Dive? See [limit-ranges.md](../07-scheduling-autoscaling/limit-ranges.md).
+
 > **Category:** Core Concept / Resource Management
 
 ## What It is

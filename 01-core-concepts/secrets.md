@@ -1,5 +1,7 @@
 # Secret
 
+> **Companion guide:** Looking for the Security Deep Dive? See [secrets.md](../06-security/secrets.md).
+
 > **Category:** Core Concept / Security
 > **Also known as:** Kubernetes Secret, K8s Secret
 

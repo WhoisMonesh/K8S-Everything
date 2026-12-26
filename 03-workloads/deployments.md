@@ -1,5 +1,7 @@
 # Deployment
 
+> **Companion guide:** Looking for the Core Concept Intro? See [deployments.md](../01-core-concepts/deployments.md).
+
 > **Category:** Workload / Controller
 
 ## What It Is

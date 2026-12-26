@@ -1,5 +1,7 @@
 # Resource Quotas
 
+> **Companion guide:** Looking for the Core Concept Intro? See [resource-quotas.md](../01-core-concepts/resource-quotas.md).
+
 > **Category:** Scheduling / Governance
 
 ## What It Is

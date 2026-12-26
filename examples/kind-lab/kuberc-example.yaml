@@ -1,0 +1,28 @@
+# Safe starter kuberc (Kubernetes v1.38+ GA)
+apiVersion: kubectl.config.k8s.io/v1
+kind: Preference
+defaults:
+  - command: apply
+    options:
+      - name: server-side
+        default: "true"
+aliases:
+  - name: getn
+    command: get
+    prependArgs:
+      - node
+    options:
+      - name: output
+        default: wide
+  - name: events-recent
+    command: get
+    prependArgs:
+      - events
+    options:
+      - name: sort-by
+        default: .lastTimestamp
+credentialPluginPolicy: Allowlist
+credentialPluginAllowlist:
+  - command: gke-gcloud-auth-plugin
+  - command: aws
+  - command: kubelogin

@@ -240,7 +240,7 @@ kubectl get node <name> -o jsonpath='{.spec.taints}'
 kubectl taint nodes <name> <key>=<value>:<effect>
 kubectl cordon <node>           # add unschedulable taint
 kubectl uncordon <node>
-kubectl drain <node> --ignore-daemonsets --delete-local-data
+kubectl drain <node> --ignore-daemonsets --delete-emptydir-data
 kubectl describe node <name> | grep -i taint
 ```
 

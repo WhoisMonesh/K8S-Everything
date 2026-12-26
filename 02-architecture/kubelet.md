@@ -1,5 +1,7 @@
 # kubelet
 
+> **Companion guide:** Looking for the Operations View? See [kubelet.md](../08-cluster-operations/kubelet.md).
+
 > **Category:** Architecture / Worker Node
 > **Also known as:** Kubernetes Node Agent
 

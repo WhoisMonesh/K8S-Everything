@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="K8S-Everything: Complete Kubernetes Encyclopedia through v1.38">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="50%" stop-color="#13294b"/>
+      <stop offset="100%" stop-color="#1b4d89"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#326ce5"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="84%" cy="50%" r="36%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0b132b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="340" rx="18" fill="url(#bg)"/>
+  <rect width="1280" height="340" rx="18" fill="url(#grid)"/>
+  <rect width="1280" height="340" rx="18" fill="url(#glow)"/>
+  <rect x="0" y="334" width="1280" height="6" rx="3" fill="url(#accent)"/>
+
+  <!-- Decorative Kubernetes-inspired heptagonal wheel on the right -->
+  <g transform="translate(1065, 170)" fill="none" stroke="#38bdf8">
+    <circle r="108" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="6 6"/>
+    <polygon points="0,-92 72,-57 90,20 40,83 -40,83 -90,20 -72,-57" stroke-opacity="0.28" stroke-width="3" fill="#326ce5" fill-opacity="0.10"/>
+    <circle r="54" stroke-opacity="0.6" stroke-width="6"/>
+    <circle r="16" stroke-opacity="0.9" stroke-width="5" fill="#0b132b"/>
+    <g stroke-opacity="0.7" stroke-width="5" stroke-linecap="round">
+      <line x1="0" y1="-16" x2="0" y2="-74"/>
+      <line x1="12.5" y1="-10" x2="58" y2="-46"/>
+      <line x1="15.6" y1="3.5" x2="72" y2="16.5"/>
+      <line x1="6.9" y1="14.4" x2="32" y2="66.5"/>
+      <line x1="-6.9" y1="14.4" x2="-32" y2="66.5"/>
+      <line x1="-15.6" y1="3.5" x2="-72" y2="16.5"/>
+      <line x1="-12.5" y1="-10" x2="-58" y2="-46"/>
+    </g>
+    <!-- Satellite nodes -->
+    <circle cx="-118" cy="-54" r="6" fill="#34d399" stroke="none" opacity="0.85"/>
+    <circle cx="116" cy="-42" r="5" fill="#38bdf8" stroke="none" opacity="0.85"/>
+    <circle cx="102" cy="76" r="6" fill="#60a5fa" stroke="none" opacity="0.8"/>
+  </g>
+
+  <!-- Pill badge -->
+  <g transform="translate(64, 58)">
+    <rect width="298" height="32" rx="16" fill="#326ce5" fill-opacity="0.28" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="18" cy="16" r="5" fill="#34d399"/>
+    <text x="32" y="21" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#e0f2fe" letter-spacing="0.4">UPDATED FOR KUBERNETES v1.38</text>
+  </g>
+
+  <!-- Main title -->
+  <text x="64" y="152" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="60" font-weight="800" fill="#ffffff" letter-spacing="-1">K8S-Everything</text>
+
+  <!-- Subtitle -->
+  <text x="64" y="198" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" fill="#bae6fd">The Complete Kubernetes Encyclopedia &amp; Production Playbook</text>
+  <text x="64" y="230" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#cbd5e1">Architecture · Security · Networking · AI/ML &amp; DRA · Troubleshooting · CKA/CKAD/CKS · Case Studies</text>
+
+  <!-- Stats chips -->
+  <g transform="translate(64, 262)" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">
+    <rect x="0" y="0" width="136" height="34" rx="8" fill="#ffffff" fill-opacity="0.09" stroke="#ffffff" stroke-opacity="0.16"/>
+    <text x="68" y="22" text-anchor="middle" fill="#f8fafc">366 Guides</text>
+
+    <rect x="150" y="0" width="146" height="34" rx="8" fill="#ffffff" fill-opacity="0.09" stroke="#ffffff" stroke-opacity="0.16"/>
+    <text x="223" y="22" text-anchor="middle" fill="#f8fafc">42 Manifests</text>
+
+    <rect x="310" y="0" width="150" height="34" rx="8" fill="#ffffff" fill-opacity="0.09" stroke="#ffffff" stroke-opacity="0.16"/>
+    <text x="385" y="22" text-anchor="middle" fill="#f8fafc">49 Outages</text>
+
+    <rect x="474" y="0" width="156" height="34" rx="8" fill="#ffffff" fill-opacity="0.09" stroke="#ffffff" stroke-opacity="0.16"/>
+    <text x="552" y="22" text-anchor="middle" fill="#f8fafc">31 Companies</text>
+  </g>
+</svg>

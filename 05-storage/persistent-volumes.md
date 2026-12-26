@@ -1,5 +1,7 @@
 # Persistent Volumes (PV) and Claims (PVC)
 
+> **Companion guide:** Looking for the Core Concept Intro? See [persistent-volumes.md](../01-core-concepts/persistent-volumes.md).
+
 > **Category:** Storage
 
 ## What They Are

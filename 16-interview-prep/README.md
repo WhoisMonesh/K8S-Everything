@@ -21,6 +21,7 @@ The CNCF offers three hands-on Kubernetes certifications, plus a large set of **
 | [cks-mock-exam.md](cks-mock-exam.md) | Full CKS mock exam |
 | [debugging-commands.md](debugging-commands.md) | High-speed `kubectl` debugging commands |
 | [troubleshooting-scenarios.md](troubleshooting-scenarios.md) | Live troubleshooting practice scenarios |
+| [modern-k8s-v1.35-v1.38-qa.md](modern-k8s-v1.35-v1.38-qa.md) | Modern Kubernetes v1.35–v1.38 CKA/CKAD/CKS scenario Q&A |
 | [interview-questions.md](interview-questions.md) | Conceptual interview questions + answers |
 | [advanced-questions.md](advanced-questions.md) | Advanced Kubernetes architecture questions |
 | [system-design-questions.md](system-design-questions.md) | System-design / whiteboard-style K8s questions |

@@ -202,7 +202,7 @@ spec:
 ### VPA recommendations not appearing
 ```bash
 # VPA needs Metrics Server
-kubectl get --raw /apis/metrics.k8s.io/v1beta1/nodes
+kubectl get --raw /apis/metrics.k8s.io/v1/nodes
 kubectl describe vpa <name>  # Check if there are errors or "No recommendations"
 ```
 

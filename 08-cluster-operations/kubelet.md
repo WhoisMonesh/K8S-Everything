@@ -1,5 +1,7 @@
 # Kubelet
 
+> **Companion guide:** Looking for the Architecture View? See [kubelet.md](../02-architecture/kubelet.md).
+
 > **Category:** Cluster Operations / Node
 
 ## What It Is

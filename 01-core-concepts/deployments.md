@@ -1,5 +1,7 @@
 # Deployment
 
+> **Companion guide:** Looking for the Workloads Deep Dive? See [deployments.md](../03-workloads/deployments.md).
+
 > **Category:** Core Concept / Workload
 > **Also known as:** Kubernetes Deployment, Rollout
 

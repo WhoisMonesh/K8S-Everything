@@ -89,7 +89,7 @@ Runs in the **control plane** and scales the **node group** (ASG/VMSS/MIG) up/do
 A: HPA scales the **number of replicas** based on average CPU; VPA changes the per-Pod **CPU request** (and evicts the Pod). They create a feedback loop — each change invalidates the other's signal, causing thrashing. Use HPA for CPU/memory, VPA (in `Initial` only) for steady requests; or let VPA own sizing and HPA own events (KEDA).
 
 **Q: A Pod has no metrics and the HPA stays at minReplicas. Where do you look?**
-A: `kubectl describe hpa`, then `kubectl get --raw /apis/metrics.k8s.io/v1beta1`. If Metrics Server is missing or the HPA can't read `cpu/averageUtilization`, scale stays at min. Verify `kube-system` metrics-server is running and the HPA's `behavior` `initialDelaySeconds`/cooldown isn't too aggressive.
+A: `kubectl describe hpa`, then `kubectl get --raw /apis/metrics.k8s.io/v1` (or `v1beta1` on pre-v1.37 clusters). If Metrics Server is missing or the HPA can't read `cpu/averageUtilization`, scale stays at min. Verify `kube-system` metrics-server is running and the HPA's `behavior` `initialDelaySeconds`/cooldown isn't too aggressive.
 
 **Q: What does Cluster Autoscaler need from workloads to pack nodes efficiently?**
 A: Real **`requests`** (not limits) so the scheduler's bin-packing is accurate; without requests the CA sees "0" used and over-provisions, and scale-down can't identify empty nodes.

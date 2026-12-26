@@ -1,5 +1,7 @@
 # Secrets
 
+> **Companion guide:** Looking for the Core Concept Intro? See [secrets.md](../01-core-concepts/secrets.md).
+
 > **Category:** Security / Sensitive Data
 
 ## What It Is

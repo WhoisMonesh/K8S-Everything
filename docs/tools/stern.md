@@ -22,9 +22,10 @@
 # macOS
 brew install stern
 
-# Linux
-curl -Lo stern https://github.com/stern/stern/releases/download/v1.28.0/stern_linux_amd64
-chmod +x stern && sudo mv stern /usr/local/bin/
+# Linux (fetch latest release version from GitHub)
+STERN_VER=$(curl -s https://api.github.com/repos/stern/stern/releases/latest | grep -oE '"tag_name": "v[^"]+"' | cut -d'"' -f4 | tr -d v)
+curl -Lo stern.tar.gz "https://github.com/stern/stern/releases/download/v${STERN_VER}/stern_${STERN_VER}_linux_amd64.tar.gz"
+tar -xzf stern.tar.gz stern && sudo mv stern /usr/local/bin/ && rm stern.tar.gz
 
 # Go install
 go install github.com/stern/stern@latest

@@ -9,8 +9,14 @@ This category covers tools for **packaging, distributing, and managing** Kuberne
 | File | Topic |
 |------|-------|
 | [helm.md](helm.md) | Helm package manager (charts, releases, repos) |
+| [helm-v4.md](helm-v4.md) | Helm 4 (SSA, `kstatus`, WASM plugins, breaking changes & Helm 3 EOL) |
 | [helm-charts.md](helm-charts.md) | Authoring Helm charts |
 | [kustomize.md](kustomize.md) | Kustomize (overlay-based customization, `kubectl` native) |
+| [oci.md](oci.md) | OCI Artifacts (images, charts, signatures, SBOMs, Wasm) |
+| [oci-registries-zot-spinkube-firecracker.md](oci-registries-zot-spinkube-firecracker.md) | `Zot` OCI registry, `SpinKube` (Wasm) & `Firecracker` microVMs |
+| [kapp-ytt.md](kapp-ytt.md) | Carvel (`kapp` & `ytt`) |
+| [comparison-helm-kustomize-carvel.md](comparison-helm-kustomize-carvel.md) | Helm vs Kustomize vs Carvel |
+| [migration-helm-v2-to-v3.md](migration-helm-v2-to-v3.md) | Legacy migration: Helm v2 to v3 |
 
 ## Package Managers
 

@@ -7,11 +7,12 @@
 | # | Topic | File |
 |---|-------|------|
 | 1 | kubectl | [kubectl.md](kubectl.md) |
-| 2 | Helm | [helm.md](helm.md) |
-| 3 | YAML | [yaml.md](yaml.md) |
-| 4 | CKA/CKAD/CKS exam | [cert-cheatsheet.md](cert-cheatsheet.md) |
-| 5 | Troubleshooting (90-second commands) | [troubleshooting.md](troubleshooting.md) |
-| 6 | Glossary (terms, acronyms, concepts) | [glossary.md](glossary.md) |
+| 2 | kuberc (v1.38 GA) | [kuberc.md](kuberc.md) |
+| 3 | Helm | [helm.md](helm.md) |
+| 4 | YAML | [yaml.md](yaml.md) |
+| 5 | CKA/CKAD/CKS exam | [cert-cheatsheet.md](cert-cheatsheet.md) |
+| 6 | Troubleshooting (90-second commands) | [troubleshooting.md](troubleshooting.md) |
+| 7 | Glossary (terms, acronyms, concepts) | [glossary.md](glossary.md) |
 
 ## Related
 

@@ -40,6 +40,8 @@ graph TD
 
 - Introduced as beta in v1.31 and **GA in v1.33** to solve `iptables` scaling bottlenecks and `ipvs` maintenance overhead
 - Uses native kernel `nftables` verdicts, sets, and maps for **atomic rule updates** without rewriting the entire ruleset
+- Requires **Linux kernel 5.13+** on worker nodes; `iptables` remains the default mode for backwards compatibility in v1.37/v1.38
+- **v1.38 Beta update**: Opt-in userspace TCP proxy for **localhost NodePorts** (KEP-6032) closes a major parity gap with `iptables` (`route_localnet`)
 - Avoids partial-update race conditions and works cleanly on modern Linux distributions where `iptables` is only an `nft` shim
 - Inspect active rules on a node with `nft list table ip kube-proxy`
 

@@ -1,5 +1,7 @@
 # Pod
 
+> **Companion guide:** Looking for the Workloads Deep Dive? See [pods.md](../03-workloads/pods.md).
+
 > **Category:** Core Concept / Workload
 > **Also known as:** Kubernetes Pod
 

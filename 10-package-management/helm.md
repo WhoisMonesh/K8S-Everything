@@ -1,5 +1,7 @@
 # Helm
 
+> **Companion guide:** Looking for the Quick Cheat Sheet? See [helm.md](../cheat-sheets/helm.md).
+
 > **Category:** Package Management
 
 ## What It Is

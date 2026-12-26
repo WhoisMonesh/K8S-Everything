@@ -10,7 +10,8 @@ This directory contains ready-to-use Kubernetes YAML manifests and configuration
 
 | Directory | Description |
 |-----------|-------------|
-| [common-patterns/](common-patterns/) | Reusable YAML templates (deployment, service, ingress) |
+| [common-patterns/](common-patterns/) | Reusable YAML templates (deployment, service, ingress, `StorageVersionMigration`) |
+| [kind-lab/](kind-lab/) | Multi-node `kind` cluster config & `kuberc` starter for testing v1.37/v1.38 features |
 | [networking/](networking/) | Gateway API (`GatewayClass`, `Gateway`, weighted `HTTPRoute`) |
 | [advanced/](advanced/) | Advanced patterns (native sidecars, init containers, multi-container) |
 | [security/](security/) | RBAC, network policies, PSA, ValidatingAdmissionPolicy, ExternalSecrets |

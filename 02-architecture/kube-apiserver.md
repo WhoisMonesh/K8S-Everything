@@ -82,20 +82,21 @@ Admission controllers are pieces of code that **intercept requests** to the API 
 
 | Category | Controllers |
 |----------|-------------|
-| **Mutating** | `MutatingAdmissionWebhook`, `ServiceAccount`, `PodSecurityPolicy` |
-| **Validating** | `ValidationAdmissionWebhook`, `PodSecurity`, `PodSecurityPolicy` |
+| **Mutating** | `MutatingAdmissionWebhook`, `MutatingAdmissionPolicy`, `ServiceAccount` |
+| **Validating** | `ValidatingAdmissionWebhook`, `ValidatingAdmissionPolicy`, `PodSecurity` |
 
 ### Common Admission Controllers
 
 | Controller | Purpose |
 |------------|---------|
-| **PodSecurityPolicy** | Validate pod security context (deprecated in 1.25) |
-| **PodSecurity** | Pod Security Standards (Replacement for PSP) |
+| **PodSecurity** | Pod Security Admission (replaced removed `PodSecurityPolicy`) |
+| **ValidatingAdmissionPolicy** | In-process CEL validation (GA v1.30+) |
+| **MutatingAdmissionPolicy** | In-process CEL mutation (GA v1.36+) |
 | **ServiceAccount** | Auto-mount ServiceAccount tokens |
 | **NodeRestriction** | Limit kubelet API access |
 | **EventRateLimit** | Rate-limit event creation |
-| **PodTolerationNode** | Tolerate node-related taints |
-| **MutatingAdmissionWebhook** | Call external webhooks |
+| **PodTolerationRestriction** | Limit pod tolerations per namespace |
+| **MutatingAdmissionWebhook** | Call external mutating webhooks |
 
 ## API Groups & Versions
 

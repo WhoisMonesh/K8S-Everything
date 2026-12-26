@@ -11,6 +11,7 @@
 - `cks-hardening.yaml` — restricted namespace + hardened Deployment + Kyverno signed-image policy + least-privilege RBAC.  OK
 - `external-secret.yaml` — External Secrets Operator `SecretStore` + `ExternalSecret` syncing credentials from AWS Secrets Manager.
 - `validating-admission-policy.yaml` — Native CEL `ValidatingAdmissionPolicy` + binding enforcing owner labels on Deployments.
+- `cluster-trust-bundle.yaml` — Native `ClusterTrustBundle` (`certificates.k8s.io/v1`, GA v1.37+) for Pod certificate trust anchors.
 
 ## Usage
 

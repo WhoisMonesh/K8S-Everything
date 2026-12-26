@@ -194,13 +194,13 @@ The Pod's `/etc/resolv.conf` points at CoreDNS. Host network isn't using it. Don
 # Node-level saturation:
 kubectl top nodes
 # CPU throttling (cpu_cfs_throttled_periods_total / cpu_cfs_period_microseconds)
-kubectl exec pod -- cat /sys/fs/cgroup/cpu/cpu.cfs_quota_us
+kubectl exec pod -- cat /sys/fs/cgroup/cpu.max   # cgroup v2 (required in Kubernetes v1.35+)
 ```
 
 ### Check for OOM / restarts over time
 
 ```bash
-kubectl get --raw "/apis/metrics.k8s.io/v1beta1/pods" | jq '.items[] | select(.containers[].usage.cpu != null)'
+kubectl get --raw "/apis/metrics.k8s.io/v1/pods" | jq '.items[] | select(.containers[].usage.cpu != null)'
 ```
 If a Pod is in a slow OOM-kill / restart loop you'll see churn.
 

@@ -1,6 +1,6 @@
 # Dynamic Resource Allocation (DRA)
 
-> **Category:** Scheduling & Autoscaling / Hardware Acceleration (GA in Kubernetes v1.34)
+> **Category:** Scheduling & Autoscaling / Hardware Acceleration (`resource.k8s.io/v1`, GA v1.34; expanded in v1.36–v1.38)
 
 ## What It Is
 
@@ -27,6 +27,15 @@ graph TD
 - **ResourceClaim & ResourceClaimTemplate**: Share a single allocated GPU across multiple Pods (`ResourceClaim`) or auto-provision a dedicated device per Pod (`ResourceClaimTemplate`).
 - **Container Device Interface (CDI)**: Standardized runtime mechanism (`containerd` / `CRI-O`) to inject device nodes, libraries, and environment variables.
 - **Device Sharing & Partitioning**: Supports GPU slicing, MIG profiles, and driver-specific opaque config blocks.
+
+## Recent DRA Milestones (v1.36 → v1.38)
+
+| Release | DRA Feature | Status |
+|---------|-------------|--------|
+| **v1.36** | Node allocatable resources & hardware **device taints/tolerations** (drain faulty GPUs without draining the whole node) | Expanded / Beta–GA |
+| **v1.37** | **`ResourceClaim` device status** (e.g., secondary NIC IP/metadata) & standardized `numaNode` attributes | **GA** |
+| **v1.38** | **Partitionable devices**, **consumable capacity**, and **device binding conditions** | **GA** |
+| **v1.38** | **DRA-aware preemption** (`DRAPreemption`) — higher-priority Pods preempt lower-priority device claims | Alpha |
 
 ## Code Example
 

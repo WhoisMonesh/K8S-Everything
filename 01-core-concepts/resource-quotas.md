@@ -1,5 +1,7 @@
 # ResourceQuota
 
+> **Companion guide:** Looking for the Scheduling Deep Dive? See [resource-quotas.md](../07-scheduling-autoscaling/resource-quotas.md).
+
 > **Category:** Core Concept / Resource Management
 
 ## What It Is

@@ -144,8 +144,8 @@ kubectl annotate --overwrite pod <name> description="Updated"
 
 ```bash
 # Drain (evacuate) a node
-kubectl drain <node-name> --ignore-daemonsets --delete-local-data
-kubectl drain <node-name> --force --ignore-daemonsets --delete-local-data --grace-period=30
+kubectl drain <node-name> --ignore-daemonsets --delete-emptydir-data
+kubectl drain <node-name> --force --ignore-daemonsets --delete-emptydir-data --grace-period=30
 
 # Uncordon (bring back)
 kubectl uncordon <node-name>
@@ -203,7 +203,7 @@ kubectl apply -f manifest.yaml --dry-run=client -o yaml
 kubectl run nginx --image=nginx --dry-run=client -o yaml > nginx.yaml
 ```
 
-## Aliases (save in ~/.bashrc)
+## Aliases (save in `~/.bashrc` or use `kuberc`)
 
 ```bash
 alias k='kubectl'
@@ -211,19 +211,23 @@ alias kaf='kubectl apply -f'
 alias kdf='kubectl delete -f'
 alias kget='kubectl get'
 alias kdesc='kubectl describe'
-
-export KUBEASCIALIAS=k
-alias k='kubectl'
 alias kgi='kubectl get ingress --all-namespaces'
 alias kcc='kubectl config current-context'
 alias kcl='kubectl config get-contexts'
-export f() { kubectl get pods -o jsonpath="{.items[*].metadata.name}" | sed "s/.*//;s/ /\\n/g" | grep -v '^$'; }
+kpods() { kubectl get pods -o jsonpath="{.items[*].metadata.name}" | tr ' ' '\n'; }
 ```
+
+## Modern `kubectl` (v1.38+ GA)
+
+- **`kuberc` (`~/.kube/kuberc`, `kubectl.config.k8s.io/v1`)** — portable `defaults`, `aliases`, and `credentialPluginPolicy` (`Allowlist` with `command:`) kept separate from `kubeconfig`. See the full [kuberc Cheat Sheet](kuberc.md).
+- **WebSockets Streaming (GA v1.38)** — `exec`, `attach`, `cp`, and `port-forward` use WebSockets unconditionally (with automatic SPDY fallback); legacy `KUBECTL_REMOTE_COMMAND_WEBSOCKETS` and `KUBECTL_PORT_FORWARD_WEBSOCKETS` env vars are removed.
 
 ---
 
 ## Related Resources
 
-- [kubectl Cheatsheet (PDF)](../cheat-sheets/kubectl.md)
+- [kuberc Cheat Sheet (v1.38 GA)](kuberc.md)
+- [YAML Shortcuts & Aliases](yaml-shortcuts-aliases.md)
 - [CKA Practice Tests](../16-interview-prep/cka-practice.md)
+- [Modern v1.35–v1.38 Exam Q&A](../16-interview-prep/modern-k8s-v1.35-v1.38-qa.md)
 - [Debugging Commands](../16-interview-prep/debugging-commands.md)

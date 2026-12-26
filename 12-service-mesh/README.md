@@ -13,6 +13,7 @@ A **service mesh** is a dedicated infrastructure layer for **service-to-service 
 | [istio-ambient-mesh.md](istio-ambient-mesh.md) | Istio Ambient Mesh (sidecarless `ztunnel` + Waypoint proxies) |
 | [linkerd.md](linkerd.md) | Linkerd (lightweight alternative) |
 | [multicluster.md](multicluster.md) | Multi-cluster federation & cross-cluster traffic |
+| [multi-cluster-fleet-tools.md](multi-cluster-fleet-tools.md) | Fleet control planes: `Karmada`, `OCM`, `Liqo`, `Submariner` & `ClusterClass` |
 | [comparison-istio-linkerd-cilium.md](comparison-istio-linkerd-cilium.md) | Service mesh comparison matrix (Istio vs Linkerd vs Cilium) |
 
 ## Architecture

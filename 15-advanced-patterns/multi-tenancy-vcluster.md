@@ -71,9 +71,18 @@ kubectl get nodes
 | Virtual cluster Ingress does not get external IP | Ingress syncing disabled between vCluster and host | Enable `sync.toHost.ingresses.enabled: true` in vCluster config |
 | Tenant Pods can reach host cluster metadata/services | Missing default-deny egress `NetworkPolicy` | Apply tenant isolation `NetworkPolicy` blocking host control-plane and cloud IMDS (`169.254.169.254`) |
 
+## Interview Questions
+
+**Q: When should you choose `vCluster` over plain Kubernetes Namespaces?**
+A: When tenants need **independent CRDs, different Kubernetes minor versions, or namespace-scoped cluster-admin semantics** without paying the cost and operational overhead of dedicated physical clusters and control planes.
+
+**Q: Does `vCluster` replace `NetworkPolicy` or sandboxed runtimes for untrusted code?**
+A: No — tenant Pods still execute on the **shared host cluster nodes and kernel**. Always pair `vCluster` with tenant `NetworkPolicy`, `ResourceQuota`, **User Namespaces (`hostUsers: false`, GA v1.36)**, or **gVisor / Kata / Firecracker** (`RuntimeClass`) for hostile/untrusted workloads.
+
 ## Related Concepts
 
 - [Namespaces](../01-core-concepts/namespaces.md)
 - [RBAC](../06-security/rbac.md)
 - [Sandboxed Runtimes](sandbox-runtimes.md)
+- [User Namespaces & Structured Auth](../06-security/structured-auth-user-namespaces.md)
 - [Network Policies](../04-networking/network-policies.md)

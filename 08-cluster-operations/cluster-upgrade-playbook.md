@@ -37,12 +37,14 @@ graph LR
 
 ### Version Skew Policy
 
-| Component | Max Skew |
-|-----------|----------|
-| kube-apiserver | N/A (must be first) |
-| kube-controller-manager | 1 version behind API |
-| kube-scheduler | 1 version behind API |
-| kubelet/kube-proxy | 2 versions behind API |
+| Component | Allowed Skew Relative to `kube-apiserver` |
+|-----------|-------------------------------------------|
+| `kube-apiserver` (HA) | Within 1 minor version of oldest/newest instance |
+| `kube-controller-manager` | Must not be newer; up to **1 minor older** |
+| `kube-scheduler` | Must not be newer; up to **1 minor older** |
+| `kubelet` | Must not be newer; up to **3 minors older** |
+| `kube-proxy` | Must not be newer; up to **3 minors older** (and ±3 of `kubelet`) |
+| `kubectl` | **±1 minor version** |
 
 ### Supported Upgrade Paths
 
@@ -50,25 +52,30 @@ graph LR
 # Check current version
 kubectl version
 
-# Valid upgrade paths (example: 1.27.x)
-1.27.0 → 1.27.1 (patch)
-1.27.x → 1.28.0 (minor)
+# Valid upgrade paths (example: 1.37.x → 1.38.x)
+1.37.0 → 1.37.1 (patch)
+1.37.x → 1.38.0 (minor)
 
 # Invalid paths (must upgrade one minor at a time)
-1.26.x → 1.28.0 (skip version)
+1.36.x → 1.38.0 (skip version)
 ```
 
 ## Phase 1: Plan Upgrade
 
-### Check Changelog
+### Check Changelog & v1.35–v1.38 Breaking Changes
 
 ```bash
 # Review changelog
-curl -s https://raw.githubusercontent.com/kubernetes/kubernetes/master/CHANGELOG/CHANGELOG-1.28.md | head -100
+curl -s https://raw.githubusercontent.com/kubernetes/kubernetes/master/CHANGELOG/CHANGELOG-1.38.md | head -100
 
-# Check deprecations
-kubectl get --raw /metrics | grep deprecations
+# Check deprecated API calls in live traffic
+kubectl get --raw /metrics | grep apiserver_requested_deprecated_apis
 ```
+
+- **Before v1.35**: Confirm all nodes run **cgroup v2** (cgroup v1 removed) and plan off `kube-proxy` `ipvs` mode (deprecated).
+- **Before v1.36**: Remove **`gitRepo` volumes** (removed) and migrate off **`service.spec.externalIPs`** (deprecated).
+- **Before v1.37**: Purge legacy **`scheduling.k8s.io/v1alpha2`** `Workload`/`PodGroup` manifests; plan [`StorageVersionMigration`](storage-version-migration.md) if rotating KMS keys or CRD storage versions.
+- **Before v1.38**: Remove **~30 purged long-GA feature gates** from `--feature-gates` flags (unknown gates crash startup), migrate `kuberc` to `kubectl.config.k8s.io/v1`, drop removed `KUBECTL_*_WEBSOCKETS` env vars, and verify CRI reports `RuntimeConfig` ahead of v1.39 `cgroupDriver` fallback removal.
 
 ### Check Compatibility
 
@@ -129,20 +136,20 @@ kubectl get pv -o yaml > /backup/pvs.yaml
 ```bash
 # Upgrade kubeadm
 sudo apt-get update
-sudo apt-get install -y kubeadm=1.28.0-1.1
+sudo apt-get install -y kubeadm='1.38.0-*'
 
 # Plan upgrade
 sudo kubeadm upgrade plan
 
 # Apply upgrade
-sudo kubeadm upgrade apply v1.28.0
+sudo kubeadm upgrade apply v1.38.0
 ```
 
 ### Upgrade kubelet and kubectl
 
 ```bash
 # Upgrade kubelet
-sudo apt-get install -y kubelet=1.28.0-1.1 kubectl=1.28.0-1.1
+sudo apt-get install -y kubelet='1.38.0-*' kubectl='1.38.0-*'
 
 # Restart kubelet
 sudo systemctl daemon-reload
@@ -171,13 +178,13 @@ sudo crictl stop $(sudo crictl ps -q)
 
 ```bash
 # Upgrade kubeadm
-sudo apt-get install -y kubeadm=1.28.0-1.1
+sudo apt-get install -y kubeadm='1.38.0-*'
 
 # Upgrade kubelet config
 sudo kubeadm upgrade node
 
 # Upgrade kubelet
-sudo apt-get install -y kubelet=1.28.0-1.1 kubectl=1.28.0-1.1
+sudo apt-get install -y kubelet='1.38.0-*' kubectl='1.38.0-*'
 
 # Restart services
 sudo systemctl daemon-reload
@@ -277,13 +284,13 @@ sudo systemctl restart kubelet
 kubectl drain <node-name> --ignore-daemonsets
 
 # Downgrade kubeadm
-sudo apt-get install -y kubeadm=1.27.x
+sudo apt-get install -y kubeadm='1.37.*'
 
 # Reset node
 sudo kubeadm reset
 
 # Downgrade kubelet
-sudo apt-get install -y kubelet=1.27.x kubectl=1.27.x
+sudo apt-get install -y kubelet='1.37.*' kubectl='1.37.*'
 
 # Restart kubelet
 sudo systemctl restart kubelet

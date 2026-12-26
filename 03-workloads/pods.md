@@ -1,5 +1,7 @@
 # Pod
 
+> **Companion guide:** Looking for the Core Concept Intro? See [pods.md](../01-core-concepts/pods.md).
+
 > **Category:** Workload / Core Unit
 
 ## What It Is

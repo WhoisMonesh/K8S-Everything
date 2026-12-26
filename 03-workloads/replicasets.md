@@ -1,5 +1,7 @@
 # ReplicaSet
 
+> **Companion guide:** Looking for the Core Concept Intro? See [replicasets.md](../01-core-concepts/replicasets.md).
+
 > **Category:** Workload / Controller
 
 ## What It Is
