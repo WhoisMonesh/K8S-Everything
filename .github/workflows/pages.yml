@@ -38,7 +38,7 @@ jobs:
           mkdocs build -f /tmp/mkdocs-build/mkdocs.yml --site-dir /tmp/mkdocs-build/site
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: /tmp/mkdocs-build/site
 
